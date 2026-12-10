@@ -5,8 +5,8 @@
 const FORM_URL =
   'https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u';
 
-// Landing page Argumently hébergée sur HubSpot (français seulement)
-const ARGUMENTLY_URL = 'https://argumently.artifici.ai/fr-ca/argumently';
+// Landing page de la plateforme (nom de code : Argumently), hébergée sur HubSpot (français seulement)
+const ARGUMENTLY_URL = 'https://platform.artifici.ai/fr-ca/argumently';
 
 const shared = {
   formUrl: FORM_URL,
