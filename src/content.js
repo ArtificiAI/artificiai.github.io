@@ -91,11 +91,22 @@ export default {
     productEngineAfter: ', le moteur d’intelligence argumentative d’Artifici.',
     productCta: 'Découvrir la plateforme',
     productName: 'Plateforme collaborative d’aide à la décision',
+    productCompareLink: 'Comparer avec Microsoft 365 + Copilot',
+    engineDescription:
+      'Moteur d’intelligence argumentative d’Artifici : il transforme les contributions humaines en structures de raisonnement claires et traçables.',
     // Pages comparatives (src/comparatifs.js)
     compareEyebrow: 'Comparatif',
     compareSeeTable: 'Voir le comparatif',
     compareCriterion: 'Critère',
+    compareFaqTitle: 'Questions fréquentes',
     compareSignature: 'Plateforme collaborative d’aide à la décision, par Artifici.',
+    navCompare: 'Plateforme vs Microsoft 365',
+    // Page 404 (bilingue)
+    notFoundMetaTitle: 'Page introuvable | Artifici',
+    notFoundTitle: 'Page introuvable',
+    notFoundBody: 'Cette adresse ne mène à aucune page. Elle a peut-être changé ou été retirée.',
+    notFoundLinksTitle: 'Vous cherchiez peut-être',
+    notFoundHome: 'L’accueil d’Artifici',
 
     servicesTitle: 'Services-conseil en IA et NLP',
     servicesBody:
@@ -233,10 +244,20 @@ export default {
     productEngineAfter: ', Artifici’s argument intelligence engine.',
     productCta: 'Discover the platform',
     productName: 'Collaborative decision-support platform',
+    productCompareLink: 'Compare with Microsoft 365 + Copilot',
+    engineDescription:
+      'Artifici’s argument intelligence engine: it turns human contributions into clear, traceable reasoning structures.',
     compareEyebrow: 'Comparison',
     compareSeeTable: 'See the comparison',
     compareCriterion: 'Criterion',
+    compareFaqTitle: 'Frequently asked questions',
     compareSignature: 'Collaborative decision-support platform, by Artifici.',
+    navCompare: 'Platform vs Microsoft 365',
+    notFoundMetaTitle: 'Page not found | Artifici',
+    notFoundTitle: 'Page not found',
+    notFoundBody: 'This address doesn’t lead to any page. It may have moved or been removed.',
+    notFoundLinksTitle: 'You may be looking for',
+    notFoundHome: 'Artifici’s home page',
 
     servicesTitle: 'AI and NLP consulting',
     servicesBody:

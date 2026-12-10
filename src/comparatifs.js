@@ -2,6 +2,8 @@
 // Chaque entrée génère /plateforme/vs-<slug>/ (fr) et /en/platform/vs-<slug>/ (en)
 // à partir du gabarit src/pages/comparatif.html.
 // Les textes sont échappés à l’insertion ; seuls les champs se terminant par « Html » acceptent du balisage.
+// faq : questions-réponses affichées dans la page et reprises, avec « Faut-il remplacer… », en données structurées FAQPage.
+// metaTitle et metaDescription : environ 60 et 155 caractères au plus, sinon Google les tronque.
 
 const nb = ' ';
 
@@ -10,9 +12,9 @@ export default [
     slug: 'microsoft-365',
     competitor: 'Microsoft 365 + Copilot',
     fr: {
-      metaTitle: 'Plateforme collaborative d’aide à la décision ou Microsoft 365 + Copilot | Artifici',
+      metaTitle: 'Aide à la décision collaborative vs Microsoft 365 + Copilot',
       metaDescription:
-        'Microsoft 365 et Copilot aident à collaborer et à analyser l’information. Notre plateforme collaborative d’aide à la décision est conçue pour faire évoluer les idées et faciliter les décisions collectives.',
+        'Microsoft 365 et Copilot aident à collaborer. Notre plateforme collaborative d’aide à la décision aide à décider ensemble. Comparez les deux approches.',
       breadcrumb: `Plateforme collaborative d’aide à la décision ou Microsoft 365 + Copilot${nb}?`,
       title: 'Plateforme collaborative d’aide à la décision ou',
       titleHighlight: `Microsoft 365 + Copilot${nb}?`,
@@ -45,6 +47,12 @@ export default [
       replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision est complémentaire à vos outils existants.',
       replaceBody:
         'Microsoft 365 facilite le travail collaboratif au quotidien. Notre plateforme apporte un environnement spécialisé pour les situations où plusieurs personnes doivent réfléchir et décider ensemble.',
+      faq: [
+        [`Quelle est la différence entre Copilot et une plateforme d’aide à la décision${nb}?`, 'Copilot aide à rédiger, à résumer et à analyser l’information dans les outils Microsoft 365. Notre plateforme organise le débat autour d’une décision : options, arguments, objections, scrutin et justification sont réunis dans un même dossier.'],
+        [`L’IA prend-elle la décision${nb}?`, 'Non. L’assistance IA aide à clarifier et à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.'],
+        [`Sur quelle technologie repose la plateforme${nb}?`, 'Sur Sententiae, le moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions en structures de raisonnement claires et traçables.'],
+        [`La plateforme est-elle disponible${nb}?`, 'Elle est en développement actif. Laissez vos coordonnées sur la page de la plateforme pour suivre son évolution et la découvrir.'],
+      ],
       closingTitle: 'L’intelligence collective au service de vos décisions',
       closingTagline: 'Microsoft 365 vous aide à travailler ensemble. Notre plateforme collaborative d’aide à la décision vous aide à décider ensemble.',
       closingBody: 'Transformez les contributions individuelles en une compréhension collective qui favorise des décisions éclairées.',
@@ -52,9 +60,9 @@ export default [
         'Microsoft 365, Microsoft Teams et Copilot sont des marques de commerce de Microsoft Corporation. Artifici n’est pas affiliée à Microsoft. Cette comparaison porte sur les usages généraux des produits et est fournie à titre indicatif.',
     },
     en: {
-      metaTitle: 'Collaborative decision-support platform or Microsoft 365 + Copilot | Artifici',
+      metaTitle: 'Collaborative decision support vs Microsoft 365 + Copilot',
       metaDescription:
-        'Microsoft 365 and Copilot help you collaborate and analyze information. Our collaborative decision-support platform is built to help ideas evolve and to support collective decisions.',
+        'Microsoft 365 and Copilot help you collaborate. Our collaborative decision-support platform helps you decide together. Compare both approaches.',
       breadcrumb: 'Collaborative decision-support platform or Microsoft 365 + Copilot?',
       title: 'Collaborative decision-support platform or',
       titleHighlight: 'Microsoft 365 + Copilot?',
@@ -87,6 +95,12 @@ export default [
       replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use.',
       replaceBody:
         'Microsoft 365 makes everyday teamwork easier. Our platform provides a specialized environment for situations where several people need to think and decide together.',
+      faq: [
+        ['What is the difference between Copilot and a decision-support platform?', 'Copilot helps you write, summarize and analyze information in Microsoft 365 tools. Our platform organizes the debate around a decision: options, arguments, objections, voting and rationale are gathered in a single record.'],
+        ['Does the AI make the decision?', 'No. AI assistance helps clarify and structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.'],
+        ['What technology is the platform built on?', 'Sententiae, the argument intelligence engine developed by Artifici, which turns contributions into clear, traceable reasoning structures.'],
+        ['Is the platform available?', 'It is in active development. Leave your details on the platform page to follow its progress and try it.'],
+      ],
       closingTitle: 'Collective intelligence for better decisions',
       closingTagline: 'Microsoft 365 helps you work together. Our collaborative decision-support platform helps you decide together.',
       closingBody: 'Turn individual contributions into a shared understanding that leads to informed decisions.',

@@ -170,6 +170,56 @@ describe('validation des articles', () => {
   });
 });
 
+describe('référencement', () => {
+  let site;
+  before(async () => {
+    const empty = await mkdtemp(path.join(os.tmpdir(), 'artifici-sans-articles-'));
+    temporaryDirs.push(empty);
+    site = await build({ articlesDir: empty });
+  });
+
+  test('un blogue sans article publié reste hors de l’index et du plan du site', async () => {
+    for (const file of ['blogue/index.html', 'en/blog/index.html']) {
+      assert.match(await site.read(file), /<meta name="robots" content="noindex">/, file);
+    }
+    const sitemap = await site.read('sitemap.xml');
+    assert.ok(!sitemap.includes('/blogue/</loc>') && !sitemap.includes('/en/blog/</loc>'));
+  });
+
+  test('un blogue avec des articles publiés est indexable', async () => {
+    const withArticles = await build({ articlesDir: path.join(fixtures, 'valide') });
+    assert.ok(!(await withArticles.read('blogue/index.html')).includes('name="robots"'));
+  });
+
+  test('page 404 bilingue, non indexée, avec des liens utiles', async () => {
+    const html = await site.read('404.html');
+    assert.match(html, /<meta name="robots" content="noindex">/);
+    assert.match(html, /Page introuvable/);
+    assert.match(html, /Page not found/);
+    assert.match(html, /href="\/plateforme\/vs-microsoft-365\/"/);
+    assert.ok(!(await site.read('sitemap.xml')).includes('404'));
+  });
+
+  test('la page comparative est liée depuis l’accueil et sa FAQ est visible et structurée', async () => {
+    assert.match(await site.read('index.html'), /href="\/plateforme\/vs-microsoft-365\/"/);
+    assert.match(await site.read('en/index.html'), /href="\/en\/platform\/vs-microsoft-365\/"/);
+    const html = await site.read('plateforme/vs-microsoft-365/index.html');
+    const faq = jsonLd(html).find((n) => n['@type'] === 'FAQPage');
+    assert.ok(faq.mainEntity.length >= 2);
+    for (const q of faq.mainEntity) {
+      const visible = q.name.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      assert.ok(html.includes(`>${visible}<`), `question absente de la page : ${q.name}`);
+    }
+  });
+
+  test('la plateforme et son moteur sont décrits dans les données structurées', async () => {
+    const graph = jsonLd(await site.read('index.html'));
+    const platform = graph.find((n) => n['@id'] === 'https://artifici.ai/#platform');
+    assert.equal(platform.creator['@id'], 'https://artifici.ai/#organization');
+    assert.ok(graph.some((n) => n['@id'] === platform.isBasedOn['@id'] && n.name === 'Sententiae'));
+  });
+});
+
 describe('contenu réel du dépôt', () => {
   test('le brouillon d’exemple n’est pas publié', async () => {
     const site = await build({});

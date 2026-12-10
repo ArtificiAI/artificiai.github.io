@@ -466,17 +466,19 @@ All rights reserved.
 
 ## Développement du site / Site development
 
-Les pages (`index.html`, `en/`, `confidentialite/`, `blogue/`), `assets/`, `sitemap.xml` et les flux RSS sont **générés** : ne pas les modifier directement.
-The pages (`index.html`, `en/`, `confidentialite/`, `blogue/`), `assets/`, `sitemap.xml` and RSS feeds are **generated** — do not edit them directly.
+Les pages (`index.html`, `en/`, `confidentialite/`, `plateforme/`, `blogue/`, `404.html`), `assets/`, `sitemap.xml` et les flux RSS sont **générés** : ne pas les modifier directement.
+The pages (`index.html`, `en/`, `confidentialite/`, `plateforme/`, `blogue/`, `404.html`), `assets/`, `sitemap.xml` and RSS feeds are **generated** — do not edit them directly.
 
 - `src/layout.html` — en-tête, pied de page et `<head>` communs / shared header, footer and `<head>`
 - `src/pages/`, `src/partials/` — contenu des pages et du blogue / page and blog templates
 - `src/content.js` — textes FR/EN / FR/EN copy
+- `src/comparatifs.js` — pages comparatives et leur FAQ / comparison pages and their FAQ
 - `src/blogue/` — articles du blogue en Markdown, avec **[le guide des auteurs](src/blogue/README.md)** / blog posts and authoring guide
 - `src/blog-config.js` — auteurs et catégories du blogue / blog authors and categories
 - `src/styles.css`, `tailwind.config.js` — styles (Tailwind CSS v3, police Inter auto-hébergée / self-hosted Inter font)
 - `scripts/` — génération, aperçu et tests / build, preview and tests
 - `robots.txt` — modifié à la main / edited by hand
+- `llms.txt` — résumé du site pour les moteurs de réponse IA, modifié à la main : à tenir à jour quand une offre, une adresse ou un fait change / site summary for AI answer engines, edited by hand: keep it in sync when an offer, a URL or a fact changes
 
 ```bash
 npm install

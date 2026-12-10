@@ -1,5 +1,6 @@
 // Génération du site : pages fixes (fr/en), blogue, flux RSS et plan du site.
 
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,16 +18,21 @@ const locales = { fr: 'fr-CA', en: 'en-CA' };
 const otherLang = (lang) => LANGS.find((l) => l !== lang);
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
+const PLATFORM_ID = `${SITE}/#platform`;
+const ENGINE_ID = 'https://sententiae.ai/#engine';
 
 const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
-// Pages fixes : gabarit (commun ou par langue), titre et URL dans chaque langue.
+const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
+// Pages fixes : gabarit (commun ou par langue), titre et URL dans chaque langue,
+// et fichiers sources dont la dernière modification (git) donne la date <lastmod> du plan du site.
 const staticPages = [
   {
     ...home,
     body: { fr: 'src/pages/home.html', en: 'src/pages/home.html' },
     title: 'metaTitle',
     description: 'metaDescription',
+    sources: ['src/pages/home.html', 'src/content.js'],
   },
   {
     ...privacy,
@@ -34,8 +40,18 @@ const staticPages = [
     title: 'privacyMetaTitle',
     description: 'privacyMetaDescription',
     breadcrumb: 'footerPrivacy',
+    sources: ['src/pages/privacy.fr.html', 'src/pages/privacy.en.html'],
   },
 ];
+
+// Date (AAAA-MM-JJ) du dernier commit touchant ces fichiers ; rien si git n’est pas disponible.
+function lastCommitDate(files) {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const templateFiles = {
   layout: 'src/layout.html',
@@ -45,6 +61,7 @@ const templateFiles = {
   card: 'src/partials/article-card.html',
   empty: 'src/partials/blog-empty.html',
   draftBanner: 'src/partials/draft-banner.html',
+  notFound: 'src/pages/404.html',
 };
 
 const founders = [
@@ -114,6 +131,29 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
       },
       sameAs: [t.linkedinUrl, 'https://twitter.com/ArtificiAI', t.githubUrl],
     },
+    // La plateforme et le moteur qui la propulse, pour que moteurs de recherche et IA relient produit, technologie et entreprise.
+    {
+      '@type': 'SoftwareApplication',
+      '@id': PLATFORM_ID,
+      name: t.productName,
+      description: t.productBody,
+      url: t.argumentlyUrl,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      inLanguage: 'fr-CA',
+      creator: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      isBasedOn: { '@id': ENGINE_ID },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': ENGINE_ID,
+      name: 'Sententiae',
+      description: t.engineDescription,
+      url: t.sententiaeUrl,
+      applicationCategory: 'DeveloperApplication',
+      creator: { '@id': ORG_ID },
+    },
     {
       '@type': 'WebSite',
       '@id': SITE_ID,
@@ -159,6 +199,7 @@ function layoutVars(page) {
         `  <meta property="og:image" content="${escapeHtml(absolute(page.image.url))}">`,
         `  <meta property="og:image:alt" content="${escapeHtml(page.image.alt)}">`,
         `  <meta name="twitter:image" content="${escapeHtml(absolute(page.image.url))}">`,
+        `  <meta name="twitter:image:alt" content="${escapeHtml(page.image.alt)}">`,
       ]
     : [
         `  <meta property="og:image" content="${t.ogImage}">`,
@@ -166,6 +207,7 @@ function layoutVars(page) {
         '  <meta property="og:image:height" content="630">',
         `  <meta property="og:image:alt" content="${escapeHtml(t.ogImageAlt)}">`,
         `  <meta name="twitter:image" content="${t.ogImage}">`,
+        `  <meta name="twitter:image:alt" content="${escapeHtml(t.ogImageAlt)}">`,
       ];
   const extraHead = [...(page.articleMeta || []), ...(page.noindex ? ['  <meta name="robots" content="noindex">'] : [])];
 
@@ -188,6 +230,8 @@ function layoutVars(page) {
     privacyUrl: privacy.urls[page.lang],
     blogUrl: blogPaths[page.lang],
     rssUrl: `${blogPaths[page.lang]}rss.xml`,
+    // Page comparative mise en avant (accueil et pied de page) : la première de src/comparatifs.js.
+    compareUrl: compareUrls(comparatifs[0])[page.lang],
     // Ancres des sections de l’accueil : relatives sur l’accueil, absolues ailleurs.
     navBase: page.url === home.urls[page.lang] ? '' : home.urls[page.lang],
     blogCurrent: page.blog ? 'page' : 'false',
@@ -226,6 +270,21 @@ function compareReasons(reasons) {
       `            <h3 class="text-lg font-semibold">${escapeHtml(title)}</h3>`,
       `            <p class="mt-2 text-primary-600 dark:text-primary-300">${escapeHtml(text)}</p>`,
       '          </li>',
+    ].join('\n'))
+    .join('\n');
+}
+
+// Questions fréquentes d’une page comparative, reprises en FAQPage (JSON-LD) : la question
+// « Faut-il remplacer… » suivie des questions du champ faq, toutes visibles dans la page.
+const compareFaqItems = (c) => [[c.replaceTitle, `${c.replaceAnswer} ${c.replaceBody}`], ...c.faq];
+
+function compareFaq(faq) {
+  return faq
+    .map(([question, answer]) => [
+      '          <div class="py-6">',
+      `            <dt class="text-lg font-semibold">${escapeHtml(question)}</dt>`,
+      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${escapeHtml(answer)}</dd>`,
+      '          </div>',
     ].join('\n'))
     .join('\n');
 }
@@ -327,7 +386,27 @@ export async function buildSite({
     log(`✓ ${path.relative(outDir, file).replaceAll('\\', '/')}`);
   };
 
+  // Page d’erreur 404 servie par GitHub Pages pour toute adresse inconnue : bilingue, jamais indexée.
+  {
+    const html = render(tpl.layout.text, {
+      ...content.fr,
+      ...shared,
+      ...layoutVars({ lang: 'fr', url: '/404.html', title: content.fr.notFoundMetaTitle, description: content.fr.notFoundBody, switchUrls: home.urls, noindex: true }),
+      // Textes des deux langues, préfixés : {{fr_notFoundTitle}}, {{en_notFoundTitle}}…
+      main: render(tpl.notFound.text, Object.fromEntries(LANGS.flatMap((l) => [
+        ...Object.entries(content[l]).map(([k, v]) => [`${l}_${k}`, v]),
+        [`${l}_homeUrl`, home.urls[l]],
+        [`${l}_blogUrl`, blogPaths[l]],
+        [`${l}_compareUrl`, compareUrls(comparatifs[0])[l]],
+      ])), tpl.notFound.source),
+      jsonLd: '{}',
+    }, tpl.layout.source);
+    await writeFile(path.join(outDir, '404.html'), html);
+    log('✓ 404.html');
+  }
+
   for (const page of staticPages) {
+    const lastmod = lastCommitDate(page.sources);
     for (const lang of LANGS) {
       const t = content[lang];
       const url = page.urls[lang];
@@ -336,6 +415,7 @@ export async function buildSite({
         url,
         title: t[page.title],
         description: t[page.description],
+        lastmod,
         counterpart: page.urls,
         switchUrls: page.urls,
         body: { source: page.body[lang], text: await readFile(path.join(root, page.body[lang]), 'utf8') },
@@ -353,16 +433,19 @@ export async function buildSite({
   }
 
   // Pages comparatives, en français et en anglais.
+  const compareLastmod = lastCommitDate(['src/comparatifs.js', 'src/pages/comparatif.html']);
   for (const cmp of comparatifs) {
-    const urls = { fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` };
+    const urls = compareUrls(cmp);
     for (const lang of LANGS) {
       const c = { ...cmp[lang], competitor: cmp.competitor };
       const url = urls[lang];
+      const faq = compareFaqItems(c);
       await emit({
         lang,
         url,
         title: c.metaTitle,
         description: c.metaDescription,
+        lastmod: compareLastmod,
         counterpart: urls,
         switchUrls: urls,
         body: 'comparatif',
@@ -384,6 +467,8 @@ export async function buildSite({
           cmpClosingTagline: c.closingTagline,
           cmpClosingBody: c.closingBody,
           cmpLegal: c.legal,
+          // La question « Faut-il remplacer… » a déjà sa propre section : seules les autres sont listées ici.
+          cmpFaq: compareFaq(c.faq),
         },
         jsonLd: structuredData({
           lang,
@@ -391,6 +476,20 @@ export async function buildSite({
           title: c.metaTitle,
           description: c.metaDescription,
           breadcrumb: [{ name: c.breadcrumb, url }],
+          extra: [
+            {
+              '@type': 'FAQPage',
+              '@id': `${SITE + url}#faq`,
+              inLanguage: locales[lang],
+              isPartOf: { '@id': `${SITE + url}#webpage` },
+              about: { '@id': PLATFORM_ID },
+              mainEntity: faq.map(([question, answer]) => ({
+                '@type': 'Question',
+                name: question,
+                acceptedAnswer: { '@type': 'Answer', text: answer },
+              })),
+            },
+          ],
         }),
       });
     }
@@ -420,11 +519,15 @@ export async function buildSite({
           : '',
       }, tpl.card.source);
     });
+    const published = items.filter((a) => !a.draft);
     await emit({
       lang,
       url,
       title: t.blogMetaTitle,
       description: t.blogMetaDescription,
+      // Tant qu’aucun article n’est publié, la page reste hors de l’index (contenu trop mince).
+      noindex: !published.length,
+      lastmod: published.map((a) => a.updated || a.date).sort().at(-1),
       counterpart: blogPaths,
       switchUrls: blogPaths,
       blog: true,
