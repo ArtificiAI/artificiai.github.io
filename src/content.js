@@ -85,7 +85,13 @@ export default {
     benefit3: 'Décisions traçables et historiques',
     benefit3a: 'Traçabilité des décisions',
     benefit3b: 'Historisation des décisions',
-    productCta: 'Découvrir Argumently',
+    productCta: 'Découvrir la plateforme',
+    productName: 'Plateforme collaborative d’aide à la décision',
+    // Pages comparatives (src/comparatifs.js)
+    compareEyebrow: 'Comparatif',
+    compareSeeTable: 'Voir le comparatif',
+    compareCriterion: 'Critère',
+    compareSignature: 'Plateforme collaborative d’aide à la décision, par Artifici.',
 
     servicesTitle: 'Services-conseil en IA et NLP',
     servicesBody:
@@ -137,8 +143,8 @@ export default {
     blogTitle: 'Blogue',
     blogMetaTitle: 'Blogue | Artifici',
     blogMetaDescription:
-      'Nos travaux sur Argumently, l’argument mining, l’IA locale et la prise de décision collaborative.',
-    blogIntro: 'Nos travaux sur Argumently, l’argument mining, l’IA locale et la prise de décision collaborative.',
+      'Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.',
+    blogIntro: 'Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.',
     blogRssLink: 'S’abonner au flux RSS',
     rssTitle: 'Blogue Artifici',
     blogEmpty: 'Aucun article publié pour le moment. Revenez bientôt\u00a0!',
@@ -219,7 +225,12 @@ export default {
     benefit3: 'Traceable and documented decisions',
     benefit3a: 'Decision traceability',
     benefit3b: 'Decision history preserved',
-    productCta: 'Discover Argumently',
+    productCta: 'Discover the platform',
+    productName: 'Collaborative decision-support platform',
+    compareEyebrow: 'Comparison',
+    compareSeeTable: 'See the comparison',
+    compareCriterion: 'Criterion',
+    compareSignature: 'Collaborative decision-support platform, by Artifici.',
 
     servicesTitle: 'AI and NLP consulting',
     servicesBody:
@@ -271,9 +282,9 @@ export default {
     blogTitle: 'Blog',
     blogMetaTitle: 'Blog | Artifici',
     blogMetaDescription:
-      'Our work on Argumently, argument mining, local AI and collaborative decision-making.',
+      'Our work on our collaborative decision-support platform, argument mining and local AI.',
     blogIntro:
-      'Our work on Argumently, argument mining, local AI and collaborative decision-making. Most articles are published in French.',
+      'Our work on our collaborative decision-support platform, argument mining and local AI. Most articles are published in French.',
     blogRssLink: 'Subscribe to the RSS feed',
     rssTitle: 'Artifici blog',
     blogEmpty: 'No articles published yet. Check back soon!',

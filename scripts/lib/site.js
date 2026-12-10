@@ -5,6 +5,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authors, categories } from '../../src/blog-config.js';
+import comparatifs from '../../src/comparatifs.js';
 import content from '../../src/content.js';
 import { LANGS, articlePath, blogPaths, loadArticles } from './blog.js';
 import { escapeHtml, render } from './template.js';
@@ -38,6 +39,7 @@ const staticPages = [
 
 const templateFiles = {
   layout: 'src/layout.html',
+  comparatif: 'src/pages/comparatif.html',
   blogIndex: 'src/pages/blog-index.html',
   article: 'src/pages/blog-article.html',
   card: 'src/partials/article-card.html',
@@ -204,6 +206,30 @@ function heroTags(tags) {
     .join('\n');
 }
 
+// Lignes du tableau comparatif : le libellé de chaque cellule sert d’intitulé sur téléphone.
+function compareRows(c, productName) {
+  return c.rows
+    .map(([criterion, other, ours]) => [
+      '            <tr>',
+      `              <th scope="row">${escapeHtml(criterion)}</th>`,
+      `              <td data-label="${escapeHtml(c.competitor)}">${escapeHtml(other)}</td>`,
+      `              <td data-label="${escapeHtml(productName)}" class="compare-ours">${escapeHtml(ours)}</td>`,
+      '            </tr>',
+    ].join('\n'))
+    .join('\n');
+}
+
+function compareReasons(reasons) {
+  return reasons
+    .map(([title, text]) => [
+      '          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
+      `            <h3 class="text-lg font-semibold">${escapeHtml(title)}</h3>`,
+      `            <p class="mt-2 text-primary-600 dark:text-primary-300">${escapeHtml(text)}</p>`,
+      '          </li>',
+    ].join('\n'))
+    .join('\n');
+}
+
 // Articles affichés dans une langue : ceux de cette langue, plus ceux de l’autre langue qui n’y sont pas traduits.
 const listedIn = (articles, lang) => articles.filter((a) => a.lang === lang || !a.translation);
 
@@ -321,6 +347,50 @@ export async function buildSite({
           description: t[page.description],
           isHome: page === staticPages[0],
           breadcrumb: page.breadcrumb ? [{ name: t[page.breadcrumb], url }] : [],
+        }),
+      });
+    }
+  }
+
+  // Pages comparatives, en français et en anglais.
+  for (const cmp of comparatifs) {
+    const urls = { fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` };
+    for (const lang of LANGS) {
+      const c = { ...cmp[lang], competitor: cmp.competitor };
+      const url = urls[lang];
+      await emit({
+        lang,
+        url,
+        title: c.metaTitle,
+        description: c.metaDescription,
+        counterpart: urls,
+        switchUrls: urls,
+        body: 'comparatif',
+        bodyVars: {
+          cmpTitle: c.title,
+          cmpTitleHighlight: c.titleHighlight,
+          cmpLead: c.lead,
+          cmpIntroHtml: c.introHtml,
+          cmpTableTitle: c.tableTitle,
+          cmpCompetitor: c.competitor,
+          cmpRows: compareRows(c, content[lang].productName),
+          cmpTableNote: c.tableNote,
+          cmpReasonsTitle: c.reasonsTitle,
+          cmpReasons: compareReasons(c.reasons),
+          cmpReplaceTitle: c.replaceTitle,
+          cmpReplaceAnswer: c.replaceAnswer,
+          cmpReplaceBody: c.replaceBody,
+          cmpClosingTitle: c.closingTitle,
+          cmpClosingTagline: c.closingTagline,
+          cmpClosingBody: c.closingBody,
+          cmpLegal: c.legal,
+        },
+        jsonLd: structuredData({
+          lang,
+          url,
+          title: c.metaTitle,
+          description: c.metaDescription,
+          breadcrumb: [{ name: c.breadcrumb, url }],
         }),
       });
     }

@@ -16,7 +16,7 @@ export const authors = {
 };
 
 export const categories = {
-  argumently: { fr: 'Argumently', en: 'Argumently' },
+  argumently: { fr: 'Plateforme collaborative d’aide à la décision', en: 'Collaborative decision-support platform' },
   'argument-mining': { fr: 'Argument mining', en: 'Argument mining' },
   'ia-locale': { fr: 'IA locale', en: 'Local AI' },
   'decision-collaborative': { fr: 'Décision collaborative', en: 'Collaborative decision-making' },

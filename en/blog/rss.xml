@@ -4,7 +4,7 @@
     <title>Artifici blog</title>
     <link>https://artifici.ai/en/blog/</link>
     <atom:link href="https://artifici.ai/en/blog/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>Our work on Argumently, argument mining, local AI and collaborative decision-making.</description>
+    <description>Our work on our collaborative decision-support platform, argument mining and local AI.</description>
     <language>en-CA</language>
   </channel>
 </rss>

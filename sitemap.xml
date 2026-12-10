@@ -25,6 +25,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/confidentialite/"/>
   </url>
   <url>
+    <loc>https://artifici.ai/plateforme/vs-microsoft-365/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/vs-microsoft-365/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/platform/vs-microsoft-365/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/vs-microsoft-365/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
+  </url>
+  <url>
     <loc>https://artifici.ai/blogue/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/blogue/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/blog/"/>

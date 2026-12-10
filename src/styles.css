@@ -191,4 +191,54 @@
   .longform-table td {
     @apply border-t border-primary-100 px-4 py-3 align-top dark:border-primary-700;
   }
+
+  /* Tableau des pages comparatives : colonne Argumently mise en valeur, une carte par critère sur téléphone. */
+  .compare-table th,
+  .compare-table td {
+    @apply border-t border-primary-100 px-5 py-4 align-top dark:border-primary-700;
+  }
+
+  .compare-table thead th {
+    @apply border-t-0 bg-primary-50 text-xs font-bold uppercase tracking-wider text-primary-700 dark:bg-primary-800 dark:text-primary-200;
+  }
+
+  .compare-table tbody th {
+    @apply font-semibold;
+  }
+
+  .compare-table td {
+    @apply text-primary-700 dark:text-primary-200;
+  }
+
+  .compare-table .compare-ours {
+    @apply bg-primary-50/60 font-semibold text-primary-900 dark:bg-primary-800/60 dark:text-white;
+  }
+
+  .compare-table thead .compare-ours {
+    @apply bg-primary-500 text-white dark:bg-primary-500;
+  }
+
+  @media (max-width: 639px) {
+    .compare-table thead {
+      @apply sr-only;
+    }
+
+    .compare-table tbody tr {
+      @apply mb-4 block overflow-hidden rounded-2xl ring-1 ring-primary-100 dark:ring-primary-700;
+    }
+
+    .compare-table tbody th,
+    .compare-table tbody td {
+      @apply block;
+    }
+
+    .compare-table tbody th {
+      @apply border-t-0;
+    }
+
+    .compare-table td::before {
+      @apply mb-1 block text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-300;
+      content: attr(data-label);
+    }
+  }
 }

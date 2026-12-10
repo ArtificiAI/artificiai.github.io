@@ -1,0 +1,76 @@
+    <!-- Page comparative : textes dans src/comparatifs.js, libellés communs dans src/content.js. -->
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">{{compareEyebrow}}</p>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
+          {{cmpTitle}}
+          <span class="underline decoration-amber-500 lg:whitespace-nowrap decoration-[0.08em] underline-offset-[0.2em]">{{cmpTitleHighlight}}</span>
+        </h1>
+        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">{{cmpLead}}</p>
+        <div class="lead mx-auto mt-6 max-w-2xl space-y-4">
+{{{cmpIntroHtml}}}
+        </div>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            {{productCta}}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">{{newTab}}</span>
+          </a>
+          <a href="#comparatif" class="btn-secondary">{{compareSeeTable}}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparatif" class="mx-auto max-w-4xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <h2 class="section-title">{{cmpTableTitle}}</h2>
+      <div class="mt-10 overflow-hidden rounded-2xl ring-1 ring-primary-100 dark:ring-primary-700 max-sm:overflow-visible max-sm:rounded-none max-sm:ring-0">
+        <table class="compare-table w-full border-collapse text-left">
+          <thead>
+            <tr>
+              <th scope="col">{{compareCriterion}}</th>
+              <th scope="col">{{cmpCompetitor}}</th>
+              <th scope="col" class="compare-ours">{{productName}}</th>
+            </tr>
+          </thead>
+          <tbody>
+{{{cmpRows}}}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm italic text-primary-600 dark:text-primary-300">{{cmpTableNote}}</p>
+    </section>
+
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <h2 class="section-title">{{cmpReasonsTitle}}</h2>
+        <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+{{{cmpReasons}}}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <h2 class="section-title">{{cmpReplaceTitle}}</h2>
+      <p class="mt-6 text-xl font-bold text-primary-500 dark:text-amber-400">{{cmpReplaceAnswer}}</p>
+      <p class="lead mt-4">{{cmpReplaceBody}}</p>
+    </section>
+
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
+      <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 md:py-24 lg:px-8">
+        <h2 class="text-3xl font-bold tracking-tight md:text-4xl">{{cmpClosingTitle}}</h2>
+        <p class="mt-6 text-xl font-semibold text-primary-100">{{cmpClosingTagline}}</p>
+        <p class="mt-4 text-lg leading-relaxed text-primary-200">{{cmpClosingBody}}</p>
+        <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer"
+          class="btn mt-10 bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
+          {{productCta}}
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+          </svg>
+          <span class="sr-only">{{newTab}}</span>
+        </a>
+        <p class="mt-10 font-semibold">{{compareSignature}}</p>
+        <p class="mx-auto mt-6 max-w-2xl text-xs text-primary-300">{{cmpLegal}}</p>
+      </div>
+    </section>
