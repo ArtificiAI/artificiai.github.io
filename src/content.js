@@ -11,6 +11,8 @@ const ARGUMENTLY_URL = 'https://argumently.artifici.ai/fr-ca/argumently';
 const shared = {
   formUrl: FORM_URL,
   argumentlyUrl: ARGUMENTLY_URL,
+  // Sententiae : moteur d’intelligence argumentative d’Artifici, sur lequel repose la plateforme
+  sententiaeUrl: 'https://sententiae.ai/',
   linkedinUrl: 'https://www.linkedin.com/company/artifici',
   githubUrl: 'https://github.com/ArtificiAI',
 };
@@ -85,6 +87,8 @@ export default {
     benefit3: 'Décisions traçables et historiques',
     benefit3a: 'Traçabilité des décisions',
     benefit3b: 'Historisation des décisions',
+    productEngineBefore: 'Propulsée par',
+    productEngineAfter: ', le moteur d’intelligence argumentative d’Artifici.',
     productCta: 'Découvrir la plateforme',
     productName: 'Plateforme collaborative d’aide à la décision',
     // Pages comparatives (src/comparatifs.js)
@@ -225,6 +229,8 @@ export default {
     benefit3: 'Traceable and documented decisions',
     benefit3a: 'Decision traceability',
     benefit3b: 'Decision history preserved',
+    productEngineBefore: 'Powered by',
+    productEngineAfter: ', Artifici’s argument intelligence engine.',
     productCta: 'Discover the platform',
     productName: 'Collaborative decision-support platform',
     compareEyebrow: 'Comparison',
