@@ -4,7 +4,7 @@
 // that every id and every cell has its translation.
 
 export const sources = {
-  a: { name: 'Collaborative decision-support platform · Artifici documentation', kind: 'Internal documentation', note: 'Features described by Artifici as of December 11, 2026. They can be verified during a demo.' },
+  a: { name: 'Collaborative decision-support platform · Artifici documentation', kind: 'Internal documentation', note: 'Features described by Artifici. They can be verified during a demo.' },
   k: { name: 'Kialo · help center', kind: 'Publisher' },
   kt: { name: 'Kialo · discussion tree', kind: 'Publisher' },
   kv: { name: 'Kialo · voting on claims', kind: 'Publisher' },
@@ -145,7 +145,6 @@ export const rows = {
 // Page copy. Fields ending in “Html” accept markup; the others are escaped.
 export const page = {
   slug: 'decision-tools-comparison',
-  sourcesDateLabel: 'December 11, 2026',
   metaTitle: 'Collective decision tools: Kialo, Loomio, Pol.is, Decidim, Consider.it',
   metaDescription:
     'Kialo, Loomio, Pol.is, Decidim, Consider.it and our decision-support platform: documented capabilities, other approaches and verifiable sources.',
@@ -157,7 +156,6 @@ export const page = {
   title: 'Choose how to',
   titleHighlight: 'decide together.',
   lead: 'Compare the approaches and documented capabilities of six collective decision tools. Only one natively integrates argument mining and argument mapping: our platform.',
-  sourcesLabel: 'Sources consulted on',
   metaEditor: 'Comparison published by Artifici',
   methodLink: 'Read the comparison scope',
   explore: 'Explore the grid ↓',

@@ -2,9 +2,9 @@
 // Repris de la branche feature/argumently-pages (grille du 18 octobre 2026) et généré par scripts/lib/site.js.
 // Données : sources (références citées), products (colonnes, la plateforme en premier), rows (critères, une cellule
 // par produit dans l’ordre de products), statuses. Textes de la page : export page, en bas du fichier.
-// Avant de modifier une cellule, vérifiez la source citée et mettez à jour page.sourcesDate.
+// Avant de modifier une cellule, vérifiez la source citée.
 export const sources = {
- a:{name:'Plateforme collaborative d’aide à la décision · documentation d’Artifici',url:null,kind:'Documentation interne',note:'Fonctionnalités décrites par Artifici au 11 décembre 2026. Elles se vérifient lors d’une démonstration.'},
+ a:{name:'Plateforme collaborative d’aide à la décision · documentation d’Artifici',url:null,kind:'Documentation interne',note:'Fonctionnalités décrites par Artifici. Elles se vérifient lors d’une démonstration.'},
  k:{name:'Kialo · centre d’aide',url:'https://support.kialo.com/en/',kind:'Éditeur'},
  kt:{name:'Kialo · arbre de discussion',url:'https://support.kialo.com/en/hc/discussion-tree/',kind:'Éditeur'},
  kv:{name:'Kialo · votes sur les arguments',url:'https://support.kialo.com/en/hc/about-voting/',kind:'Éditeur'},
@@ -102,8 +102,6 @@ const nb = ' ';
 // Textes de la page. Les champs se terminant par « Html » acceptent du balisage ; les autres sont échappés.
 export const page = {
   slug: 'comparatif-outils',
-  sourcesDate: '2026-12-11',
-  sourcesDateLabel: '11 décembre 2026',
   metaTitle: 'Outils de décision collective : Kialo, Loomio, Pol.is, Decidim, Consider.it',
   metaDescription:
     'Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.',
@@ -115,7 +113,6 @@ export const page = {
   title: 'Choisir comment',
   titleHighlight: 'décider ensemble.',
   lead: 'Comparez les approches et les capacités documentées de six outils de décision collective. Un seul intègre nativement l’argument mining et l’argument mapping : notre plateforme.',
-  sourcesLabel: 'Sources consultées le',
   metaEditor: 'Comparatif édité par Artifici',
   methodLink: 'Lire le périmètre de comparaison',
   explore: 'Explorer la grille ↓',

@@ -686,6 +686,17 @@
         });
       });
 
+      function openDetailsFor(hash) {
+        var target = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+        for (var el = target; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+      }
+      openDetailsFor(location.hash);
+      window.addEventListener('hashchange', function () { openDetailsFor(location.hash); });
+      document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[href^="#"]');
+        if (link) openDetailsFor(link.getAttribute('href'));
+      });
+
       document.querySelectorAll('[data-cookie-settings]').forEach(function (button) {
         button.addEventListener('click', function () {
           if (typeof window.openAxeptioCookies === 'function') window.openAxeptioCookies();
