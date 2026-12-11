@@ -23,9 +23,8 @@
     <section id="grille" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8" aria-labelledby="grille-titre">
       <div class="max-w-3xl">
         <h2 id="grille-titre" class="section-title">{{toolsGridTitle}}</h2>
-        <p class="lead mt-5">{{toolsGridIntro}}</p>
       </div>
-      <p class="mt-8 max-w-3xl rounded-2xl border-l-4 border-amber-500 bg-primary-50 px-6 py-5 font-semibold text-primary-800 dark:bg-primary-800 dark:text-primary-100">{{toolsDifferentiator}}</p>
+      <p class="mt-8 max-w-3xl rounded-2xl bg-primary-50 px-6 py-5 font-semibold text-primary-800 dark:bg-primary-800 dark:text-primary-100">{{toolsDifferentiator}}</p>
       <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
 {{{toolsLegend}}}
         <li class="italic">{{toolsLegendNote}}</li>
@@ -68,9 +67,8 @@
         <div class="mt-10 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-700 dark:border-primary-700">
 {{{toolsFaq}}}
         </div>
-        <h3 class="mt-14 text-xl font-bold">{{toolsSourcesTitle}}</h3>
-        <p class="mt-2 text-primary-600 dark:text-primary-300">{{toolsSourcesIntro}}</p>
-        <ol class="mt-6 space-y-3">
+        <h3 class="mt-12 text-base font-bold">{{toolsSourcesTitle}} <span class="font-normal text-primary-600 dark:text-primary-300">· {{toolsSourcesIntro}}</span></h3>
+        <ol class="mt-3 grid gap-x-8 gap-y-1.5 text-sm leading-snug sm:grid-cols-2">
 {{{toolsSources}}}
         </ol>
       </div>

@@ -26,7 +26,7 @@ export const sources = {
 };
 
 export const products = {
-  plateforme: { name: 'Our platform', tag: 'Argumentation & decision', summary: 'The only one to natively integrate argument mining and argument mapping, all the way to a justified decision.', scope: 'Available · sovereign by design', good: 'Prepare a collective decision by structuring contributions and options.', limit: 'Features are presented in a demo, on a topic specific to your organization.' },
+  plateforme: { name: 'Our platform', tag: 'Argumentation & decision', summary: 'The only one to natively integrate argument mining and argument mapping, all the way to a justified decision.', scope: 'Sovereign by design', good: 'Prepare a collective decision by structuring contributions and options.', limit: 'Features are presented in a demo, on a topic specific to your organization.' },
   kialo: { name: 'Kialo', tag: 'Structured debate', summary: 'Build and explore a debate as pro and con claims.', scope: 'Kialo.com · excluding Kialo Edu', good: 'Examine the reasons that support or challenge a thesis.', limit: 'Impact voting on claims is distinct from a governance vote.' },
   loomio: { name: 'Loomio', tag: 'Deliberation & polls', summary: 'Discuss, vote and record a group’s decisions.', scope: 'Service documentation', good: 'Run a committee with several decision methods.', limit: 'Argument mapping and automatic extraction are not established in the sources used.' },
   polis: { name: 'Pol.is', tag: 'Opinion groups', summary: 'Identify opinion groups and the agreements that cut across them.', scope: 'Documented Polis core', good: 'Explore convergence and divergence in a consultation.', limit: 'The opinion map represents people’s responses, not the logical links between arguments.' },
@@ -162,7 +162,6 @@ export const page = {
   methodLink: 'Read the comparison scope',
   explore: 'Explore the grid ↓',
   gridTitle: 'Different approaches. Concrete criteria.',
-  gridIntro: 'Open a cell to see its explanation and sources.',
   differentiator:
     'Of the six tools compared, only our platform natively integrates both argument mining (extracting arguments) and argument mapping (mapping arguments). See the “Automatic argument extraction” and “Debate mapping” rows.',
   legendNote: 'Not documented does not mean absent.',

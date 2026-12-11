@@ -25,7 +25,7 @@ export const sources = {
  cu:{name:'Consider.it · observation d’usage, Auckland',url:'https://bpb-ap-se2.wpmucdn.com/blogs.auckland.ac.nz/dist/2/799/files/2024/06/Supplementary-material-Consider.it-data-NIF-final.pdf',kind:'Étude d’usage · 2024',note:'Document de l’Université d’Auckland / Koi Tū, page 1. Décrit un usage observé; la disponibilité actuelle des fonctions doit être confirmée.'}
 };
 export const products = [
- {id:'plateforme',name:'Notre plateforme',tag:'Argumentation & décision',summary:'Seule à intégrer nativement argument mining et argument mapping, jusqu’à la décision justifiée.',scope:'Disponible · souveraine dès la conception',good:'Préparer une décision collective en structurant les contributions et les options.',limit:'Les fonctionnalités se présentent en démonstration, sur un sujet propre à votre organisation.',refs:['a']},
+ {id:'plateforme',name:'Notre plateforme',tag:'Argumentation & décision',summary:'Seule à intégrer nativement argument mining et argument mapping, jusqu’à la décision justifiée.',scope:'Souveraine dès la conception',good:'Préparer une décision collective en structurant les contributions et les options.',limit:'Les fonctionnalités se présentent en démonstration, sur un sujet propre à votre organisation.',refs:['a']},
  {id:'kialo',name:'Kialo',tag:'Débat structuré',summary:'Construire et explorer un débat en arguments pour et contre.',scope:'Kialo.com · hors Kialo Edu',good:'Examiner les raisons qui soutiennent ou contestent une thèse.',limit:'Le vote d’impact sur les arguments est distinct d’un scrutin de gouvernance.',refs:['kt','kv']},
  {id:'loomio',name:'Loomio',tag:'Délibération & scrutins',summary:'Discuter, voter et consigner les décisions d’un groupe.',scope:'Documentation du service',good:'Faire fonctionner un comité avec plusieurs méthodes de décision.',limit:'La cartographie argumentative et l’extraction automatique ne sont pas établies dans les sources retenues.',refs:['l','lg']},
  {id:'polis',name:'Pol.is',tag:'Groupes d’opinion',summary:'Repérer les groupes d’opinion et les accords qui les traversent.',scope:'Socle Polis documenté',good:'Explorer les convergences et divergences d’une consultation.',limit:'La cartographie des opinions représente les réponses des personnes, pas les liens logiques entre arguments.',refs:['p','pa']},
@@ -120,7 +120,6 @@ export const page = {
   methodLink: 'Lire le périmètre de comparaison',
   explore: 'Explorer la grille ↓',
   gridTitle: 'Des approches différentes. Des critères concrets.',
-  gridIntro: 'Ouvrez une cellule pour consulter son explication et ses sources.',
   // Encadré affiché sous l’introduction de la grille : notre différenciateur, appuyé par les lignes « mining » et « map ».
   differentiator:
     'Parmi les six outils comparés, seule notre plateforme intègre nativement à la fois l’argument mining (extraction des arguments) et l’argument mapping (cartographie des arguments). Voyez les lignes « Extraction automatique d’arguments » et « Cartographie du débat ».',

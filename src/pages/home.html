@@ -16,7 +16,7 @@
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-primary-700 dark:text-primary-200 md:text-xl">
             {{heroSubtitle}}</p>
           <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href="#produit" class="btn-primary">{{heroCtaPrimary}}</a>
+            <a href="#plateforme" class="btn-primary">{{heroCtaPrimary}}</a>
             <a href="#contact" class="btn-secondary">{{heroCtaSecondary}}</a>
           </div>
         </div>
@@ -99,15 +99,12 @@
       </div>
     </section>
 
-    <section id="produit" class="bg-primary-50 dark:bg-primary-800">
+    <section id="plateforme" class="bg-primary-50 dark:bg-primary-800">
+      <span id="produit" aria-hidden="true"></span><!-- ancienne ancre, gardée pour les liens existants -->
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-2xl">
             <h2 class="section-title">{{productTitle}}</h2>
-            <p
-              class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-medium text-primary-700 ring-1 ring-primary-100 dark:bg-primary-900 dark:text-primary-200 dark:ring-primary-700">
-              <span aria-hidden="true" class="h-2 w-2 rounded-full bg-emerald-500"></span>{{productStatus}}
-            </p>
             <p class="lead mt-5">{{productBody}}</p>
             <p class="mt-4 text-primary-700 dark:text-primary-200">
               {{productEngineBefore}} <a href="{{sententiaeUrl}}" target="_blank" rel="noopener noreferrer"

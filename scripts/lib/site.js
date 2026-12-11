@@ -301,8 +301,8 @@ function compareRows(c, productName) {
     .map(([criterion, other, ours]) => [
       '            <tr>',
       `              <th scope="row">${escapeHtml(criterion)}</th>`,
-      `              <td data-label="${escapeHtml(c.competitor)}">${escapeHtml(other)}</td>`,
       `              <td data-label="${escapeHtml(productName)}" class="compare-ours">${escapeHtml(ours)}</td>`,
+      `              <td data-label="${escapeHtml(c.competitor)}">${escapeHtml(other)}</td>`,
       '            </tr>',
     ].join('\n'))
     .join('\n');
@@ -323,12 +323,16 @@ function compareReasons(reasons) {
 // « Faut-il remplacer… » suivie des questions du champ faq, toutes visibles dans la page.
 const compareFaqItems = (c) => [[c.replaceTitle, `${c.replaceAnswer} ${c.replaceBody}`], ...c.faq];
 
+// Les réponses sont du texte brut (aussi repris en JSON-LD) ; la première mention de Sententiae devient un lien.
+const linkSententiae = (html) =>
+  html.replace('Sententiae', `<a href="${content.fr.sententiaeUrl}" target="_blank" rel="noopener" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Sententiae</a>`);
+
 function compareFaq(faq) {
   return faq
     .map(([question, answer]) => [
       '          <div class="py-6">',
       `            <dt class="text-lg font-semibold">${escapeHtml(question)}</dt>`,
-      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${escapeHtml(answer)}</dd>`,
+      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${linkSententiae(escapeHtml(answer))}</dd>`,
       '          </div>',
     ].join('\n'))
     .join('\n');
@@ -415,10 +419,10 @@ function toolsSources(o, lang) {
     .filter(([id]) => cited.has(id))
     .map(([id, s]) => {
       const name = s.url
-        ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(s.name)}<span class="sr-only"> ${escapeHtml(content[lang].newTab)}</span></a>`
-        : `<strong>${escapeHtml(s.name)}</strong>`;
-      const note = s.note ? `<span class="mt-1 block text-sm text-primary-600 dark:text-primary-300">${escapeHtml(s.note)}</span>` : '';
-      return `          <li id="source-${id}" class="scroll-mt-24">${name} <span class="text-sm text-primary-600 dark:text-primary-300">· ${escapeHtml(s.kind)}</span>${note}</li>`;
+        ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(s.name)}<span class="sr-only"> ${escapeHtml(content[lang].newTab)}</span></a>`
+        : `<span>${escapeHtml(s.name)}</span>`;
+      const note = s.note ? `<span class="block text-xs text-primary-600 dark:text-primary-300">${escapeHtml(s.note)}</span>` : '';
+      return `          <li id="source-${id}" class="scroll-mt-24">${name} <span class="text-xs text-primary-600 dark:text-primary-300">· ${escapeHtml(s.kind)}</span>${note}</li>`;
     })
     .join('\n');
 }
@@ -590,6 +594,7 @@ export async function buildSite({
           cmpIntroHtml: c.introHtml,
           cmpTableTitle: c.tableTitle,
           cmpCompetitor: c.competitor,
+          cmpOursNote: c.oursNote,
           cmpRows: compareRows(c, content[lang].productName),
           cmpTableNote: c.tableNote,
           cmpReasonsTitle: c.reasonsTitle,

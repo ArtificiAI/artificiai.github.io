@@ -25,6 +25,8 @@ export default [
         '<p>Elle est la seule à intégrer nativement l’argument mining, qui extrait les arguments des contributions, et l’argument mapping, qui les représente et les relie aux options. Et la souveraineté numérique fait partie de sa conception dès le départ.</p>',
       ].join('\n'),
       tableTitle: 'Deux approches, deux objectifs',
+      // Mention sous le nom de la plateforme, en tête de sa colonne.
+      oursNote: 'S’intègre à Microsoft 365 et à Teams',
       rows: [
         ['Objectif principal', 'Collaborer et analyser l’information', 'Faciliter la prise de décision collective'],
         ['Collecte des contributions', 'Oui', 'Oui'],
@@ -77,6 +79,7 @@ export default [
         '<p>It is the only one to natively integrate argument mining, which extracts the arguments from contributions, and argument mapping, which represents them and links them to the options. And digital sovereignty has been part of its design from the start.</p>',
       ].join('\n'),
       tableTitle: 'Two approaches, two goals',
+      oursNote: 'Integrates with Microsoft 365 and Teams',
       rows: [
         ['Main goal', 'Collaborate and analyze information', 'Support collective decision-making'],
         ['Gathering input', 'Yes', 'Yes'],

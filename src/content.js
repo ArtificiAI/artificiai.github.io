@@ -50,7 +50,7 @@ export default {
     newTab: '(s’ouvre dans un nouvel onglet)',
 
     navCompany: 'L’entreprise',
-    navProduct: 'Produit',
+    navProduct: 'Plateforme',
     navServices: 'Services',
     navTeam: 'L’équipe',
     navContact: 'Contact',
@@ -76,7 +76,6 @@ export default {
     why3d: 'Méthodes pragmatiques alignées sur vos processus, vos équipes et vos contraintes.',
 
     productTitle: 'Notre plateforme',
-    productStatus: 'Disponible',
     productBody:
       'Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions. Elle intègre nativement l’argument mining et l’argument mapping, et la souveraineté numérique fait partie de sa conception dès le départ.',
     benefit1: 'Performance décisionnelle accrue',
@@ -207,7 +206,7 @@ export default {
     newTab: '(opens in a new tab)',
 
     navCompany: 'Company',
-    navProduct: 'Product',
+    navProduct: 'Platform',
     navServices: 'Services',
     navTeam: 'Team',
     navContact: 'Contact',
@@ -232,7 +231,6 @@ export default {
     why3d: 'Pragmatic methods aligned with your processes, teams and constraints.',
 
     productTitle: 'Our platform',
-    productStatus: 'Available',
     productBody:
       'A collaborative decision-support platform designed to leverage collective intelligence, structure options, track objections and preserve decision history. It natively integrates argument mining and argument mapping, and digital sovereignty has been part of its design from the start.',
     benefit1: 'Improved decision performance',
