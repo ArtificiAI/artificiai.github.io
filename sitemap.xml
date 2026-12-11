@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://artifici.ai/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/"/>
   </url>
   <url>
     <loc>https://artifici.ai/en/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/"/>
@@ -30,19 +30,20 @@
   </url>
   <url>
     <loc>https://artifici.ai/plateforme/vs-microsoft-365/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/vs-microsoft-365/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
   </url>
   <url>
     <loc>https://artifici.ai/en/platform/vs-microsoft-365/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/vs-microsoft-365/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>
   </url>
   <url>
     <loc>https://artifici.ai/plateforme/comparatif-outils/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
