@@ -192,7 +192,65 @@
     @apply border-t border-primary-100 px-4 py-3 align-top dark:border-primary-700;
   }
 
-  /* Tableau des pages comparatives : colonne Argumently mise en valeur, une carte par critère sur téléphone. */
+  /* Grille du comparatif multi-outils : défilement horizontal, colonne des critères fixe, cellules dépliables. */
+  .grid-table th,
+  .grid-table td {
+    @apply border-t border-primary-100 px-4 py-4 align-top dark:border-primary-700;
+  }
+
+  .grid-table thead th {
+    @apply border-t-0 bg-primary-50 text-xs uppercase tracking-wider text-primary-700 dark:bg-primary-800 dark:text-primary-200;
+  }
+
+  .grid-table thead .grid-ours {
+    @apply bg-primary-500 text-white dark:bg-primary-500;
+  }
+
+  .grid-table tbody td.grid-ours {
+    @apply bg-primary-50/60 dark:bg-primary-800/60;
+  }
+
+  .grid-table th:first-child {
+    @apply sticky left-0 z-10 w-56 min-w-[14rem] bg-white dark:bg-primary-900;
+  }
+
+  .grid-table thead th:first-child {
+    @apply bg-primary-50 dark:bg-primary-800;
+  }
+
+  .grid-table .grid-group th {
+    @apply static bg-primary-100/60 py-2 text-xs font-bold uppercase tracking-wider text-primary-800 dark:bg-primary-700/60 dark:text-primary-100;
+  }
+
+  .grid-cell summary {
+    @apply flex cursor-pointer list-none items-start gap-2 font-semibold text-primary-900 dark:text-white;
+  }
+
+  .grid-cell summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .grid-cell > p {
+    @apply text-primary-700 dark:text-primary-200;
+  }
+
+  .grid-status {
+    @apply inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold;
+  }
+
+  .grid-status-documented {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200;
+  }
+
+  .grid-status-different {
+    @apply bg-amber-100 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200;
+  }
+
+  .grid-status-unknown {
+    @apply bg-primary-100 text-primary-700 dark:bg-primary-700 dark:text-primary-100;
+  }
+
+  /* Tableau des pages comparatives : colonne de la plateforme mise en valeur, une carte par critère sur téléphone. */
   .compare-table th,
   .compare-table td {
     @apply border-t border-primary-100 px-5 py-4 align-top dark:border-primary-700;

@@ -73,7 +73,7 @@ export default {
     why3d: 'Méthodes pragmatiques alignées sur vos processus, vos équipes et vos contraintes.',
 
     productTitle: 'Notre plateforme',
-    productStatus: 'En développement actif',
+    productStatus: 'Disponible',
     productBody:
       'Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions.',
     benefit1: 'Performance décisionnelle accrue',
@@ -226,7 +226,7 @@ export default {
     why3d: 'Pragmatic methods aligned with your processes, teams and constraints.',
 
     productTitle: 'Our platform',
-    productStatus: 'In active development',
+    productStatus: 'Available',
     productBody:
       'A collaborative decision-support platform designed to leverage collective intelligence, structure options, track objections and preserve decision history.',
     benefit1: 'Improved decision performance',

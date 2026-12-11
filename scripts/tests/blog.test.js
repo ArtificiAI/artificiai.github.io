@@ -212,6 +212,20 @@ describe('référencement', () => {
     }
   });
 
+  test('comparatif multi-outils : grille lisible sans JavaScript, sources résolues, FAQ structurée', async () => {
+    const html = await site.read('plateforme/comparatif-outils/index.html');
+    const { rows, products, sources } = await import('../../src/comparatif-outils.js');
+    assert.equal((html.match(/<details class="grid-cell">/g) || []).length, rows.length * products.length);
+    for (const anchor of new Set([...html.matchAll(/href="#source-([a-z]+)"/g)].map((m) => m[1]))) {
+      assert.ok(anchor in sources && html.includes(`id="source-${anchor}"`), `source introuvable : ${anchor}`);
+    }
+    assert.ok(!/argumently/i.test(html.replace(/platform\.artifici\.ai\/fr-ca\/argumently/g, '')), 'nom de code visible');
+    const faq = jsonLd(html).find((n) => n['@type'] === 'FAQPage');
+    for (const q of faq.mainEntity) assert.ok(html.includes(`>${q.name}<`), `question absente : ${q.name}`);
+    assert.match(await site.read('index.html'), /href="\/plateforme\/comparatif-outils\/"/);
+    assert.ok(!(await site.read('en/index.html')).includes('comparatif-outils'), 'page française liée depuis l’anglais');
+  });
+
   test('la plateforme et son moteur sont décrits dans les données structurées', async () => {
     const graph = jsonLd(await site.read('index.html'));
     const platform = graph.find((n) => n['@id'] === 'https://artifici.ai/#platform');

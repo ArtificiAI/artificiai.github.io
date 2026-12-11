@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<!-- Fichier généré par scripts/build.js à partir de src/ — ne pas modifier directement. Voir README (Développement). -->
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outils de décision collective : Kialo, Loomio, Polis, Decidim</title>
+  <meta name="description" content="Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.">
+  <link rel="canonical" href="https://artifici.ai/plateforme/comparatif-outils/">
+
+  <link rel="alternate" type="application/rss+xml" title="Blogue Artifici" href="/blogue/rss.xml">
+
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Outils de décision collective : Kialo, Loomio, Polis, Decidim">
+  <meta property="og:description" content="Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.">
+  <meta property="og:url" content="https://artifici.ai/plateforme/comparatif-outils/">
+  <meta property="og:site_name" content="Artifici.ai">
+  <meta property="og:image" content="https://artifici.ai/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Artifici — Transformez vos conversations numériques en décisions éclairées.">
+  <meta name="twitter:image" content="https://artifici.ai/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="Artifici — Transformez vos conversations numériques en décisions éclairées.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Outils de décision collective : Kialo, Loomio, Polis, Decidim">
+  <meta name="twitter:description" content="Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.">
+
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d2f4f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script>
+    // Thème et langue choisis lors d’une visite précédente, appliqués avant l’affichage.
+    (function () {
+      try {
+        var root = document.documentElement;
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          root.classList.add('dark');
+        }
+        // Seul un choix explicite de l’anglais redirige (les anciennes versions du site enregistraient « fr » par défaut),
+        // et seulement vers un vrai équivalent anglais de la page.
+        var en = '';
+        if (en && root.lang === 'fr' && localStorage.lang === 'en') location.replace(en + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    // Consentement : tout est refusé par défaut, avant le chargement de Google Analytics.
+    // Axeptio met ensuite à jour le consentement selon le choix du visiteur.
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-5FHT9F05X4');
+
+    window.axeptioSettings = {
+      clientId: "6a185b5d60a96b997fbed96e",
+      cookiesVersion: "e2dbf4e2-5469-4bd3-9322-2b7e5a4ef425",
+      googleConsentMode: {
+        default: {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          wait_for_update: 500
+        }
+      }
+    };
+  </script>
+  <script async src="https://static.axept.io/sdk.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FHT9F05X4"></script>
+
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=2bcf9f2056">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://artifici.ai/#organization",
+      "name": "Artifici",
+      "alternateName": "Artifici.ai",
+      "legalName": "Les Services en ligne Artifici inc.",
+      "url": "https://artifici.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://artifici.ai/android-chrome-512x512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Entreprise québécoise spécialisée en intelligence artificielle appliquée et en traitement du langage naturel : plateforme collaborative d’aide à la décision et services-conseil en IA.",
+      "foundingDate": "2017",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Québec",
+        "addressRegion": "QC",
+        "addressCountry": "CA"
+      },
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Francis Couture",
+          "jobTitle": "Cofondateur, PDG"
+        },
+        {
+          "@type": "Person",
+          "name": "Mikaël Gélinas",
+          "jobTitle": "Cofondateur, Scientifique de données"
+        },
+        {
+          "@type": "Person",
+          "name": "Olivier Bloch",
+          "jobTitle": "Cofondateur, Scientifique de données"
+        }
+      ],
+      "knowsAbout": [
+        "Intelligence artificielle appliquée",
+        "Traitement du langage naturel",
+        "Argument mining",
+        "Argument mapping",
+        "Aide à la décision collaborative",
+        "Intelligence collective"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services-conseil en IA et NLP",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Audit et diagnostic",
+              "description": "Évaluation de vos données, de vos usages et des opportunités prioritaires.",
+              "provider": {
+                "@id": "https://artifici.ai/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Prototypes rapides",
+              "description": "Validation rapide de cas d’usage à fort impact métier.",
+              "provider": {
+                "@id": "https://artifici.ai/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fine-tuning et MLOps",
+              "description": "Adaptation de modèles, industrialisation et déploiement sécurisé.",
+              "provider": {
+                "@id": "https://artifici.ai/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Formation et transfert",
+              "description": "Montée en compétence de vos équipes techniques et métiers.",
+              "provider": {
+                "@id": "https://artifici.ai/#organization"
+              }
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/artifici",
+        "https://twitter.com/ArtificiAI",
+        "https://github.com/ArtificiAI"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://artifici.ai/#platform",
+      "name": "Plateforme collaborative d’aide à la décision",
+      "description": "Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions.",
+      "url": "https://platform.artifici.ai/fr-ca/argumently",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "fr-CA",
+      "creator": {
+        "@id": "https://artifici.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://artifici.ai/#organization"
+      },
+      "isBasedOn": {
+        "@id": "https://sententiae.ai/#engine"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://sententiae.ai/#engine",
+      "name": "Sententiae",
+      "description": "Moteur d’intelligence argumentative d’Artifici : il transforme les contributions humaines en structures de raisonnement claires et traçables.",
+      "url": "https://sententiae.ai/",
+      "applicationCategory": "DeveloperApplication",
+      "creator": {
+        "@id": "https://artifici.ai/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://artifici.ai/#website",
+      "url": "https://artifici.ai/",
+      "name": "Artifici",
+      "inLanguage": [
+        "fr-CA",
+        "en-CA"
+      ],
+      "publisher": {
+        "@id": "https://artifici.ai/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://artifici.ai/plateforme/comparatif-outils/#webpage",
+      "url": "https://artifici.ai/plateforme/comparatif-outils/",
+      "name": "Outils de décision collective : Kialo, Loomio, Polis, Decidim",
+      "description": "Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.",
+      "inLanguage": "fr-CA",
+      "isPartOf": {
+        "@id": "https://artifici.ai/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://artifici.ai/plateforme/comparatif-outils/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://artifici.ai/plateforme/comparatif-outils/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Artifici",
+          "item": "https://artifici.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comparatif des outils de décision collective",
+          "item": "https://artifici.ai/plateforme/comparatif-outils/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://artifici.ai/plateforme/comparatif-outils/#faq",
+      "inLanguage": "fr-CA",
+      "isPartOf": {
+        "@id": "https://artifici.ai/plateforme/comparatif-outils/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que signifient les statuts de la grille ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Documenté : la source décrit la capacité, sans garantie sur chaque offre ou déploiement. Autre approche : le besoin est traité différemment. À confirmer : les sources retenues ne suffisent pas pour conclure, ce qui ne prouve pas l’absence de la capacité."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est le périmètre de la comparaison ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kialo.com est comparé, sans extrapoler les fonctions de Kialo Edu. Polis est évalué sur le socle décrit par son mainteneur, sans généraliser aux nouvelles variantes. Pour Decidim, les composants et versions activés comptent ; les extensions tierces ne sont pas évaluées. Consider.it est documenté par son dépôt officiel et une étude d’usage publiée en 2024 : les fonctions observées à cette date ne garantissent pas leur disponibilité actuelle. Aucun des services n’a fait l’objet d’un test fonctionnel connecté."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ces critères et ces outils ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme : relier l’analyse des contributions, leur représentation et la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle différence entre argument mining, cartographie et IA ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’argument mining analyse les composantes d’une argumentation. L’argument mapping les représente et, selon le modèle, explicite leurs relations. Une carte statistique d’opinions et un arbre d’arguments répondent à des questions différentes. Une mention d’IA ne suffit pas à établir une extraction d’arguments ; inversement, une technique statistique comme celle de Polis constitue une capacité d’analyse réelle."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body class="bg-white font-sans text-primary-900 antialiased dark:bg-primary-900 dark:text-primary-50">
+  <a href="#contenu"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-primary-800 focus:shadow-lg">Aller au contenu</a>
+
+  <header
+    class="sticky top-0 z-50 border-b border-primary-100 bg-white/90 backdrop-blur dark:border-primary-800 dark:bg-primary-900/85">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="/" class="shrink-0" aria-label="Artifici — accueil">
+        <img src="/img/artifici_noir-300x62.png" alt="" width="150" height="31" class="block h-auto w-28 dark:hidden sm:w-[150px]">
+        <img src="/img/artifici_blanc-300x62.png" alt="" width="150" height="31" class="hidden h-auto w-28 dark:block sm:w-[150px]">
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:block">
+        <ul class="flex gap-6 text-sm font-medium lg:gap-7">
+          <li><a href="/#entreprise" class="hover:text-primary-500 dark:hover:text-primary-200">L’entreprise</a></li>
+          <li><a href="/#produit" class="hover:text-primary-500 dark:hover:text-primary-200">Produit</a></li>
+          <li><a href="/#services" class="hover:text-primary-500 dark:hover:text-primary-200">Services</a></li>
+          <li><a href="/#equipe" class="hover:text-primary-500 dark:hover:text-primary-200">L’équipe</a></li>
+          <li><a href="/blogue/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Blogue</a></li>
+          <li><a href="/#contact" class="hover:text-primary-500 dark:hover:text-primary-200">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-1 sm:gap-3">
+        <nav aria-label="Langue"
+          class="inline-flex rounded-lg border border-primary-200 p-1 text-xs font-medium dark:border-primary-700 sm:text-sm">
+          <a href="/plateforme/comparatif-outils/" lang="fr" hreflang="fr" data-lang="fr" aria-current="page"
+            class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
+            <span class="sr-only">Français</span><span aria-hidden="true">FR</span>
+          </a>
+          <a href="/en/" lang="en" hreflang="en" data-lang="en" aria-current="false"
+            class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
+            <span class="sr-only">English</span><span aria-hidden="true">EN</span>
+          </a>
+        </nav>
+
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Thème sombre"
+          class="rounded-full p-2 hover:bg-primary-50 dark:hover:bg-primary-800">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+          </svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+          </svg>
+        </button>
+
+        <button id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Menu" class="group rounded-lg p-2 hover:bg-primary-50 dark:hover:bg-primary-800 md:hidden">
+          <svg class="h-6 w-6 group-aria-expanded:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="hidden h-6 w-6 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Menu"
+      class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
+      <ul class="text-base font-medium">
+        <li><a href="/#entreprise" class="block py-2.5">L’entreprise</a></li>
+        <li><a href="/#produit" class="block py-2.5">Produit</a></li>
+        <li><a href="/#services" class="block py-2.5">Services</a></li>
+        <li><a href="/#equipe" class="block py-2.5">L’équipe</a></li>
+        <li><a href="/blogue/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Blogue</a></li>
+        <li><a href="/#contact" class="block py-2.5">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- Comparatif multi-outils : données et textes dans src/comparatif-outils.js, rendu dans scripts/lib/site.js. -->
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Décision collective · Guide comparatif</p>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
+          Choisir comment
+          <span class="underline decoration-amber-500 decoration-[0.08em] underline-offset-[0.2em]">décider ensemble.</span>
+        </h1>
+        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">Comparez les approches et les capacités documentées de six outils de décision collective.</p>
+        <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
+          <span>Sources consultées le <time datetime="2026-10-18" class="font-semibold">18 octobre 2026</time></span>
+          <span aria-hidden="true">·</span>
+          <span>Comparatif édité par Artifici</span>
+          <span aria-hidden="true">·</span>
+          <a href="#methode" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Lire le périmètre de comparaison</a>
+        </p>
+        <div class="mt-10 flex justify-center">
+          <a href="#grille" class="btn-primary">Explorer la grille ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="grille" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8" aria-labelledby="grille-titre">
+      <div class="max-w-3xl">
+        <h2 id="grille-titre" class="section-title">Des approches différentes. Des critères concrets.</h2>
+        <p class="lead mt-5">Ouvrez une cellule pour consulter son explication et ses sources.</p>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
+        <li class="inline-flex items-center gap-2"><span class="grid-status grid-status-documented" aria-hidden="true">✓</span>Documenté</li>
+        <li class="inline-flex items-center gap-2"><span class="grid-status grid-status-different" aria-hidden="true">↔</span>Autre approche</li>
+        <li class="inline-flex items-center gap-2"><span class="grid-status grid-status-unknown" aria-hidden="true">?</span>À confirmer</li>
+        <li class="italic">Non documenté ne signifie pas absent.</li>
+      </ul>
+      <div class="mt-8 overflow-x-auto rounded-2xl ring-1 ring-primary-100 dark:ring-primary-700" tabindex="0" role="region" aria-labelledby="grille-legende">
+        <table class="grid-table w-full min-w-[64rem] border-collapse text-left text-sm">
+          <caption id="grille-legende" class="sr-only">Comparaison des capacités documentées des outils de décision collective</caption>
+          <thead>
+            <tr>
+              <th scope="col">Critère</th>
+              <th scope="col" class="grid-ours">
+                <span class="block text-base font-bold normal-case tracking-normal">Notre plateforme</span>
+                <span class="mt-1 block font-medium normal-case tracking-normal">Argumentation &amp; décision</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Disponible · intégrée à Microsoft 365 et Teams</span>
+              </th>
+              <th scope="col">
+                <span class="block text-base font-bold normal-case tracking-normal">Kialo</span>
+                <span class="mt-1 block font-medium normal-case tracking-normal">Débat structuré</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Kialo.com · hors Kialo Edu</span>
+              </th>
+              <th scope="col">
+                <span class="block text-base font-bold normal-case tracking-normal">Loomio</span>
+                <span class="mt-1 block font-medium normal-case tracking-normal">Délibération &amp; scrutins</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Documentation du service</span>
+              </th>
+              <th scope="col">
+                <span class="block text-base font-bold normal-case tracking-normal">Pol.is</span>
+                <span class="mt-1 block font-medium normal-case tracking-normal">Groupes d’opinion</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Socle Polis documenté</span>
+              </th>
+              <th scope="col">
+                <span class="block text-base font-bold normal-case tracking-normal">Decidim</span>
+                <span class="mt-1 block font-medium normal-case tracking-normal">Participation démocratique</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Socle &amp; composants documentés</span>
+              </th>
+              <th scope="col">
+                <span class="block text-base font-bold normal-case tracking-normal">Consider.it</span>
+                <span class="mt-1 block font-medium normal-case tracking-normal">Positions &amp; raisons</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Dépôt officiel &amp; usage 2024</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grid-group"><th colspan="7" scope="colgroup">Comprendre les contributions</th></tr>
+            <tr>
+              <th scope="row">Structuration des contributions<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Comment une intervention devient-elle un élément exploitable?</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Contributions qualifiées par option</span></summary>
+                  <p class="mt-2">Chaque contribution est qualifiée selon son rôle dans le débat et rattachée à une option.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Arguments pour / contre</span></summary>
+                  <p class="mt-2">Les contributions sont organisées autour de thèses et de branches argumentatives.</p>
+                  <p class="mt-2 text-xs"><a href="#source-k" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · centre d’aide</a> · <a href="#source-kt" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · arbre de discussion</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Discussions et propositions</span></summary>
+                  <p class="mt-2">La discussion prépare des propositions soumises au groupe.</p>
+                  <p class="mt-2 text-xs"><a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Énoncés et réactions</span></summary>
+                  <p class="mt-2">Les participants soumettent des énoncés et réagissent par accord, désaccord ou passage.</p>
+                  <p class="mt-2 text-xs"><a href="#source-p" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · fonctionnement</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Propositions et commentaires</span></summary>
+                  <p class="mt-2">Les composants organisent les propositions et les commentaires favorables, défavorables ou neutres.</p>
+                  <p class="mt-2 text-xs"><a href="#source-d" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · fonctionnalités</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Pour / contre par proposition</span></summary>
+                  <p class="mt-2">L’étude d’usage décrit des raisons pour et contre, associées aux positions exprimées.</p>
+                  <p class="mt-2 text-xs"><a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Extraction automatique d’arguments<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Transformer un texte libre en éléments distincts, puis les vérifier.</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Structuration assistée et validée</span></summary>
+                  <p class="mt-2">L’assistant propose une structuration de la contribution; la personne la vérifie avant publication.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">La fonction « Extracting Claims » déplace une branche vers une discussion distincte; elle ne documente pas une extraction NLP.</p>
+                  <p class="mt-2 text-xs"><a href="#source-k" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · centre d’aide</a> · <a href="#source-ke" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · fonction « Extracting Claims »</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Cette capacité n’est pas établie dans les sources consultées. Cela ne prouve pas son absence.</p>
+                  <p class="mt-2 text-xs"><a href="#source-l" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · types de scrutin</a> · <a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Analyse des votes</span></summary>
+                  <p class="mt-2">Le socle décrit des algorithmes appliqués à la matrice d’opinions, et non une extraction linguistique des arguments.</p>
+                  <p class="mt-2 text-xs"><a href="#source-pa" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · algorithmes du socle</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Cette capacité n’est pas établie dans les sources consultées. Cela ne prouve pas son absence.</p>
+                  <p class="mt-2 text-xs"><a href="#source-d" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · fonctionnalités</a> · <a href="#source-dp" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · composant propositions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Cette capacité n’est pas établie dans les sources consultées. Cela ne prouve pas son absence.</p>
+                  <p class="mt-2 text-xs"><a href="#source-c" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · dépôt officiel</a> · <a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cartographie du débat<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Distinguer une carte d’arguments d’une visualisation d’opinions.</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Options et contributions</span></summary>
+                  <p class="mt-2">Une cartographie relie la question, les options et les contributions.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Arbre d’arguments</span></summary>
+                  <p class="mt-2">La vue montre la thèse, les arguments et leurs branches.</p>
+                  <p class="mt-2 text-xs"><a href="#source-kt" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · arbre de discussion</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Cette capacité n’est pas établie dans les sources consultées. Cela ne prouve pas son absence.</p>
+                  <p class="mt-2 text-xs"><a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a> · <a href="#source-l" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · types de scrutin</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Carte des opinions</span></summary>
+                  <p class="mt-2">Les groupes sont établis à partir des réactions des participants. Ce n’est pas un arbre d’arguments.</p>
+                  <p class="mt-2 text-xs"><a href="#source-p" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · fonctionnement</a> · <a href="#source-pa" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · algorithmes du socle</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Les cartes géographiques et les espaces participatifs ne suffisent pas à établir une cartographie argumentative.</p>
+                  <p class="mt-2 text-xs"><a href="#source-d" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · fonctionnalités</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Distribution des positions</span></summary>
+                  <p class="mt-2">La visualisation expose les positions sur une échelle et les raisons associées.</p>
+                  <p class="mt-2 text-xs"><a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr class="grid-group"><th colspan="7" scope="colgroup">Délibérer et décider</th></tr>
+            <tr>
+              <th scope="row">Révision et validation humaines<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Qui peut revoir une contribution avant ou après sa publication?</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Validation par l’auteur</span></summary>
+                  <p class="mt-2">Les propositions de l’assistant sont vérifiées par la personne avant publication.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Suggestions et révision</span></summary>
+                  <p class="mt-2">Les contributions des « Suggesters » passent par l’approbation des administrateurs.</p>
+                  <p class="mt-2 text-xs"><a href="#source-kr" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · rôles et permissions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Délibération sur les propositions</span></summary>
+                  <p class="mt-2">Les participants examinent les propositions et se prononcent; ce n’est pas une validation d’extraction IA documentée.</p>
+                  <p class="mt-2 text-xs"><a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Modération des énoncés</span></summary>
+                  <p class="mt-2">Le responsable peut approuver, rejeter ou laisser un énoncé non modéré.</p>
+                  <p class="mt-2 text-xs"><a href="#source-pm" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · modération</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Réponse et édition encadrées</span></summary>
+                  <p class="mt-2">Le composant propositions prévoit des règles d’édition et une réponse des administrateurs.</p>
+                  <p class="mt-2 text-xs"><a href="#source-dp" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · composant propositions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Positions révisables</span></summary>
+                  <p class="mt-2">Les participants peuvent revoir leur position après lecture des arguments.</p>
+                  <p class="mt-2 text-xs"><a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Rôles et périmètre de décision<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Distinguer la contribution des actions réservées aux responsables.</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Décideurs et participants</span></summary>
+                  <p class="mt-2">Le scrutin et la finalisation sont réservés aux personnes habilitées.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Six rôles de discussion</span></summary>
+                  <p class="mt-2">Propriétaire, administrateur, éditeur, rédacteur, suggesteur et lecteur disposent de permissions distinctes.</p>
+                  <p class="mt-2 text-xs"><a href="#source-kr" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · rôles et permissions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Participation et poids de vote</span></summary>
+                  <p class="mt-2">Des personnes peuvent contribuer avec un poids de vote nul, selon la configuration de gouvernance.</p>
+                  <p class="mt-2 text-xs"><a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Responsables et participants</span></summary>
+                  <p class="mt-2">Le responsable gère la consultation et la modération. Un rôle de décideur final n’est pas établi ici.</p>
+                  <p class="mt-2 text-xs"><a href="#source-p" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · fonctionnement</a> · <a href="#source-pm" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · modération</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Permissions configurables</span></summary>
+                  <p class="mt-2">Les permissions et les étapes peuvent encadrer création, soutien, vote et réponse aux propositions.</p>
+                  <p class="mt-2 text-xs"><a href="#source-dp" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · composant propositions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Cette capacité n’est pas établie dans les sources consultées. Cela ne prouve pas son absence.</p>
+                  <p class="mt-2 text-xs"><a href="#source-c" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · dépôt officiel</a> · <a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Vote et modes de décision<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Les votes n’expriment pas tous la même chose.</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Scrutin des décideurs</span></summary>
+                  <p class="mt-2">Le scrutin des décideurs est distinct des réactions aux arguments.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Impact des arguments</span></summary>
+                  <p class="mt-2">Les votes évaluent l’impact d’un argument sur son parent; ils ne constituent pas à eux seuls une décision organisationnelle.</p>
+                  <p class="mt-2 text-xs"><a href="#source-kv" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · votes sur les arguments</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Plusieurs types de scrutin</span></summary>
+                  <p class="mt-2">Choix, score, allocation de points, classement et élections STV sont documentés.</p>
+                  <p class="mt-2 text-xs"><a href="#source-l" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · types de scrutin</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Accord / désaccord / passage</span></summary>
+                  <p class="mt-2">Les réactions alimentent l’analyse de la consultation. La décision institutionnelle se prend dans la démarche qui l’entoure.</p>
+                  <p class="mt-2 text-xs"><a href="#source-p" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · fonctionnement</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Votes, budgets et élections</span></summary>
+                  <p class="mt-2">Ces capacités dépendent des composants et du paramétrage du processus.</p>
+                  <p class="mt-2 text-xs"><a href="#source-d" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · fonctionnalités</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Degré d’accord</span></summary>
+                  <p class="mt-2">Les participants situent leur position sur une échelle d’accord.</p>
+                  <p class="mt-2 text-xs"><a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr class="grid-group"><th colspan="7" scope="colgroup">Conserver et agir</th></tr>
+            <tr>
+              <th scope="row">Accès aux raisons et aux sources<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Pouvoir examiner ce qui fonde une position.</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Auteurs et références</span></summary>
+                  <p class="mt-2">Chaque contribution reste associée à son auteur et aux références citées.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Références liées aux arguments</span></summary>
+                  <p class="mt-2">Une liste associe les sources aux arguments qui les citent, avec les citations éventuelles.</p>
+                  <p class="mt-2 text-xs"><a href="#source-ks" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · sources des arguments</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Raisons dans la discussion</span></summary>
+                  <p class="mt-2">Le dossier de gouvernance conserve les échanges et les raisons du choix.</p>
+                  <p class="mt-2 text-xs"><a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Énoncés et données exportables</span></summary>
+                  <p class="mt-2">Les exports permettent d’examiner les réactions et l’appartenance aux groupes; ils ne vérifient pas la vérité des énoncés.</p>
+                  <p class="mt-2 text-xs"><a href="#source-pe" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · export des données</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Propositions et pièces jointes</span></summary>
+                  <p class="mt-2">Les propositions peuvent être accompagnées de documents et de réponses officielles.</p>
+                  <p class="mt-2 text-xs"><a href="#source-dp" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · composant propositions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Raisons pour et contre</span></summary>
+                  <p class="mt-2">Les raisons et commentaires associés aux positions sont observés dans l’étude.</p>
+                  <p class="mt-2 text-xs"><a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Décision finale documentée<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">Retrouver le choix retenu et sa justification.</span></th>
+              <td class="grid-ours">
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Décision justifiée</span></summary>
+                  <p class="mt-2">La décision finale est consignée avec sa justification et reste consultable dans un registre.</p>
+                  <p class="mt-2 text-xs"><a href="#source-a" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision · documentation d’Artifici</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Un débat et ses votes sont documentés; une finalisation avec justification obligatoire n’est pas établie.</p>
+                  <p class="mt-2 text-xs"><a href="#source-k" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · centre d’aide</a> · <a href="#source-kv" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · votes sur les arguments</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Résultat et raisons conservés</span></summary>
+                  <p class="mt-2">Loomio présente un dossier consultable des décisions et de leur raisonnement.</p>
+                  <p class="mt-2 text-xs"><a href="#source-lg" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions</a> · <a href="#source-lr" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · conservation des dossiers</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-different" aria-hidden="true">↔</span><span><span class="sr-only">Autre approche : </span>Rapport de consultation</span></summary>
+                  <p class="mt-2">Le rapport restitue les opinions; il nourrit une décision prise dans le processus de gouvernance.</p>
+                  <p class="mt-2 text-xs"><a href="#source-p" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · fonctionnement</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-documented" aria-hidden="true">✓</span><span><span class="sr-only">Documenté : </span>Réponses, conclusions, résultats</span></summary>
+                  <p class="mt-2">Les propositions peuvent recevoir une réponse et les débats une conclusion. La justification obligatoire n’est pas présumée.</p>
+                  <p class="mt-2 text-xs"><a href="#source-d" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · fonctionnalités</a> · <a href="#source-dp" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · composant propositions</a></p>
+                </details>
+              </td>
+              <td>
+                <details class="grid-cell">
+                  <summary><span class="grid-status grid-status-unknown" aria-hidden="true">?</span><span><span class="sr-only">À confirmer : </span>Non établi</span></summary>
+                  <p class="mt-2">Le rapport d’usage restitue des résultats; un registre natif de décisions formelles n’est pas établi.</p>
+                  <p class="mt-2 text-xs"><a href="#source-c" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · dépôt officiel</a> · <a href="#source-cu" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland</a></p>
+                </details>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-primary-600 dark:text-primary-300 lg:hidden">Sur petit écran, faites défiler la grille horizontalement.</p>
+      <p class="mt-6 text-primary-700 dark:text-primary-200"><strong>Pas de note globale.</strong> Une différence de méthode n’est pas un défaut. Le choix dépend de la démarche à organiser.</p>
+    </section>
+
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-2 lg:px-8">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Notre démarche</p>
+          <h2 class="section-title mt-3">Plusieurs techniques. Une structure commune.</h2>
+          <p class="lead mt-5">Notre plateforme combine des modèles et des techniques pour structurer les contributions, explorer les arguments et documenter la décision.</p>
+          <p class="mt-4 font-semibold text-primary-800 dark:text-primary-100">Sa spécialisation : relier l’analyse des contributions, leur représentation et la décision, sous validation humaine.</p>
+          <p class="mt-6 text-sm italic text-primary-600 dark:text-primary-300">La plateforme est disponible et s’intègre à Microsoft 365 et à Teams. Demandez une démonstration sur un sujet propre à votre organisation.</p>
+        </div>
+        <ol class="space-y-4">
+          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+            <span class="text-2xl font-extrabold text-amber-500" aria-hidden="true">01</span>
+            <div><h3 class="text-lg font-semibold">Identifier</h3><p class="mt-1 text-primary-700 dark:text-primary-200">Repérer ce qui appuie, conteste ou nuance chaque option.</p></div>
+          </li>
+          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+            <span class="text-2xl font-extrabold text-amber-500" aria-hidden="true">02</span>
+            <div><h3 class="text-lg font-semibold">Représenter</h3><p class="mt-1 text-primary-700 dark:text-primary-200">Explorer les options et leurs contributions dans une cartographie commune.</p></div>
+          </li>
+          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+            <span class="text-2xl font-extrabold text-amber-500" aria-hidden="true">03</span>
+            <div><h3 class="text-lg font-semibold">Valider et décider</h3><p class="mt-1 text-primary-700 dark:text-primary-200">Valider les contributions, puis consigner le choix et ses raisons.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section id="methode">
+      <div class="mx-auto max-w-4xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <h2 class="section-title">Une comparaison que vous pouvez vérifier.</h2>
+        <p class="lead mt-5">Cette page est proposée par Artifici, l’entreprise qui développe la plateforme collaborative d’aide à la décision. Elle décrit un périmètre documenté, sans prétendre constituer un audit indépendant.</p>
+        <div class="mt-10 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-700 dark:border-primary-700">
+          <details class="py-5">
+            <summary class="cursor-pointer text-lg font-semibold">Que signifient les statuts de la grille ?</summary>
+            <p class="mt-3 text-primary-700 dark:text-primary-200">Documenté : la source décrit la capacité, sans garantie sur chaque offre ou déploiement. Autre approche : le besoin est traité différemment. À confirmer : les sources retenues ne suffisent pas pour conclure, ce qui ne prouve pas l’absence de la capacité.</p>
+          </details>
+          <details class="py-5">
+            <summary class="cursor-pointer text-lg font-semibold">Quel est le périmètre de la comparaison ?</summary>
+            <p class="mt-3 text-primary-700 dark:text-primary-200">Kialo.com est comparé, sans extrapoler les fonctions de Kialo Edu. Polis est évalué sur le socle décrit par son mainteneur, sans généraliser aux nouvelles variantes. Pour Decidim, les composants et versions activés comptent ; les extensions tierces ne sont pas évaluées. Consider.it est documenté par son dépôt officiel et une étude d’usage publiée en 2024 : les fonctions observées à cette date ne garantissent pas leur disponibilité actuelle. Aucun des services n’a fait l’objet d’un test fonctionnel connecté.</p>
+          </details>
+          <details class="py-5">
+            <summary class="cursor-pointer text-lg font-semibold">Pourquoi ces critères et ces outils ?</summary>
+            <p class="mt-3 text-primary-700 dark:text-primary-200">Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme : relier l’analyse des contributions, leur représentation et la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici.</p>
+          </details>
+          <details class="py-5">
+            <summary class="cursor-pointer text-lg font-semibold">Quelle différence entre argument mining, cartographie et IA ?</summary>
+            <p class="mt-3 text-primary-700 dark:text-primary-200">L’argument mining analyse les composantes d’une argumentation. L’argument mapping les représente et, selon le modèle, explicite leurs relations. Une carte statistique d’opinions et un arbre d’arguments répondent à des questions différentes. Une mention d’IA ne suffit pas à établir une extraction d’arguments ; inversement, une technique statistique comme celle de Polis constitue une capacité d’analyse réelle.</p>
+          </details>
+        </div>
+        <h3 class="mt-14 text-xl font-bold">Sources de la grille</h3>
+        <p class="mt-2 text-primary-600 dark:text-primary-300">Chaque cellule renvoie aux références pertinentes.</p>
+        <ol class="mt-6 space-y-3">
+          <li id="source-a" class="scroll-mt-24"><strong>Plateforme collaborative d’aide à la décision · documentation d’Artifici</strong> <span class="text-sm text-primary-600 dark:text-primary-300">· Documentation interne</span><span class="mt-1 block text-sm text-primary-600 dark:text-primary-300">Fonctionnalités décrites par Artifici au 18 octobre 2026. Elles se vérifient lors d’une démonstration.</span></li>
+          <li id="source-k" class="scroll-mt-24"><a href="https://support.kialo.com/en/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · centre d’aide<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-kt" class="scroll-mt-24"><a href="https://support.kialo.com/en/hc/discussion-tree/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · arbre de discussion<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-kv" class="scroll-mt-24"><a href="https://support.kialo.com/en/hc/about-voting/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · votes sur les arguments<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-kr" class="scroll-mt-24"><a href="https://support.kialo.com/en/hc/participant-roles-and-permissions/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · rôles et permissions<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-ks" class="scroll-mt-24"><a href="https://support.kialo.com/en/hc/viewing-sources-in-discussions/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · sources des arguments<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-ke" class="scroll-mt-24"><a href="https://support.kialo.com/en/hc/extracting-claims/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Kialo · fonction « Extracting Claims »<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-l" class="scroll-mt-24"><a href="https://www.loomio.com/docs/en/user_manual/polls/proposal_types" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · types de scrutin<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-lg" class="scroll-mt-24"><a href="https://www.loomio.com/boards-and-governance/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · gouvernance et décisions<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-lr" class="scroll-mt-24"><a href="https://www.loomio.com/docs/en/guides/board_processes/admin" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Loomio · conservation des dossiers<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-p" class="scroll-mt-24"><a href="https://compdemocracy.org/polis/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · fonctionnement<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Mainteneur</span></li>
+          <li id="source-pa" class="scroll-mt-24"><a href="https://compdemocracy.org/algorithms/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · algorithmes du socle<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Mainteneur</span></li>
+          <li id="source-pm" class="scroll-mt-24"><a href="https://compdemocracy.org/moderation/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · modération<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Mainteneur</span></li>
+          <li id="source-pe" class="scroll-mt-24"><a href="https://compdemocracy.org/export/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Polis · export des données<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Mainteneur</span></li>
+          <li id="source-d" class="scroll-mt-24"><a href="https://decidim.org/features/" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · fonctionnalités<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Éditeur</span></li>
+          <li id="source-dp" class="scroll-mt-24"><a href="https://docs.decidim.org/en/develop/admin/components/proposals.html" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Decidim · composant propositions<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Documentation de développement</span></li>
+          <li id="source-c" class="scroll-mt-24"><a href="https://github.com/Considerit/ConsiderIt" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · dépôt officiel<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Mainteneur</span></li>
+          <li id="source-cu" class="scroll-mt-24"><a href="https://bpb-ap-se2.wpmucdn.com/blogs.auckland.ac.nz/dist/2/799/files/2024/06/Supplementary-material-Consider.it-data-NIF-final.pdf" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">Consider.it · observation d’usage, Auckland<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> <span class="text-sm text-primary-600 dark:text-primary-300">· Étude d’usage · 2024</span><span class="mt-1 block text-sm text-primary-600 dark:text-primary-300">Document de l’Université d’Auckland / Koi Tū, page 1. Décrit un usage observé; la disponibilité actuelle des fonctions doit être confirmée.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
+      <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 md:py-24 lg:px-8">
+        <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Une décision à préparer ensemble ?</h2>
+        <p class="mt-6 text-lg leading-relaxed text-primary-200">Voyez comment notre plateforme structure les contributions et documente la décision, sur un sujet propre à votre organisation.</p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u" target="_blank" rel="noopener noreferrer"
+            class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
+            Demander une démonstration<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+          </a>
+          <a href="https://platform.artifici.ai/fr-ca/argumently" target="_blank" rel="noopener noreferrer"
+            class="btn border border-primary-600 text-white hover:bg-primary-800">
+            Découvrir la plateforme<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+          </a>
+        </div>
+        <p class="mx-auto mt-10 max-w-2xl text-xs text-primary-300">Kialo, Loomio, Pol.is, Decidim et Consider.it sont des marques de leurs détenteurs respectifs. Artifici n’est affiliée à aucun de ces éditeurs. Comparaison documentaire fournie à titre indicatif.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-primary-100 dark:border-primary-800">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr] lg:px-8">
+      <div>
+        <img src="/img/artifici_noir-300x62.png" alt="Artifici" width="120" height="25" loading="lazy" class="block dark:hidden">
+        <img src="/img/artifici_blanc-300x62.png" alt="Artifici" width="120" height="25" loading="lazy" class="hidden dark:block">
+        <p class="mt-4 max-w-xs text-primary-700 dark:text-primary-200">Intelligence artificielle appliquée et aide à la décision collaborative.</p>
+        <p class="mt-2 text-primary-600 dark:text-primary-300">Québec, Canada</p>
+      </div>
+      <nav aria-label="Navigation">
+        <h2 class="font-semibold">Navigation</h2>
+        <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
+          <li><a href="/#entreprise" class="hover:text-primary-500 dark:hover:text-white">L’entreprise</a></li>
+          <li><a href="/#produit" class="hover:text-primary-500 dark:hover:text-white">Produit</a></li>
+          <li><a href="/plateforme/vs-microsoft-365/" class="hover:text-primary-500 dark:hover:text-white">Plateforme vs Microsoft 365</a></li>
+          <li><a href="/plateforme/comparatif-outils/" class="hover:text-primary-500 dark:hover:text-white">Comparatif des outils de décision</a></li>
+          <li><a href="/#services" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
+          <li><a href="/#equipe" class="hover:text-primary-500 dark:hover:text-white">L’équipe</a></li>
+          <li><a href="/blogue/" class="hover:text-primary-500 dark:hover:text-white">Blogue</a></li>
+          <li><a href="/#contact" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="font-semibold">Suivre Artifici</h2>
+        <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
+          <li><a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer" class="hover:text-primary-500 dark:hover:text-white">LinkedIn<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+          <li><a href="https://github.com/ArtificiAI" target="_blank" rel="noopener noreferrer" class="hover:text-primary-500 dark:hover:text-white">GitHub<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-primary-100 dark:border-primary-800">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-primary-600 dark:text-primary-300 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p>© 2026 Les Services en ligne Artifici inc. Tous droits réservés.</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a href="/confidentialite/" class="hover:text-primary-500 dark:hover:text-white">Politique de confidentialité</a></li>
+          <li><button type="button" data-cookie-settings class="hover:text-primary-500 dark:hover:text-white">Gérer les cookies</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      var themeButton = document.getElementById('theme-toggle');
+      function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }
+      syncTheme();
+      themeButton.addEventListener('click', function () {
+        root.classList.toggle('dark');
+        try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch (e) {}
+        syncTheme();
+      });
+
+      var menuButton = document.getElementById('menu-button');
+      var menu = document.getElementById('mobile-menu');
+      function setMenu(open) {
+        menu.classList.toggle('hidden', !open);
+        menuButton.setAttribute('aria-expanded', String(open));
+      }
+      menuButton.addEventListener('click', function () {
+        setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+      });
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+
+      document.querySelectorAll('[data-lang]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          try { localStorage.lang = link.getAttribute('data-lang'); } catch (e) {}
+        });
+      });
+
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          if (typeof window.openAxeptioCookies === 'function') window.openAxeptioCookies();
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

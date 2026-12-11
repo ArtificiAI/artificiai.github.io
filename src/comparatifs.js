@@ -44,14 +44,14 @@ export default [
         ['Des décisions compréhensibles et traçables', 'Conservez non seulement les décisions, mais aussi les contributions et les justifications qui les ont alimentées.'],
       ],
       replaceTitle: `Faut-il remplacer Microsoft 365${nb}?`,
-      replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision est complémentaire à vos outils existants.',
+      replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision complète vos outils existants et s’intègre à Microsoft 365 et à Teams.',
       replaceBody:
         'Microsoft 365 facilite le travail collaboratif au quotidien. Notre plateforme apporte un environnement spécialisé pour les situations où plusieurs personnes doivent réfléchir et décider ensemble.',
       faq: [
         [`Quelle est la différence entre Copilot et une plateforme d’aide à la décision${nb}?`, 'Copilot aide à rédiger, à résumer et à analyser l’information dans les outils Microsoft 365. Notre plateforme organise le débat autour d’une décision : options, arguments, objections, scrutin et justification sont réunis dans un même dossier.'],
         [`L’IA prend-elle la décision${nb}?`, 'Non. L’assistance IA aide à clarifier et à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.'],
         [`Sur quelle technologie repose la plateforme${nb}?`, 'Sur Sententiae, le moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions en structures de raisonnement claires et traçables.'],
-        [`La plateforme est-elle disponible${nb}?`, 'Elle est en développement actif. Laissez vos coordonnées sur la page de la plateforme pour suivre son évolution et la découvrir.'],
+        [`La plateforme est-elle disponible${nb}?`, 'Oui. Demandez une démonstration sur la page de la plateforme pour la découvrir sur un sujet propre à votre organisation.'],
       ],
       closingTitle: 'L’intelligence collective au service de vos décisions',
       closingTagline: 'Microsoft 365 vous aide à travailler ensemble. Notre plateforme collaborative d’aide à la décision vous aide à décider ensemble.',
@@ -92,14 +92,14 @@ export default [
         ['Decisions that are clear and traceable', 'Keep not only the decisions, but also the contributions and the reasoning behind them.'],
       ],
       replaceTitle: 'Should you replace Microsoft 365?',
-      replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use.',
+      replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use and integrates with Microsoft 365 and Teams.',
       replaceBody:
         'Microsoft 365 makes everyday teamwork easier. Our platform provides a specialized environment for situations where several people need to think and decide together.',
       faq: [
         ['What is the difference between Copilot and a decision-support platform?', 'Copilot helps you write, summarize and analyze information in Microsoft 365 tools. Our platform organizes the debate around a decision: options, arguments, objections, voting and rationale are gathered in a single record.'],
         ['Does the AI make the decision?', 'No. AI assistance helps clarify and structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.'],
         ['What technology is the platform built on?', 'Sententiae, the argument intelligence engine developed by Artifici, which turns contributions into clear, traceable reasoning structures.'],
-        ['Is the platform available?', 'It is in active development. Leave your details on the platform page to follow its progress and try it.'],
+        ['Is the platform available?', 'Yes. Request a demo on the platform page to see it on a topic specific to your organization.'],
       ],
       closingTitle: 'Collective intelligence for better decisions',
       closingTagline: 'Microsoft 365 helps you work together. Our collaborative decision-support platform helps you decide together.',

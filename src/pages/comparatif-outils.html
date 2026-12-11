@@ -1,0 +1,94 @@
+    <!-- Comparatif multi-outils : données et textes dans src/comparatif-outils.js, rendu dans scripts/lib/site.js. -->
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">{{toolsEyebrow}}</p>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
+          {{toolsTitle}}
+          <span class="underline decoration-amber-500 decoration-[0.08em] underline-offset-[0.2em]">{{toolsTitleHighlight}}</span>
+        </h1>
+        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">{{toolsLead}}</p>
+        <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
+          <span>{{toolsSourcesLabel}} <time datetime="{{toolsSourcesDate}}" class="font-semibold">{{toolsSourcesDateLabel}}</time></span>
+          <span aria-hidden="true">·</span>
+          <span>{{toolsMetaEditor}}</span>
+          <span aria-hidden="true">·</span>
+          <a href="#methode" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">{{toolsMethodLink}}</a>
+        </p>
+        <div class="mt-10 flex justify-center">
+          <a href="#grille" class="btn-primary">{{toolsExplore}}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="grille" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8" aria-labelledby="grille-titre">
+      <div class="max-w-3xl">
+        <h2 id="grille-titre" class="section-title">{{toolsGridTitle}}</h2>
+        <p class="lead mt-5">{{toolsGridIntro}}</p>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
+{{{toolsLegend}}}
+        <li class="italic">{{toolsLegendNote}}</li>
+      </ul>
+      <div class="mt-8 overflow-x-auto rounded-2xl ring-1 ring-primary-100 dark:ring-primary-700" tabindex="0" role="region" aria-labelledby="grille-legende">
+        <table class="grid-table w-full min-w-[64rem] border-collapse text-left text-sm">
+          <caption id="grille-legende" class="sr-only">{{toolsTableCaption}}</caption>
+          <thead>
+{{{toolsTableHead}}}
+          </thead>
+          <tbody>
+{{{toolsTableBody}}}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-primary-600 dark:text-primary-300 lg:hidden">{{toolsScrollHint}}</p>
+      <p class="mt-6 text-primary-700 dark:text-primary-200">{{{toolsNoScoreHtml}}}</p>
+    </section>
+
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-2 lg:px-8">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">{{toolsApproachEyebrow}}</p>
+          <h2 class="section-title mt-3">{{toolsApproachTitle}}</h2>
+          <p class="lead mt-5">{{toolsApproachLead}}</p>
+          <p class="mt-4 font-semibold text-primary-800 dark:text-primary-100">{{toolsApproachSpecialty}}</p>
+          <p class="mt-6 text-sm italic text-primary-600 dark:text-primary-300">{{toolsApproachNote}}</p>
+        </div>
+        <ol class="space-y-4">
+{{{toolsApproachSteps}}}
+        </ol>
+      </div>
+    </section>
+
+
+    <section id="methode">
+      <div class="mx-auto max-w-4xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <h2 class="section-title">{{toolsMethodTitle}}</h2>
+        <p class="lead mt-5">{{toolsMethodIntro}}</p>
+        <div class="mt-10 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-700 dark:border-primary-700">
+{{{toolsFaq}}}
+        </div>
+        <h3 class="mt-14 text-xl font-bold">{{toolsSourcesTitle}}</h3>
+        <p class="mt-2 text-primary-600 dark:text-primary-300">{{toolsSourcesIntro}}</p>
+        <ol class="mt-6 space-y-3">
+{{{toolsSources}}}
+        </ol>
+      </div>
+    </section>
+
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
+      <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 md:py-24 lg:px-8">
+        <h2 class="text-3xl font-bold tracking-tight md:text-4xl">{{toolsCtaTitle}}</h2>
+        <p class="mt-6 text-lg leading-relaxed text-primary-200">{{toolsCtaBody}}</p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer"
+            class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
+            {{toolsCtaDemo}}<span class="sr-only"> {{newTab}}</span>
+          </a>
+          <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer"
+            class="btn border border-primary-600 text-white hover:bg-primary-800">
+            {{productCta}}<span class="sr-only"> {{newTab}}</span>
+          </a>
+        </div>
+        <p class="mx-auto mt-10 max-w-2xl text-xs text-primary-300">{{toolsLegal}}</p>
+      </div>
+    </section>

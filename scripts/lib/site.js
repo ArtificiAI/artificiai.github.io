@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authors, categories } from '../../src/blog-config.js';
 import comparatifs from '../../src/comparatifs.js';
+import * as outils from '../../src/comparatif-outils.js';
 import content from '../../src/content.js';
 import { LANGS, articlePath, blogPaths, loadArticles } from './blog.js';
 import { escapeHtml, render } from './template.js';
@@ -24,6 +25,8 @@ const ENGINE_ID = 'https://sententiae.ai/#engine';
 const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
 const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
+// Comparatif multi-outils : français seulement.
+const toolsUrl = `/plateforme/${outils.page.slug}/`;
 // Pages fixes : gabarit (commun ou par langue), titre et URL dans chaque langue,
 // et fichiers sources dont la dernière modification (git) donne la date <lastmod> du plan du site.
 const staticPages = [
@@ -62,6 +65,7 @@ const templateFiles = {
   empty: 'src/partials/blog-empty.html',
   draftBanner: 'src/partials/draft-banner.html',
   notFound: 'src/pages/404.html',
+  tools: 'src/pages/comparatif-outils.html',
 };
 
 const founders = [
@@ -232,6 +236,13 @@ function layoutVars(page) {
     rssUrl: `${blogPaths[page.lang]}rss.xml`,
     // Page comparative mise en avant (accueil et pied de page) : la première de src/comparatifs.js.
     compareUrl: compareUrls(comparatifs[0])[page.lang],
+    // Le comparatif multi-outils n’existe qu’en français : lien seulement sur les pages françaises.
+    toolsNavItem: page.lang === 'fr'
+      ? `<li><a href="${toolsUrl}" class="hover:text-primary-500 dark:hover:text-white">${escapeHtml(outils.page.navLabel)}</a></li>`
+      : '',
+    toolsInlineLink: page.lang === 'fr'
+      ? `<p class="mt-3"><a href="${toolsUrl}" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">${escapeHtml(outils.page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`
+      : '',
     // Ancres des sections de l’accueil : relatives sur l’accueil, absolues ailleurs.
     navBase: page.url === home.urls[page.lang] ? '' : home.urls[page.lang],
     blogCurrent: page.blog ? 'page' : 'false',
@@ -286,6 +297,95 @@ function compareFaq(faq) {
       `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${escapeHtml(answer)}</dd>`,
       '          </div>',
     ].join('\n'))
+    .join('\n');
+}
+
+// --- Comparatif multi-outils (src/comparatif-outils.js) : tout est rendu côté serveur, lisible sans JavaScript. ---
+const OURS = 'plateforme';
+const sourceLink = (id) => `<a href="#source-${id}" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(outils.sources[id].name)}</a>`;
+const statusMark = (status) =>
+  `<span class="grid-status grid-status-${status}" aria-hidden="true">${outils.statuses[status].symbol}</span>`;
+
+function toolsLegend() {
+  return Object.entries(outils.statuses)
+    .map(([status, s]) => `        <li class="inline-flex items-center gap-2">${statusMark(status)}${escapeHtml(s.label)}</li>`)
+    .join('\n');
+}
+
+function toolsTableHead() {
+  const cols = outils.products
+    .map((p) => [
+      `              <th scope="col"${p.id === OURS ? ' class="grid-ours"' : ''}>`,
+      `                <span class="block text-base font-bold normal-case tracking-normal">${escapeHtml(p.name)}</span>`,
+      `                <span class="mt-1 block font-medium normal-case tracking-normal">${escapeHtml(p.tag)}</span>`,
+      `                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">${escapeHtml(p.scope)}</span>`,
+      '              </th>',
+    ].join('\n'))
+    .join('\n');
+  return `            <tr>\n              <th scope="col">${escapeHtml(outils.page.criterionHeading)}</th>\n${cols}\n            </tr>`;
+}
+
+function toolsTableBody() {
+  let category = '';
+  return outils.rows
+    .map((r) => {
+      const group = r.cat !== category
+        ? `            <tr class="grid-group"><th colspan="${outils.products.length + 1}" scope="colgroup">${escapeHtml(outils.categories[(category = r.cat)])}</th></tr>\n`
+        : '';
+      const cells = r.cells
+        .map((c, i) => {
+          const p = outils.products[i];
+          return [
+            `              <td${p.id === OURS ? ' class="grid-ours"' : ''}>`,
+            '                <details class="grid-cell">',
+            `                  <summary>${statusMark(c.status)}<span><span class="sr-only">${escapeHtml(outils.statuses[c.status].label)} : </span>${escapeHtml(c.title)}</span></summary>`,
+            `                  <p class="mt-2">${escapeHtml(c.detail)}</p>`,
+            `                  <p class="mt-2 text-xs">${c.refs.map(sourceLink).join(' · ')}</p>`,
+            '                </details>',
+            '              </td>',
+          ].join('\n');
+        })
+        .join('\n');
+      return `${group}            <tr>\n              <th scope="row">${escapeHtml(r.name)}<span class="mt-1 block text-xs font-normal text-primary-600 dark:text-primary-300">${escapeHtml(r.why)}</span></th>\n${cells}\n            </tr>`;
+    })
+    .join('\n');
+}
+
+function toolsApproachSteps() {
+  return outils.page.approachSteps
+    .map(([title, text], i) => [
+      '          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
+      `            <span class="text-2xl font-extrabold text-amber-500" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
+      `            <div><h3 class="text-lg font-semibold">${escapeHtml(title)}</h3><p class="mt-1 text-primary-700 dark:text-primary-200">${escapeHtml(text)}</p></div>`,
+      '          </li>',
+    ].join('\n'))
+    .join('\n');
+}
+
+
+function toolsFaq() {
+  return outils.page.faq
+    .map(([question, answer]) => [
+      '          <details class="py-5">',
+      `            <summary class="cursor-pointer text-lg font-semibold">${escapeHtml(question)}</summary>`,
+      `            <p class="mt-3 text-primary-700 dark:text-primary-200">${escapeHtml(answer)}</p>`,
+      '          </details>',
+    ].join('\n'))
+    .join('\n');
+}
+
+// Seules les sources citées dans la grille sont listées.
+function toolsSources() {
+  const cited = new Set(outils.rows.flatMap((r) => r.cells.flatMap((c) => c.refs)));
+  return Object.entries(outils.sources)
+    .filter(([id]) => cited.has(id))
+    .map(([id, s]) => {
+      const name = s.url
+        ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(s.name)}<span class="sr-only"> ${escapeHtml(content.fr.newTab)}</span></a>`
+        : `<strong>${escapeHtml(s.name)}</strong>`;
+      const note = s.note ? `<span class="mt-1 block text-sm text-primary-600 dark:text-primary-300">${escapeHtml(s.note)}</span>` : '';
+      return `          <li id="source-${id}" class="scroll-mt-24">${name} <span class="text-sm text-primary-600 dark:text-primary-300">· ${escapeHtml(s.kind)}</span>${note}</li>`;
+    })
     .join('\n');
 }
 
@@ -493,6 +593,54 @@ export async function buildSite({
         }),
       });
     }
+  }
+
+  // Comparatif multi-outils (français seulement) : le sélecteur de langue mène à l’accueil anglais.
+  {
+    const p = outils.page;
+    const toolsVars = Object.fromEntries(
+      Object.entries(p)
+        .filter(([, v]) => typeof v === 'string')
+        .map(([k, v]) => [`tools${k[0].toUpperCase()}${k.slice(1)}`, v]),
+    );
+    await emit({
+      lang: 'fr',
+      url: toolsUrl,
+      title: p.metaTitle,
+      description: p.metaDescription,
+      lastmod: lastCommitDate(['src/comparatif-outils.js', 'src/pages/comparatif-outils.html']),
+      switchUrls: { fr: toolsUrl, en: home.urls.en },
+      body: 'tools',
+      bodyVars: {
+        ...toolsVars,
+        toolsLegend: toolsLegend(),
+        toolsTableHead: toolsTableHead(),
+        toolsTableBody: toolsTableBody(),
+        toolsApproachSteps: toolsApproachSteps(),
+        toolsFaq: toolsFaq(),
+        toolsSources: toolsSources(),
+      },
+      jsonLd: structuredData({
+        lang: 'fr',
+        url: toolsUrl,
+        title: p.metaTitle,
+        description: p.metaDescription,
+        breadcrumb: [{ name: p.breadcrumb, url: toolsUrl }],
+        extra: [
+          {
+            '@type': 'FAQPage',
+            '@id': `${SITE + toolsUrl}#faq`,
+            inLanguage: locales.fr,
+            isPartOf: { '@id': `${SITE + toolsUrl}#webpage` },
+            mainEntity: p.faq.map(([question, answer]) => ({
+              '@type': 'Question',
+              name: question,
+              acceptedAnswer: { '@type': 'Answer', text: answer },
+            })),
+          },
+        ],
+      }),
+    });
   }
 
   for (const lang of LANGS) {

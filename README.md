@@ -473,6 +473,7 @@ The pages (`index.html`, `en/`, `confidentialite/`, `plateforme/`, `blogue/`, `4
 - `src/pages/`, `src/partials/` — contenu des pages et du blogue / page and blog templates
 - `src/content.js` — textes FR/EN / FR/EN copy
 - `src/comparatifs.js` — pages comparatives et leur FAQ / comparison pages and their FAQ
+- `src/comparatif-outils.js` — grille sourcée du comparatif multi-outils (français) / sourced multi-tool comparison grid (French)
 - `src/blogue/` — articles du blogue en Markdown, avec **[le guide des auteurs](src/blogue/README.md)** / blog posts and authoring guide
 - `src/blog-config.js` — auteurs et catégories du blogue / blog authors and categories
 - `src/styles.css`, `tailwind.config.js` — styles (Tailwind CSS v3, police Inter auto-hébergée / self-hosted Inter font)

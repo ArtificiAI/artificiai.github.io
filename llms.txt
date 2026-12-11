@@ -10,15 +10,16 @@ English summary: Artifici is an AI company based in Québec City, Canada, founde
 - Siège : Québec (Québec), Canada. Fondée en 2017.
 - Cofondateurs : Francis Couture (PDG), Mikaël Gélinas (scientifique de données), Olivier Bloch (scientifique de données).
 - Spécialités : IA appliquée, traitement du langage naturel, argument mining, argument mapping, aide à la décision collaborative, intelligence collective.
-- Produit : Plateforme collaborative d’aide à la décision (en anglais : Collaborative decision-support platform). Statut : en développement actif.
+- Produit : Plateforme collaborative d’aide à la décision (en anglais : Collaborative decision-support platform). Statut : disponible. S’intègre à Microsoft 365 et à Teams.
 - Technologie : Sententiae, moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions humaines en structures de raisonnement claires et traçables.
 
 ## Plateforme collaborative d’aide à la décision
 
-La plateforme réunit, autour d’une question à trancher, les options, les arguments, les objections et la justification de la décision. Les participants contribuent à leur rythme, avec ou sans assistance IA. L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification. Elle s’adresse aux directions, aux conseils d’administration, aux comités de gouvernance et aux équipes de projet.
+La plateforme réunit, autour d’une question à trancher, les options, les arguments, les objections et la justification de la décision. Les participants contribuent à leur rythme, avec ou sans assistance IA, et la plateforme s’intègre à Microsoft 365 et à Teams. L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification. Elle s’adresse aux directions, aux conseils d’administration, aux comités de gouvernance et aux équipes de projet.
 
-- [Page de la plateforme (français)](https://platform.artifici.ai/fr-ca/argumently): présentation, fonctionnement, cas d’usage, FAQ et inscription pour suivre le développement.
+- [Page de la plateforme (français)](https://platform.artifici.ai/fr-ca/argumently): présentation, fonctionnement, cas d’usage, FAQ et demande de démonstration.
 - [Plateforme d’aide à la décision vs Microsoft 365 + Copilot](https://artifici.ai/plateforme/vs-microsoft-365/): comparatif et questions fréquentes. [Version anglaise](https://artifici.ai/en/platform/vs-microsoft-365/).
+- [Comparatif des outils de décision collective](https://artifici.ai/plateforme/comparatif-outils/): grille sourcée comparant la plateforme à Kialo, Loomio, Pol.is, Decidim et Consider.it sur 10 critères (sources consultées le 18 octobre 2026, français seulement).
 - [Sententiae](https://sententiae.ai/): le moteur d’intelligence argumentative sur lequel repose la plateforme.
 
 ## Services-conseil en IA et NLP
