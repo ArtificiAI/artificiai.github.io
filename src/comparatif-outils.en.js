@@ -4,7 +4,7 @@
 // that every id and every cell has its translation.
 
 export const sources = {
-  a: { name: 'Collaborative decision-support platform · Artifici documentation', kind: 'Internal documentation', note: 'Features described by Artifici as of October 18, 2026. They can be verified during a demo.' },
+  a: { name: 'Collaborative decision-support platform · Artifici documentation', kind: 'Internal documentation', note: 'Features described by Artifici as of December 11, 2026. They can be verified during a demo.' },
   k: { name: 'Kialo · help center', kind: 'Publisher' },
   kt: { name: 'Kialo · discussion tree', kind: 'Publisher' },
   kv: { name: 'Kialo · voting on claims', kind: 'Publisher' },
@@ -96,7 +96,7 @@ export const rows = {
     name: 'Roles and decision scope',
     why: 'Separate contributing from the actions reserved for decision-makers.',
     cells: [
-      ['Decision-makers and participants', 'The vote and finalization are reserved for authorized people.'],
+      ['Decision-makers and participants', 'The vote and finalization are reserved for decision-makers; roles are cumulative, so an author can also become a decision-maker or a co-responsible.'],
       ['Six discussion roles', 'Owner, admin, editor, writer, suggester and viewer have distinct permissions.'],
       ['Participation and vote weight', 'People can contribute with zero vote weight, depending on the governance setup.'],
       ['Owners and participants', 'The owner manages the consultation and moderation. A final decision-maker role is not established here.'],
@@ -108,7 +108,7 @@ export const rows = {
     name: 'Voting and decision methods',
     why: 'Not all votes express the same thing.',
     cells: [
-      ['Decision-makers’ vote', 'The decision-makers’ vote is separate from reactions to arguments.'],
+      ['Decision-makers’ vote, configurable majority', 'The decision-makers’ vote, distinct from reactions to arguments, supports majority rules up to two-thirds or three-quarters, on votes cast or on all eligible decision-makers, with an automatic runoff round.'],
       ['Claim impact', 'Votes assess a claim’s impact on its parent; on their own they are not an organizational decision.'],
       ['Several poll types', 'Choice, score, dot vote, ranked choice and STV elections are documented.'],
       ['Agree / disagree / pass', 'Reactions feed the analysis of the consultation. The institutional decision is made in the surrounding process.'],
@@ -120,7 +120,7 @@ export const rows = {
     name: 'Access to reasons and sources',
     why: 'Being able to examine what a position rests on.',
     cells: [
-      ['Authors and references', 'Each contribution stays linked to its author and the references cited.'],
+      ['Analyzed, confirmed references', 'Each reference (a link, an uploaded file or a citation from another decision) is analyzed into passages with a summary and a relevance score; a citation only counts once a person confirms it.'],
       ['References linked to claims', 'A list links sources to the claims that cite them, with any quotations.'],
       ['Reasons in the discussion', 'The governance record keeps the exchanges and the reasons for the choice.'],
       ['Exportable statements and data', 'Exports let you examine reactions and group membership; they do not verify whether statements are true.'],
@@ -132,7 +132,7 @@ export const rows = {
     name: 'Documented final decision',
     why: 'Find the chosen option and its rationale.',
     cells: [
-      ['Justified decision', 'The final decision is recorded with its rationale and remains available in a register.'],
+      ['Justified decision, reasons from ballots', 'The final decision is recorded in a consultable register; each decision-maker’s optional reason, sealed with their ballot, is published as a linked contribution once the decision is finalized.'],
       [null, 'A debate and its votes are documented; finalization with a mandatory rationale is not established.'],
       ['Outcome and reasons kept', 'Loomio provides a searchable record of decisions and their reasoning.'],
       ['Consultation report', 'The report presents opinions; it informs a decision made in the governance process.'],
@@ -145,8 +145,8 @@ export const rows = {
 // Page copy. Fields ending in “Html” accept markup; the others are escaped.
 export const page = {
   slug: 'decision-tools-comparison',
-  sourcesDateLabel: 'October 18, 2026',
-  metaTitle: 'Collective decision tools: Kialo, Loomio, Polis, Decidim',
+  sourcesDateLabel: 'December 11, 2026',
+  metaTitle: 'Collective decision tools: Kialo, Loomio, Pol.is, Decidim, Consider.it',
   metaDescription:
     'Kialo, Loomio, Pol.is, Decidim, Consider.it and our decision-support platform: documented capabilities, other approaches and verifiable sources.',
   breadcrumb: 'Collective decision tools comparison',

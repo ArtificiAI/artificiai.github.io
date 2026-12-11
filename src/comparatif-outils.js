@@ -4,7 +4,7 @@
 // par produit dans l’ordre de products), statuses. Textes de la page : export page, en bas du fichier.
 // Avant de modifier une cellule, vérifiez la source citée et mettez à jour page.sourcesDate.
 export const sources = {
- a:{name:'Plateforme collaborative d’aide à la décision · documentation d’Artifici',url:null,kind:'Documentation interne',note:'Fonctionnalités décrites par Artifici au 18 octobre 2026. Elles se vérifient lors d’une démonstration.'},
+ a:{name:'Plateforme collaborative d’aide à la décision · documentation d’Artifici',url:null,kind:'Documentation interne',note:'Fonctionnalités décrites par Artifici au 11 décembre 2026. Elles se vérifient lors d’une démonstration.'},
  k:{name:'Kialo · centre d’aide',url:'https://support.kialo.com/en/',kind:'Éditeur'},
  kt:{name:'Kialo · arbre de discussion',url:'https://support.kialo.com/en/hc/discussion-tree/',kind:'Éditeur'},
  kv:{name:'Kialo · votes sur les arguments',url:'https://support.kialo.com/en/hc/about-voting/',kind:'Éditeur'},
@@ -67,28 +67,28 @@ export const rows=[
  yes('Réponse et édition encadrées','Le composant propositions prévoit des règles d’édition et une réponse des administrateurs.',['dp']),
  diff('Positions révisables','Les participants peuvent revoir leur position après lecture des arguments.',['cu'])]},
  {id:'roles',cat:'decide',name:'Rôles et périmètre de décision',why:'Distinguer la contribution des actions réservées aux responsables.',cells:[
- yes('Décideurs et participants','Le scrutin et la finalisation sont réservés aux personnes habilitées.',['a']),
+ yes('Décideurs et participants','Le scrutin et la finalisation sont réservés aux décideurs; les rôles sont cumulables, si bien qu’un auteur peut aussi devenir décideur ou co-responsable.',['a']),
  yes('Six rôles de discussion','Propriétaire, administrateur, éditeur, rédacteur, suggesteur et lecteur disposent de permissions distinctes.',['kr']),
  yes('Participation et poids de vote','Des personnes peuvent contribuer avec un poids de vote nul, selon la configuration de gouvernance.',['lg']),
  diff('Responsables et participants','Le responsable gère la consultation et la modération. Un rôle de décideur final n’est pas établi ici.',['p','pm']),
  yes('Permissions configurables','Les permissions et les étapes peuvent encadrer création, soutien, vote et réponse aux propositions.',['dp']),
  nd(['c','cu'])]},
  {id:'vote',cat:'decide',name:'Vote et modes de décision',why:'Les votes n’expriment pas tous la même chose.',cells:[
- yes('Scrutin des décideurs','Le scrutin des décideurs est distinct des réactions aux arguments.',['a']),
+ yes('Scrutin des décideurs, majorité configurable','Le scrutin des décideurs, distinct des réactions aux arguments, admet des règles de majorité jusqu’aux deux tiers ou trois quarts, sur les voix exprimées ou sur tous les décisionnaires admissibles, avec second tour automatique.',['a']),
  diff('Impact des arguments','Les votes évaluent l’impact d’un argument sur son parent; ils ne constituent pas à eux seuls une décision organisationnelle.',['kv']),
  yes('Plusieurs types de scrutin','Choix, score, allocation de points, classement et élections STV sont documentés.',['l']),
  diff('Accord / désaccord / passage','Les réactions alimentent l’analyse de la consultation. La décision institutionnelle se prend dans la démarche qui l’entoure.',['p']),
  yes('Votes, budgets et élections','Ces capacités dépendent des composants et du paramétrage du processus.',['d']),
  diff('Degré d’accord','Les participants situent leur position sur une échelle d’accord.',['cu'])]},
  {id:'sources',cat:'preserve',name:'Accès aux raisons et aux sources',why:'Pouvoir examiner ce qui fonde une position.',cells:[
- yes('Auteurs et références','Chaque contribution reste associée à son auteur et aux références citées.',['a']),
+ yes('Références analysées et confirmées','Chaque référence (lien, fichier téléversé ou citation d’une autre décision) est analysée en passages avec résumé et score de pertinence; une citation ne compte qu’une fois confirmée par une personne.',['a']),
  yes('Références liées aux arguments','Une liste associe les sources aux arguments qui les citent, avec les citations éventuelles.',['ks']),
  diff('Raisons dans la discussion','Le dossier de gouvernance conserve les échanges et les raisons du choix.',['lg']),
  diff('Énoncés et données exportables','Les exports permettent d’examiner les réactions et l’appartenance aux groupes; ils ne vérifient pas la vérité des énoncés.',['pe']),
  yes('Propositions et pièces jointes','Les propositions peuvent être accompagnées de documents et de réponses officielles.',['dp']),
  diff('Raisons pour et contre','Les raisons et commentaires associés aux positions sont observés dans l’étude.',['cu'])]},
  {id:'record',cat:'preserve',name:'Décision finale documentée',why:'Retrouver le choix retenu et sa justification.',cells:[
- yes('Décision justifiée','La décision finale est consignée avec sa justification et reste consultable dans un registre.',['a']),
+ yes('Décision justifiée, motifs des bulletins','La décision finale est consignée dans un registre consultable; le motif facultatif de chaque décideur, scellé avec son bulletin, est publié comme contribution liée à la finalisation.',['a']),
  nd(['k','kv'],'Un débat et ses votes sont documentés; une finalisation avec justification obligatoire n’est pas établie.'),
  yes('Résultat et raisons conservés','Loomio présente un dossier consultable des décisions et de leur raisonnement.',['lg','lr']),
  diff('Rapport de consultation','Le rapport restitue les opinions; il nourrit une décision prise dans le processus de gouvernance.',['p']),
@@ -102,9 +102,9 @@ const nb = ' ';
 // Textes de la page. Les champs se terminant par « Html » acceptent du balisage ; les autres sont échappés.
 export const page = {
   slug: 'comparatif-outils',
-  sourcesDate: '2026-10-18',
-  sourcesDateLabel: '18 octobre 2026',
-  metaTitle: 'Outils de décision collective : Kialo, Loomio, Polis, Decidim',
+  sourcesDate: '2026-12-11',
+  sourcesDateLabel: '11 décembre 2026',
+  metaTitle: 'Outils de décision collective : Kialo, Loomio, Pol.is, Decidim, Consider.it',
   metaDescription:
     'Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.',
   breadcrumb: 'Comparatif des outils de décision collective',
