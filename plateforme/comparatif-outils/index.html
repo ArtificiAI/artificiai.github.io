@@ -8,7 +8,10 @@
   <title>Outils de décision collective : Kialo, Loomio, Polis, Decidim</title>
   <meta name="description" content="Kialo, Loomio, Pol.is, Decidim, Consider.it et notre plateforme d’aide à la décision : capacités documentées, autres approches et sources vérifiables.">
   <link rel="canonical" href="https://artifici.ai/plateforme/comparatif-outils/">
-
+  <link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/comparatif-outils/">
+  <link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/decision-tools-comparison/">
+  <link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/comparatif-outils/">
+  <meta property="og:locale:alternate" content="en_CA">
   <link rel="alternate" type="application/rss+xml" title="Blogue Artifici" href="/blogue/rss.xml">
 
   <meta property="og:locale" content="fr_CA">
@@ -46,7 +49,7 @@
         }
         // Seul un choix explicite de l’anglais redirige (les anciennes versions du site enregistraient « fr » par défaut),
         // et seulement vers un vrai équivalent anglais de la page.
-        var en = '';
+        var en = '/en/platform/decision-tools-comparison/';
         if (en && root.lang === 'fr' && localStorage.lang === 'en') location.replace(en + location.hash);
       } catch (e) {}
     })();
@@ -85,7 +88,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FHT9F05X4"></script>
 
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=2bcf9f2056">
+  <link rel="stylesheet" href="/assets/site.css?v=9d0568c393">
 
   <script type="application/ld+json">
 {
@@ -197,7 +200,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://artifici.ai/#platform",
       "name": "Plateforme collaborative d’aide à la décision",
-      "description": "Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions.",
+      "description": "Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions. Elle intègre nativement l’argument mining et l’argument mapping, et la souveraineté numérique fait partie de sa conception dès le départ.",
       "url": "https://platform.artifici.ai/fr-ca/argumently",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
@@ -297,7 +300,7 @@
           "name": "Pourquoi ces critères et ces outils ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme : relier l’analyse des contributions, leur représentation et la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici."
+            "text": "Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme, la seule à intégrer nativement l’argument mining et l’argument mapping, et à les relier à la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici."
           }
         },
         {
@@ -345,7 +348,7 @@
             class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
             <span class="sr-only">Français</span><span aria-hidden="true">FR</span>
           </a>
-          <a href="/en/" lang="en" hreflang="en" data-lang="en" aria-current="false"
+          <a href="/en/platform/decision-tools-comparison/" lang="en" hreflang="en" data-lang="en" aria-current="false"
             class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
             <span class="sr-only">English</span><span aria-hidden="true">EN</span>
           </a>
@@ -401,7 +404,7 @@
           Choisir comment
           <span class="underline decoration-amber-500 decoration-[0.08em] underline-offset-[0.2em]">décider ensemble.</span>
         </h1>
-        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">Comparez les approches et les capacités documentées de six outils de décision collective.</p>
+        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">Comparez les approches et les capacités documentées de six outils de décision collective. Un seul intègre nativement l’argument mining et l’argument mapping : notre plateforme.</p>
         <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
           <span>Sources consultées le <time datetime="2026-10-18" class="font-semibold">18 octobre 2026</time></span>
           <span aria-hidden="true">·</span>
@@ -420,6 +423,7 @@
         <h2 id="grille-titre" class="section-title">Des approches différentes. Des critères concrets.</h2>
         <p class="lead mt-5">Ouvrez une cellule pour consulter son explication et ses sources.</p>
       </div>
+      <p class="mt-8 max-w-3xl rounded-2xl border-l-4 border-amber-500 bg-primary-50 px-6 py-5 font-semibold text-primary-800 dark:bg-primary-800 dark:text-primary-100">Parmi les six outils comparés, seule notre plateforme intègre nativement à la fois l’argument mining (extraction des arguments) et l’argument mapping (cartographie des arguments). Voyez les lignes « Extraction automatique d’arguments » et « Cartographie du débat ».</p>
       <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
         <li class="inline-flex items-center gap-2"><span class="grid-status grid-status-documented" aria-hidden="true">✓</span>Documenté</li>
         <li class="inline-flex items-center gap-2"><span class="grid-status grid-status-different" aria-hidden="true">↔</span>Autre approche</li>
@@ -435,7 +439,7 @@
               <th scope="col" class="grid-ours">
                 <span class="block text-base font-bold normal-case tracking-normal">Notre plateforme</span>
                 <span class="mt-1 block font-medium normal-case tracking-normal">Argumentation &amp; décision</span>
-                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Disponible · intégrée à Microsoft 365 et Teams</span>
+                <span class="mt-1 block font-normal normal-case tracking-normal opacity-80">Disponible · souveraine dès la conception</span>
               </th>
               <th scope="col">
                 <span class="block text-base font-bold normal-case tracking-normal">Kialo</span>
@@ -841,8 +845,8 @@
           <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Notre démarche</p>
           <h2 class="section-title mt-3">Plusieurs techniques. Une structure commune.</h2>
           <p class="lead mt-5">Notre plateforme combine des modèles et des techniques pour structurer les contributions, explorer les arguments et documenter la décision.</p>
-          <p class="mt-4 font-semibold text-primary-800 dark:text-primary-100">Sa spécialisation : relier l’analyse des contributions, leur représentation et la décision, sous validation humaine.</p>
-          <p class="mt-6 text-sm italic text-primary-600 dark:text-primary-300">La plateforme est disponible et s’intègre à Microsoft 365 et à Teams. Demandez une démonstration sur un sujet propre à votre organisation.</p>
+          <p class="mt-4 font-semibold text-primary-800 dark:text-primary-100">Sa spécialisation : c’est le seul outil de cette comparaison à intégrer nativement l’argument mining et l’argument mapping, et à les relier à la décision, sous validation humaine.</p>
+          <p class="mt-6 text-sm italic text-primary-600 dark:text-primary-300">La souveraineté numérique fait partie de sa conception dès le départ. La plateforme est disponible et s’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams… Demandez une démonstration sur un sujet propre à votre organisation.</p>
         </div>
         <ol class="space-y-4">
           <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
@@ -877,7 +881,7 @@
           </details>
           <details class="py-5">
             <summary class="cursor-pointer text-lg font-semibold">Pourquoi ces critères et ces outils ?</summary>
-            <p class="mt-3 text-primary-700 dark:text-primary-200">Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme : relier l’analyse des contributions, leur représentation et la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici.</p>
+            <p class="mt-3 text-primary-700 dark:text-primary-200">Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme, la seule à intégrer nativement l’argument mining et l’argument mapping, et à les relier à la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici.</p>
           </details>
           <details class="py-5">
             <summary class="cursor-pointer text-lg font-semibold">Quelle différence entre argument mining, cartographie et IA ?</summary>

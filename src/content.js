@@ -5,12 +5,14 @@
 const FORM_URL =
   'https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u';
 
-// Landing page de la plateforme (nom de code : Argumently), hébergée sur HubSpot (français seulement)
-const ARGUMENTLY_URL = 'https://platform.artifici.ai/fr-ca/argumently';
+// Landing pages de la plateforme (nom de code : Argumently), hébergées sur HubSpot, une par langue.
+const ARGUMENTLY_URLS = {
+  fr: 'https://platform.artifici.ai/fr-ca/argumently',
+  en: 'https://platform.artifici.ai/en-ca/platform',
+};
 
 const shared = {
   formUrl: FORM_URL,
-  argumentlyUrl: ARGUMENTLY_URL,
   // Sententiae : moteur d’intelligence argumentative d’Artifici, sur lequel repose la plateforme
   sententiaeUrl: 'https://sententiae.ai/',
   linkedinUrl: 'https://www.linkedin.com/company/artifici',
@@ -20,6 +22,7 @@ const shared = {
 export default {
   fr: {
     ...shared,
+    argumentlyUrl: ARGUMENTLY_URLS.fr,
     metaTitle: 'Artifici | Intelligence artificielle, NLP et aide à la décision',
     metaDescription:
       'Artifici aide les organisations à transformer leurs conversations numériques et données textuelles en enseignements exploitables pour mieux décider.',
@@ -75,7 +78,7 @@ export default {
     productTitle: 'Notre plateforme',
     productStatus: 'Disponible',
     productBody:
-      'Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions.',
+      'Une plateforme collaborative d’aide à la décision conçue pour valoriser l’intelligence collective, structurer les options, suivre les objections et conserver l’historique des décisions. Elle intègre nativement l’argument mining et l’argument mapping, et la souveraineté numérique fait partie de sa conception dès le départ.',
     benefit1: 'Performance décisionnelle accrue',
     benefit1a: 'Amélioration de la qualité et de l’efficience décisionnelle',
     benefit1b: 'Réduction du temps en réunion',
@@ -147,6 +150,8 @@ export default {
     footerCookies: 'Gérer les cookies',
     footerPrivacy: 'Politique de confidentialité',
     footerRights: 'Tous droits réservés.',
+    // Raison sociale : pied de page et données structurées.
+    legalName: 'Les Services en ligne Artifici inc.',
 
     privacyMetaTitle: 'Politique de confidentialité | Artifici',
     privacyMetaDescription:
@@ -175,6 +180,7 @@ export default {
 
   en: {
     ...shared,
+    argumentlyUrl: ARGUMENTLY_URLS.en,
     metaTitle: 'Artifici | AI, NLP and collaborative decision support',
     metaDescription:
       'Artifici helps organizations turn digital conversations and textual data into actionable insights for better decision-making.',
@@ -228,7 +234,7 @@ export default {
     productTitle: 'Our platform',
     productStatus: 'Available',
     productBody:
-      'A collaborative decision-support platform designed to leverage collective intelligence, structure options, track objections and preserve decision history.',
+      'A collaborative decision-support platform designed to leverage collective intelligence, structure options, track objections and preserve decision history. It natively integrates argument mining and argument mapping, and digital sovereignty has been part of its design from the start.',
     benefit1: 'Improved decision performance',
     benefit1a: 'Higher decision quality and efficiency',
     benefit1b: 'Reduced meeting time',
@@ -298,6 +304,7 @@ export default {
     footerCookies: 'Manage cookies',
     footerPrivacy: 'Privacy policy',
     footerRights: 'All rights reserved.',
+    legalName: 'Artifici Online Services inc.',
 
     privacyMetaTitle: 'Privacy policy | Artifici',
     privacyMetaDescription:

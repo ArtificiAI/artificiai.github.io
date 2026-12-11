@@ -14,7 +14,7 @@ export default [
     fr: {
       metaTitle: 'Aide à la décision collaborative vs Microsoft 365 + Copilot',
       metaDescription:
-        'Microsoft 365 et Copilot aident à collaborer. Notre plateforme collaborative d’aide à la décision aide à décider ensemble. Comparez les deux approches.',
+        'Notre plateforme d’aide à la décision intègre nativement l’argument mining et l’argument mapping. Comparez-la à Microsoft 365 et Copilot.',
       breadcrumb: `Plateforme collaborative d’aide à la décision ou Microsoft 365 + Copilot${nb}?`,
       title: 'Plateforme collaborative d’aide à la décision ou',
       titleHighlight: `Microsoft 365 + Copilot${nb}?`,
@@ -22,12 +22,15 @@ export default [
       introHtml: [
         '<p>Microsoft 365 et Copilot permettent de recueillir des contributions, de les analyser et de documenter une décision.</p>',
         '<p>Notre plateforme collaborative d’aide à la décision va plus loin en proposant un environnement conçu spécifiquement pour faire évoluer les idées, rapprocher les points de vue et faciliter les décisions collectives.</p>',
+        '<p>Elle est la seule à intégrer nativement l’argument mining, qui extrait les arguments des contributions, et l’argument mapping, qui les représente et les relie aux options. Et la souveraineté numérique fait partie de sa conception dès le départ.</p>',
       ].join('\n'),
       tableTitle: 'Deux approches, deux objectifs',
       rows: [
         ['Objectif principal', 'Collaborer et analyser l’information', 'Faciliter la prise de décision collective'],
         ['Collecte des contributions', 'Oui', 'Oui'],
         ['Synthèse des opinions', 'Oui', 'Oui'],
+        ['Argument mining (extraction des arguments)', 'Pas de fonction native', 'Intégré nativement'],
+        ['Argument mapping (cartographie des arguments)', 'Pas de fonction native', 'Intégré nativement'],
         ['Échanges entre participants', 'Avec Teams et autres outils', 'Directement autour des décisions'],
         ['Exploration des points de vue', 'Configuration et analyses supplémentaires', 'Expérience spécialisée'],
         ['Identification des convergences', 'Possible avec Copilot', 'Au cœur de l’approche'],
@@ -44,11 +47,12 @@ export default [
         ['Des décisions compréhensibles et traçables', 'Conservez non seulement les décisions, mais aussi les contributions et les justifications qui les ont alimentées.'],
       ],
       replaceTitle: `Faut-il remplacer Microsoft 365${nb}?`,
-      replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision complète vos outils existants et s’intègre à Microsoft 365 et à Teams.',
+      replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision complète vos outils existants et s’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams…',
       replaceBody:
         'Microsoft 365 facilite le travail collaboratif au quotidien. Notre plateforme apporte un environnement spécialisé pour les situations où plusieurs personnes doivent réfléchir et décider ensemble.',
       faq: [
-        [`Quelle est la différence entre Copilot et une plateforme d’aide à la décision${nb}?`, 'Copilot aide à rédiger, à résumer et à analyser l’information dans les outils Microsoft 365. Notre plateforme organise le débat autour d’une décision : options, arguments, objections, scrutin et justification sont réunis dans un même dossier.'],
+        [`Quelle est la différence entre Copilot et une plateforme d’aide à la décision${nb}?`, 'Copilot aide à rédiger, à résumer et à analyser l’information dans les outils Microsoft 365. Notre plateforme organise le débat autour d’une décision : options, arguments, objections, scrutin et justification sont réunis dans un même dossier. Elle intègre nativement l’argument mining et l’argument mapping, que Copilot n’offre pas comme fonctions dédiées.'],
+        [`La souveraineté numérique est-elle prise en compte${nb}?`, 'Oui. La souveraineté numérique fait partie de la conception de la plateforme dès le départ. Présentez-nous vos exigences lors de la démonstration.'],
         [`L’IA prend-elle la décision${nb}?`, 'Non. L’assistance IA aide à clarifier et à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.'],
         [`Sur quelle technologie repose la plateforme${nb}?`, 'Sur Sententiae, le moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions en structures de raisonnement claires et traçables.'],
         [`La plateforme est-elle disponible${nb}?`, 'Oui. Demandez une démonstration sur la page de la plateforme pour la découvrir sur un sujet propre à votre organisation.'],
@@ -62,7 +66,7 @@ export default [
     en: {
       metaTitle: 'Collaborative decision support vs Microsoft 365 + Copilot',
       metaDescription:
-        'Microsoft 365 and Copilot help you collaborate. Our collaborative decision-support platform helps you decide together. Compare both approaches.',
+        'Our decision-support platform natively integrates argument mining and argument mapping. Compare it with Microsoft 365 and Copilot.',
       breadcrumb: 'Collaborative decision-support platform or Microsoft 365 + Copilot?',
       title: 'Collaborative decision-support platform or',
       titleHighlight: 'Microsoft 365 + Copilot?',
@@ -70,12 +74,15 @@ export default [
       introHtml: [
         '<p>Microsoft 365 and Copilot let you gather input, analyze it and document a decision.</p>',
         '<p>Our collaborative decision-support platform goes further, with an environment designed specifically to help ideas evolve, bring viewpoints closer together and support collective decisions.</p>',
+        '<p>It is the only one to natively integrate argument mining, which extracts the arguments from contributions, and argument mapping, which represents them and links them to the options. And digital sovereignty has been part of its design from the start.</p>',
       ].join('\n'),
       tableTitle: 'Two approaches, two goals',
       rows: [
         ['Main goal', 'Collaborate and analyze information', 'Support collective decision-making'],
         ['Gathering input', 'Yes', 'Yes'],
         ['Summarizing opinions', 'Yes', 'Yes'],
+        ['Argument mining (extracting arguments)', 'No native feature', 'Natively integrated'],
+        ['Argument mapping (mapping arguments)', 'No native feature', 'Natively integrated'],
         ['Discussion between participants', 'With Teams and other tools', 'Directly around decisions'],
         ['Exploring viewpoints', 'Additional setup and analysis', 'Purpose-built experience'],
         ['Identifying common ground', 'Possible with Copilot', 'Central to the approach'],
@@ -92,11 +99,12 @@ export default [
         ['Decisions that are clear and traceable', 'Keep not only the decisions, but also the contributions and the reasoning behind them.'],
       ],
       replaceTitle: 'Should you replace Microsoft 365?',
-      replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use and integrates with Microsoft 365 and Teams.',
+      replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use and integrates with your collaboration platforms. Available integration: Microsoft 365, Teams…',
       replaceBody:
         'Microsoft 365 makes everyday teamwork easier. Our platform provides a specialized environment for situations where several people need to think and decide together.',
       faq: [
-        ['What is the difference between Copilot and a decision-support platform?', 'Copilot helps you write, summarize and analyze information in Microsoft 365 tools. Our platform organizes the debate around a decision: options, arguments, objections, voting and rationale are gathered in a single record.'],
+        ['What is the difference between Copilot and a decision-support platform?', 'Copilot helps you write, summarize and analyze information in Microsoft 365 tools. Our platform organizes the debate around a decision: options, arguments, objections, voting and rationale are gathered in a single record. It natively integrates argument mining and argument mapping, which Copilot does not offer as dedicated features.'],
+        ['Is digital sovereignty taken into account?', 'Yes. Digital sovereignty has been part of the platform’s design from the start. Tell us about your requirements during the demo.'],
         ['Does the AI make the decision?', 'No. AI assistance helps clarify and structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.'],
         ['What technology is the platform built on?', 'Sententiae, the argument intelligence engine developed by Artifici, which turns contributions into clear, traceable reasoning structures.'],
         ['Is the platform available?', 'Yes. Request a demo on the platform page to see it on a topic specific to your organization.'],

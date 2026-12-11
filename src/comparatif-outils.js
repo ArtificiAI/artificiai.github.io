@@ -25,7 +25,7 @@ export const sources = {
  cu:{name:'Consider.it · observation d’usage, Auckland',url:'https://bpb-ap-se2.wpmucdn.com/blogs.auckland.ac.nz/dist/2/799/files/2024/06/Supplementary-material-Consider.it-data-NIF-final.pdf',kind:'Étude d’usage · 2024',note:'Document de l’Université d’Auckland / Koi Tū, page 1. Décrit un usage observé; la disponibilité actuelle des fonctions doit être confirmée.'}
 };
 export const products = [
- {id:'plateforme',name:'Notre plateforme',tag:'Argumentation & décision',summary:'Combiner analyse des contributions, cartographie et décision justifiée.',scope:'Disponible · intégrée à Microsoft 365 et Teams',good:'Préparer une décision collective en structurant les contributions et les options.',limit:'Les fonctionnalités se présentent en démonstration, sur un sujet propre à votre organisation.',refs:['a']},
+ {id:'plateforme',name:'Notre plateforme',tag:'Argumentation & décision',summary:'Seule à intégrer nativement argument mining et argument mapping, jusqu’à la décision justifiée.',scope:'Disponible · souveraine dès la conception',good:'Préparer une décision collective en structurant les contributions et les options.',limit:'Les fonctionnalités se présentent en démonstration, sur un sujet propre à votre organisation.',refs:['a']},
  {id:'kialo',name:'Kialo',tag:'Débat structuré',summary:'Construire et explorer un débat en arguments pour et contre.',scope:'Kialo.com · hors Kialo Edu',good:'Examiner les raisons qui soutiennent ou contestent une thèse.',limit:'Le vote d’impact sur les arguments est distinct d’un scrutin de gouvernance.',refs:['kt','kv']},
  {id:'loomio',name:'Loomio',tag:'Délibération & scrutins',summary:'Discuter, voter et consigner les décisions d’un groupe.',scope:'Documentation du service',good:'Faire fonctionner un comité avec plusieurs méthodes de décision.',limit:'La cartographie argumentative et l’extraction automatique ne sont pas établies dans les sources retenues.',refs:['l','lg']},
  {id:'polis',name:'Pol.is',tag:'Groupes d’opinion',summary:'Repérer les groupes d’opinion et les accords qui les traversent.',scope:'Socle Polis documenté',good:'Explorer les convergences et divergences d’une consultation.',limit:'La cartographie des opinions représente les réponses des personnes, pas les liens logiques entre arguments.',refs:['p','pa']},
@@ -114,13 +114,16 @@ export const page = {
   eyebrow: 'Décision collective · Guide comparatif',
   title: 'Choisir comment',
   titleHighlight: 'décider ensemble.',
-  lead: 'Comparez les approches et les capacités documentées de six outils de décision collective.',
+  lead: 'Comparez les approches et les capacités documentées de six outils de décision collective. Un seul intègre nativement l’argument mining et l’argument mapping : notre plateforme.',
   sourcesLabel: 'Sources consultées le',
   metaEditor: 'Comparatif édité par Artifici',
   methodLink: 'Lire le périmètre de comparaison',
   explore: 'Explorer la grille ↓',
   gridTitle: 'Des approches différentes. Des critères concrets.',
   gridIntro: 'Ouvrez une cellule pour consulter son explication et ses sources.',
+  // Encadré affiché sous l’introduction de la grille : notre différenciateur, appuyé par les lignes « mining » et « map ».
+  differentiator:
+    'Parmi les six outils comparés, seule notre plateforme intègre nativement à la fois l’argument mining (extraction des arguments) et l’argument mapping (cartographie des arguments). Voyez les lignes « Extraction automatique d’arguments » et « Cartographie du débat ».',
   legendNote: 'Non documenté ne signifie pas absent.',
   tableCaption: 'Comparaison des capacités documentées des outils de décision collective',
   criterionHeading: 'Critère',
@@ -132,13 +135,13 @@ export const page = {
   approachLead:
     'Notre plateforme combine des modèles et des techniques pour structurer les contributions, explorer les arguments et documenter la décision.',
   approachSpecialty:
-    'Sa spécialisation : relier l’analyse des contributions, leur représentation et la décision, sous validation humaine.',
+    'Sa spécialisation : c’est le seul outil de cette comparaison à intégrer nativement l’argument mining et l’argument mapping, et à les relier à la décision, sous validation humaine.',
   approachSteps: [
     ['Identifier', 'Repérer ce qui appuie, conteste ou nuance chaque option.'],
     ['Représenter', 'Explorer les options et leurs contributions dans une cartographie commune.'],
     ['Valider et décider', 'Valider les contributions, puis consigner le choix et ses raisons.'],
   ],
-  approachNote: 'La plateforme est disponible et s’intègre à Microsoft 365 et à Teams. Demandez une démonstration sur un sujet propre à votre organisation.',
+  approachNote: 'La souveraineté numérique fait partie de sa conception dès le départ. La plateforme est disponible et s’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams… Demandez une démonstration sur un sujet propre à votre organisation.',
   methodTitle: 'Une comparaison que vous pouvez vérifier.',
   methodIntro:
     'Cette page est proposée par Artifici, l’entreprise qui développe la plateforme collaborative d’aide à la décision. Elle décrit un périmètre documenté, sans prétendre constituer un audit indépendant.',
@@ -154,7 +157,7 @@ export const page = {
     ],
     [
       `Pourquoi ces critères et ces outils${nb}?`,
-      'Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme : relier l’analyse des contributions, leur représentation et la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici.',
+      'Les critères suivent trois besoins : comprendre les contributions, organiser l’arbitrage et conserver les résultats. Ils mettent en évidence la spécialisation de notre plateforme, la seule à intégrer nativement l’argument mining et l’argument mapping, et à les relier à la décision. Cette sélection n’est pas exhaustive. Les prix, les garanties de sécurité, les certifications, les capacités maximales et la conformité juridique nécessitent des vérifications spécifiques et ne sont pas évalués ici.',
     ],
     [
       `Quelle différence entre argument mining, cartographie et IA${nb}?`,

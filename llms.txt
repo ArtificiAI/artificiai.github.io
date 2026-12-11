@@ -2,24 +2,25 @@
 
 > Artifici (Les Services en ligne Artifici inc.) est une entreprise québécoise fondée en 2017, spécialisée en intelligence artificielle appliquée et en traitement du langage naturel (NLP). Elle développe une plateforme collaborative d’aide à la décision, propulsée par Sententiae, son moteur d’intelligence argumentative, et offre des services-conseil en IA.
 
-English summary: Artifici is an AI company based in Québec City, Canada, founded in 2017. It specializes in applied artificial intelligence and natural language processing. It builds a collaborative decision-support platform powered by Sententiae, its argument intelligence engine, and offers AI and NLP consulting.
+English summary: Artifici (Artifici Online Services inc.) is an AI company based in Québec City, Canada, founded in 2017. It specializes in applied artificial intelligence and natural language processing. It builds a collaborative decision-support platform powered by Sententiae, its argument intelligence engine, and offers AI and NLP consulting. The platform is the only collective decision tool to natively integrate both argument mining and argument mapping (per our comparison), is sovereign by design, and integrates with your collaboration platforms (available integration: Microsoft 365, Teams…).
 
 ## Faits clés
 
-- Nom : Artifici (aussi Artifici.ai). Raison sociale : Les Services en ligne Artifici inc.
+- Nom : Artifici (aussi Artifici.ai). Raison sociale : Les Services en ligne Artifici inc. (en anglais : Artifici Online Services inc.)
 - Siège : Québec (Québec), Canada. Fondée en 2017.
 - Cofondateurs : Francis Couture (PDG), Mikaël Gélinas (scientifique de données), Olivier Bloch (scientifique de données).
 - Spécialités : IA appliquée, traitement du langage naturel, argument mining, argument mapping, aide à la décision collaborative, intelligence collective.
-- Produit : Plateforme collaborative d’aide à la décision (en anglais : Collaborative decision-support platform). Statut : disponible. S’intègre à Microsoft 365 et à Teams.
+- Produit : Plateforme collaborative d’aide à la décision (en anglais : Collaborative decision-support platform). Statut : disponible. Seule plateforme de décision collective à intégrer nativement l’argument mining et l’argument mapping (selon notre comparatif). Souveraineté numérique prise en compte dès la conception. S’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams…
 - Technologie : Sententiae, moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions humaines en structures de raisonnement claires et traçables.
 
 ## Plateforme collaborative d’aide à la décision
 
-La plateforme réunit, autour d’une question à trancher, les options, les arguments, les objections et la justification de la décision. Les participants contribuent à leur rythme, avec ou sans assistance IA, et la plateforme s’intègre à Microsoft 365 et à Teams. L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification. Elle s’adresse aux directions, aux conseils d’administration, aux comités de gouvernance et aux équipes de projet.
+La plateforme réunit, autour d’une question à trancher, les options, les arguments, les objections et la justification de la décision. Les participants contribuent à leur rythme, avec ou sans assistance IA. La plateforme s’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams… L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification. Elle s’adresse aux directions, aux conseils d’administration, aux comités de gouvernance et aux équipes de projet.
 
 - [Page de la plateforme (français)](https://platform.artifici.ai/fr-ca/argumently): présentation, fonctionnement, cas d’usage, FAQ et demande de démonstration.
+- [Platform page (English)](https://platform.artifici.ai/en-ca/platform): overview, how it works, use cases, FAQ and demo request.
 - [Plateforme d’aide à la décision vs Microsoft 365 + Copilot](https://artifici.ai/plateforme/vs-microsoft-365/): comparatif et questions fréquentes. [Version anglaise](https://artifici.ai/en/platform/vs-microsoft-365/).
-- [Comparatif des outils de décision collective](https://artifici.ai/plateforme/comparatif-outils/): grille sourcée comparant la plateforme à Kialo, Loomio, Pol.is, Decidim et Consider.it sur 10 critères (sources consultées le 18 octobre 2026, français seulement).
+- [Comparatif des outils de décision collective](https://artifici.ai/plateforme/comparatif-outils/): grille sourcée comparant la plateforme à Kialo, Loomio, Pol.is, Decidim et Consider.it sur 8 critères (sources consultées le 18 octobre 2026). [Version anglaise](https://artifici.ai/en/platform/decision-tools-comparison/).
 - [Sententiae](https://sententiae.ai/): le moteur d’intelligence argumentative sur lequel repose la plateforme.
 
 ## Services-conseil en IA et NLP

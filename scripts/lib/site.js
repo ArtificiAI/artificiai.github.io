@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { authors, categories } from '../../src/blog-config.js';
 import comparatifs from '../../src/comparatifs.js';
 import * as outils from '../../src/comparatif-outils.js';
+import * as outilsEn from '../../src/comparatif-outils.en.js';
 import content from '../../src/content.js';
 import { LANGS, articlePath, blogPaths, loadArticles } from './blog.js';
 import { escapeHtml, render } from './template.js';
@@ -26,7 +27,44 @@ const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
 const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
 // Comparatif multi-outils : français seulement.
-const toolsUrl = `/plateforme/${outils.page.slug}/`;
+const toolsUrls = { fr: `/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
+
+// Comparatif multi-outils dans une langue : le français est la source (URL, statuts, références, ordre) ;
+// l’anglais (src/comparatif-outils.en.js) n’apporte que les textes, par identifiant.
+function outilsFor(lang) {
+  if (lang === 'fr') return outils;
+  const t = outilsEn;
+  const need = (value, what) => {
+    if (value == null) throw new Error(`Traduction anglaise manquante : ${what}`);
+    return value;
+  };
+  return {
+    sources: Object.fromEntries(Object.entries(outils.sources).map(([id, s]) => [id, { ...s, ...need(t.sources[id], `source ${id}`) }])),
+    products: outils.products.map((p) => ({ ...p, ...need(t.products[p.id], `produit ${p.id}`) })),
+    categories: Object.fromEntries(Object.keys(outils.categories).map((k) => [k, need(t.categories[k], `catégorie ${k}`)])),
+    statuses: Object.fromEntries(Object.entries(outils.statuses).map(([k, s]) => [k, { ...s, label: need(t.statuses[k], `statut ${k}`) }])),
+    rows: outils.rows.map((r) => {
+      const tr = need(t.rows[r.id], `ligne ${r.id}`);
+      if (tr.cells.length !== r.cells.length) throw new Error(`Traduction anglaise : nombre de cellules différent pour ${r.id}`);
+      return {
+        ...r,
+        name: need(tr.name, `ligne ${r.id}`),
+        why: need(tr.why, `ligne ${r.id}`),
+        cells: r.cells.map((c, i) => {
+          const [title, detail] = tr.cells[i] || [];
+          const fallback = c.status === 'unknown';
+          return {
+            ...c,
+            title: title ?? (fallback ? t.unknownTitle : need(null, `cellule ${r.id}[${i}]`)),
+            detail: detail ?? (fallback ? t.unknownDetail : need(null, `cellule ${r.id}[${i}]`)),
+          };
+        }),
+      };
+    }),
+    page: { ...outils.page, ...t.page },
+  };
+}
+const outilsByLang = { fr: outilsFor('fr'), en: outilsFor('en') };
 // Pages fixes : gabarit (commun ou par langue), titre et URL dans chaque langue,
 // et fichiers sources dont la dernière modification (git) donne la date <lastmod> du plan du site.
 const staticPages = [
@@ -117,7 +155,7 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
       '@id': ORG_ID,
       name: 'Artifici',
       alternateName: 'Artifici.ai',
-      legalName: 'Les Services en ligne Artifici inc.',
+      legalName: t.legalName,
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/android-chrome-512x512.png`, width: 512, height: 512 },
       description: t.orgDescription,
@@ -236,13 +274,9 @@ function layoutVars(page) {
     rssUrl: `${blogPaths[page.lang]}rss.xml`,
     // Page comparative mise en avant (accueil et pied de page) : la première de src/comparatifs.js.
     compareUrl: compareUrls(comparatifs[0])[page.lang],
-    // Le comparatif multi-outils n’existe qu’en français : lien seulement sur les pages françaises.
-    toolsNavItem: page.lang === 'fr'
-      ? `<li><a href="${toolsUrl}" class="hover:text-primary-500 dark:hover:text-white">${escapeHtml(outils.page.navLabel)}</a></li>`
-      : '',
-    toolsInlineLink: page.lang === 'fr'
-      ? `<p class="mt-3"><a href="${toolsUrl}" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">${escapeHtml(outils.page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`
-      : '',
+    // Comparatif multi-outils : pied de page, accueil et comparatif Microsoft 365.
+    toolsNavItem: `<li><a href="${toolsUrls[page.lang]}" class="hover:text-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.navLabel)}</a></li>`,
+    toolsInlineLink: `<p class="mt-3"><a href="${toolsUrls[page.lang]}" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`,
     // Ancres des sections de l’accueil : relatives sur l’accueil, absolues ailleurs.
     navBase: page.url === home.urls[page.lang] ? '' : home.urls[page.lang],
     blogCurrent: page.blog ? 'page' : 'false',
@@ -302,18 +336,18 @@ function compareFaq(faq) {
 
 // --- Comparatif multi-outils (src/comparatif-outils.js) : tout est rendu côté serveur, lisible sans JavaScript. ---
 const OURS = 'plateforme';
-const sourceLink = (id) => `<a href="#source-${id}" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(outils.sources[id].name)}</a>`;
+const sourceLink = (o) => (id) => `<a href="#source-${id}" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(o.sources[id].name)}</a>`;
 const statusMark = (status) =>
   `<span class="grid-status grid-status-${status}" aria-hidden="true">${outils.statuses[status].symbol}</span>`;
 
-function toolsLegend() {
-  return Object.entries(outils.statuses)
+function toolsLegend(o) {
+  return Object.entries(o.statuses)
     .map(([status, s]) => `        <li class="inline-flex items-center gap-2">${statusMark(status)}${escapeHtml(s.label)}</li>`)
     .join('\n');
 }
 
-function toolsTableHead() {
-  const cols = outils.products
+function toolsTableHead(o) {
+  const cols = o.products
     .map((p) => [
       `              <th scope="col"${p.id === OURS ? ' class="grid-ours"' : ''}>`,
       `                <span class="block text-base font-bold normal-case tracking-normal">${escapeHtml(p.name)}</span>`,
@@ -322,25 +356,25 @@ function toolsTableHead() {
       '              </th>',
     ].join('\n'))
     .join('\n');
-  return `            <tr>\n              <th scope="col">${escapeHtml(outils.page.criterionHeading)}</th>\n${cols}\n            </tr>`;
+  return `            <tr>\n              <th scope="col">${escapeHtml(o.page.criterionHeading)}</th>\n${cols}\n            </tr>`;
 }
 
-function toolsTableBody() {
+function toolsTableBody(o) {
   let category = '';
-  return outils.rows
+  return o.rows
     .map((r) => {
       const group = r.cat !== category
-        ? `            <tr class="grid-group"><th colspan="${outils.products.length + 1}" scope="colgroup">${escapeHtml(outils.categories[(category = r.cat)])}</th></tr>\n`
+        ? `            <tr class="grid-group"><th colspan="${o.products.length + 1}" scope="colgroup">${escapeHtml(o.categories[(category = r.cat)])}</th></tr>\n`
         : '';
       const cells = r.cells
         .map((c, i) => {
-          const p = outils.products[i];
+          const p = o.products[i];
           return [
             `              <td${p.id === OURS ? ' class="grid-ours"' : ''}>`,
             '                <details class="grid-cell">',
-            `                  <summary>${statusMark(c.status)}<span><span class="sr-only">${escapeHtml(outils.statuses[c.status].label)} : </span>${escapeHtml(c.title)}</span></summary>`,
+            `                  <summary>${statusMark(c.status)}<span><span class="sr-only">${escapeHtml(o.statuses[c.status].label)}${o === outils ? ' :' : ':'} </span>${escapeHtml(c.title)}</span></summary>`,
             `                  <p class="mt-2">${escapeHtml(c.detail)}</p>`,
-            `                  <p class="mt-2 text-xs">${c.refs.map(sourceLink).join(' · ')}</p>`,
+            `                  <p class="mt-2 text-xs">${c.refs.map(sourceLink(o)).join(' · ')}</p>`,
             '                </details>',
             '              </td>',
           ].join('\n');
@@ -351,8 +385,8 @@ function toolsTableBody() {
     .join('\n');
 }
 
-function toolsApproachSteps() {
-  return outils.page.approachSteps
+function toolsApproachSteps(o) {
+  return o.page.approachSteps
     .map(([title, text], i) => [
       '          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
       `            <span class="text-2xl font-extrabold text-amber-500" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
@@ -363,8 +397,8 @@ function toolsApproachSteps() {
 }
 
 
-function toolsFaq() {
-  return outils.page.faq
+function toolsFaq(o) {
+  return o.page.faq
     .map(([question, answer]) => [
       '          <details class="py-5">',
       `            <summary class="cursor-pointer text-lg font-semibold">${escapeHtml(question)}</summary>`,
@@ -375,13 +409,13 @@ function toolsFaq() {
 }
 
 // Seules les sources citées dans la grille sont listées.
-function toolsSources() {
-  const cited = new Set(outils.rows.flatMap((r) => r.cells.flatMap((c) => c.refs)));
-  return Object.entries(outils.sources)
+function toolsSources(o, lang) {
+  const cited = new Set(o.rows.flatMap((r) => r.cells.flatMap((c) => c.refs)));
+  return Object.entries(o.sources)
     .filter(([id]) => cited.has(id))
     .map(([id, s]) => {
       const name = s.url
-        ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(s.name)}<span class="sr-only"> ${escapeHtml(content.fr.newTab)}</span></a>`
+        ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="font-medium underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">${escapeHtml(s.name)}<span class="sr-only"> ${escapeHtml(content[lang].newTab)}</span></a>`
         : `<strong>${escapeHtml(s.name)}</strong>`;
       const note = s.note ? `<span class="mt-1 block text-sm text-primary-600 dark:text-primary-300">${escapeHtml(s.note)}</span>` : '';
       return `          <li id="source-${id}" class="scroll-mt-24">${name} <span class="text-sm text-primary-600 dark:text-primary-300">· ${escapeHtml(s.kind)}</span>${note}</li>`;
@@ -595,43 +629,47 @@ export async function buildSite({
     }
   }
 
-  // Comparatif multi-outils (français seulement) : le sélecteur de langue mène à l’accueil anglais.
-  {
-    const p = outils.page;
+  // Comparatif multi-outils, en français et en anglais.
+  const toolsLastmod = lastCommitDate(['src/comparatif-outils.js', 'src/comparatif-outils.en.js', 'src/pages/comparatif-outils.html']);
+  for (const lang of LANGS) {
+    const o = outilsByLang[lang];
+    const p = o.page;
+    const url = toolsUrls[lang];
     const toolsVars = Object.fromEntries(
       Object.entries(p)
         .filter(([, v]) => typeof v === 'string')
         .map(([k, v]) => [`tools${k[0].toUpperCase()}${k.slice(1)}`, v]),
     );
     await emit({
-      lang: 'fr',
-      url: toolsUrl,
+      lang,
+      url,
       title: p.metaTitle,
       description: p.metaDescription,
-      lastmod: lastCommitDate(['src/comparatif-outils.js', 'src/pages/comparatif-outils.html']),
-      switchUrls: { fr: toolsUrl, en: home.urls.en },
+      lastmod: toolsLastmod,
+      counterpart: toolsUrls,
+      switchUrls: toolsUrls,
       body: 'tools',
       bodyVars: {
         ...toolsVars,
-        toolsLegend: toolsLegend(),
-        toolsTableHead: toolsTableHead(),
-        toolsTableBody: toolsTableBody(),
-        toolsApproachSteps: toolsApproachSteps(),
-        toolsFaq: toolsFaq(),
-        toolsSources: toolsSources(),
+        toolsLegend: toolsLegend(o),
+        toolsTableHead: toolsTableHead(o),
+        toolsTableBody: toolsTableBody(o),
+        toolsApproachSteps: toolsApproachSteps(o),
+        toolsFaq: toolsFaq(o),
+        toolsSources: toolsSources(o, lang),
       },
       jsonLd: structuredData({
-        lang: 'fr',
-        url: toolsUrl,
+        lang,
+        url,
         title: p.metaTitle,
         description: p.metaDescription,
-        breadcrumb: [{ name: p.breadcrumb, url: toolsUrl }],
+        breadcrumb: [{ name: p.breadcrumb, url }],
         extra: [
           {
             '@type': 'FAQPage',
-            '@id': `${SITE + toolsUrl}#faq`,
-            inLanguage: locales.fr,
-            isPartOf: { '@id': `${SITE + toolsUrl}#webpage` },
+            '@id': `${SITE + url}#faq`,
+            inLanguage: locales[lang],
+            isPartOf: { '@id': `${SITE + url}#webpage` },
             mainEntity: p.faq.map(([question, answer]) => ({
               '@type': 'Question',
               name: question,

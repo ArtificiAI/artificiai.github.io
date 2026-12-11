@@ -212,18 +212,40 @@ describe('référencement', () => {
     }
   });
 
-  test('comparatif multi-outils : grille lisible sans JavaScript, sources résolues, FAQ structurée', async () => {
-    const html = await site.read('plateforme/comparatif-outils/index.html');
+  test('comparatif multi-outils : grille lisible sans JavaScript, sources résolues, FAQ structurée, en français et en anglais', async () => {
     const { rows, products, sources } = await import('../../src/comparatif-outils.js');
-    assert.equal((html.match(/<details class="grid-cell">/g) || []).length, rows.length * products.length);
-    for (const anchor of new Set([...html.matchAll(/href="#source-([a-z]+)"/g)].map((m) => m[1]))) {
-      assert.ok(anchor in sources && html.includes(`id="source-${anchor}"`), `source introuvable : ${anchor}`);
+    const pages = { fr: 'plateforme/comparatif-outils/index.html', en: 'en/platform/decision-tools-comparison/index.html' };
+    for (const [lang, file] of Object.entries(pages)) {
+      const html = await site.read(file);
+      assert.match(html, new RegExp(`<html lang="${lang}`));
+      assert.equal((html.match(/<details class="grid-cell">/g) || []).length, rows.length * products.length);
+      for (const anchor of new Set([...html.matchAll(/href="#source-([a-z]+)"/g)].map((m) => m[1]))) {
+        assert.ok(anchor in sources && html.includes(`id="source-${anchor}"`), `source introuvable : ${anchor}`);
+      }
+      assert.ok(!/argumently/i.test(html.replace(/platform\.artifici\.ai\/[a-z-]+\/argumently/g, '')), 'nom de code visible');
+      const faq = jsonLd(html).find((n) => n['@type'] === 'FAQPage');
+      for (const q of faq.mainEntity) assert.ok(html.includes(`>${q.name}<`), `question absente : ${q.name}`);
+      // Chaque version pointe vers l’autre (hreflang).
+      const other = pages[lang === 'fr' ? 'en' : 'fr'].replace(/index\.html$/, '');
+      assert.ok(html.includes(`hreflang="${lang === 'fr' ? 'en' : 'fr'}" href="https://artifici.ai/${other}"`), `hreflang manquant : ${file}`);
     }
-    assert.ok(!/argumently/i.test(html.replace(/platform\.artifici\.ai\/fr-ca\/argumently/g, '')), 'nom de code visible');
-    const faq = jsonLd(html).find((n) => n['@type'] === 'FAQPage');
-    for (const q of faq.mainEntity) assert.ok(html.includes(`>${q.name}<`), `question absente : ${q.name}`);
     assert.match(await site.read('index.html'), /href="\/plateforme\/comparatif-outils\/"/);
+    assert.match(await site.read('en/index.html'), /href="\/en\/platform\/decision-tools-comparison\/"/);
     assert.ok(!(await site.read('en/index.html')).includes('comparatif-outils'), 'page française liée depuis l’anglais');
+  });
+
+  test('chaque page française a son pendant anglais, avec la raison sociale anglaise', async () => {
+    const sitemap = await site.read('sitemap.xml');
+    const urls = [...sitemap.matchAll(/<loc>https:\/\/artifici\.ai(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+    for (const url of urls.filter((u) => !u.startsWith('/en/'))) {
+      const html = await site.read(`${url.slice(1)}index.html`);
+      assert.match(html, /hreflang="en" href="https:\/\/artifici\.ai\/en\//, `pas de pendant anglais : ${url}`);
+    }
+    for (const url of urls.filter((u) => u.startsWith('/en/'))) {
+      const html = await site.read(`${url.slice(1)}index.html`);
+      assert.ok(html.includes('Artifici Online Services inc.'), `raison sociale anglaise absente : ${url}`);
+      assert.ok(!html.includes('Services en ligne Artifici'), `raison sociale française sur une page anglaise : ${url}`);
+    }
   });
 
   test('la plateforme et son moteur sont décrits dans les données structurées', async () => {
