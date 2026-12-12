@@ -60,6 +60,7 @@ export default {
     anchorServices: 'services',
     anchorTeam: 'equipe',
     anchorContact: 'contact',
+    anchorSovereignty: 'souverainete',
 
     // Mots-clés au-dessus du titre (termes anglais conservés : ce sont ceux reconnus dans le domaine).
     heroTags: ['IA appliquée', 'NLP', 'Argument mining', 'Argument mapping', 'Aide à la décision'],
@@ -121,6 +122,20 @@ export default {
       ['Validation', 'Soumise à l’auteur de la contribution'],
     ],
     exampleNote: 'Une analyse de sentiments n’y verrait qu’un avis «\u00a0positif\u00a0». Exemple fictif, à titre d’illustration.',
+    // Sécurité et souveraineté (accueil). Faits confirmés le 2026-12-11 : hébergement OVHcloud Canada et
+    // Microsoft Azure Canada; services d’IA offerts avec une politique Zero Data Retention.
+    sovereigntyTitle: 'Sécurité et souveraineté numérique',
+    sovereigntyBody:
+      'La souveraineté numérique fait partie de la conception de la plateforme dès le départ. Voici ce qui encadre vos données.',
+    sovereignty1: 'Hébergement au Canada',
+    sovereignty1d: 'La plateforme est hébergée au Canada, chez OVHcloud et Microsoft Azure (régions canadiennes).',
+    sovereignty2: 'IA sans conservation des données',
+    sovereignty2d:
+      'Les services d’IA sont offerts avec une politique Zero Data Retention\u00a0: les contenus transmis aux modèles ne sont pas conservés par leurs fournisseurs.',
+    sovereignty3: 'La décision reste humaine',
+    sovereignty3d:
+      'L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.',
+    sovereigntyNote: 'Vos exigences propres (sécurité, conformité, intégration) se précisent avec vous lors de la démonstration.',
     // Pages comparatives (src/comparatifs.js)
     compareEyebrow: 'Comparatif',
     compareSeeTable: 'Voir le comparatif',
@@ -239,6 +254,7 @@ export default {
     anchorServices: 'services',
     anchorTeam: 'team',
     anchorContact: 'contact',
+    anchorSovereignty: 'sovereignty',
 
     heroTags: ['Applied AI', 'NLP', 'Argument mining', 'Argument mapping', 'Decision support'],
     heroTitleHtml:
@@ -297,6 +313,18 @@ export default {
       ['Validation', 'Submitted to the contribution’s author'],
     ],
     exampleNote: 'Sentiment analysis would only see a “positive” opinion. Fictional example, for illustration only.',
+    sovereigntyTitle: 'Security and digital sovereignty',
+    sovereigntyBody:
+      'Digital sovereignty has been part of the platform’s design from the start. Here is what governs your data.',
+    sovereignty1: 'Hosted in Canada',
+    sovereignty1d: 'The platform is hosted in Canada, on OVHcloud and Microsoft Azure (Canadian regions).',
+    sovereignty2: 'AI without data retention',
+    sovereignty2d:
+      'AI services are offered under a Zero Data Retention policy: content sent to the models is not retained by their providers.',
+    sovereignty3: 'Humans make the decision',
+    sovereignty3d:
+      'AI helps structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.',
+    sovereigntyNote: 'Your specific requirements (security, compliance, integration) are discussed with you during the demo.',
     compareEyebrow: 'Comparison',
     compareSeeTable: 'See the comparison',
     compareCriterion: 'Criterion',
