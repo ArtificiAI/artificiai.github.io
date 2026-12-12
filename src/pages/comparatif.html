@@ -1,7 +1,7 @@
     <!-- Page comparative : textes dans src/comparatifs.js, libellés communs dans src/content.js. -->
     <section class="bg-primary-50 dark:bg-primary-800">
       <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
-        <p class="text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">{{compareEyebrow}}</p>
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent-text dark:text-amber-400">{{compareEyebrow}}</p>
         <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
           {{cmpTitle}}
           <span class="underline decoration-amber-500 lg:whitespace-nowrap decoration-[0.08em] underline-offset-[0.2em]">{{cmpTitleHighlight}}</span>
@@ -12,7 +12,7 @@
         </div>
         <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            {{productCta}}
+            {{contactDemoCta}}
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
             </svg>
@@ -23,6 +23,12 @@
       </div>
     </section>
 
+    <section class="mx-auto max-w-3xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
+      <h2 class="section-title">{{cmpReplaceTitle}}</h2>
+      <p class="mt-6 text-xl font-bold text-primary-500 dark:text-amber-400">{{cmpReplaceAnswer}}</p>
+      <p class="lead mt-4">{{cmpReplaceBody}}</p>
+    </section>
+
     <section id="comparatif" class="mx-auto max-w-4xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
       <h2 class="section-title">{{cmpTableTitle}}</h2>
       <div class="mt-10 overflow-hidden rounded-2xl ring-1 ring-primary-100 dark:ring-primary-700 max-sm:overflow-visible max-sm:rounded-none max-sm:ring-0">
@@ -30,7 +36,7 @@
           <thead>
             <tr>
               <th scope="col">{{compareCriterion}}</th>
-              <th scope="col" class="compare-ours">{{productName}}<span class="mt-1 block text-xs font-medium normal-case tracking-normal opacity-90">{{cmpOursNote}}</span></th>
+              <th scope="col" class="compare-ours">{{productName}}<span class="sr-only"> — </span><span class="mt-1 block text-xs font-medium normal-case tracking-normal opacity-90">{{cmpOursNote}}</span></th>
               <th scope="col">{{cmpCompetitor}}</th>
             </tr>
           </thead>
@@ -52,12 +58,6 @@
       </div>
     </section>
 
-    <section class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-      <h2 class="section-title">{{cmpReplaceTitle}}</h2>
-      <p class="mt-6 text-xl font-bold text-primary-500 dark:text-amber-400">{{cmpReplaceAnswer}}</p>
-      <p class="lead mt-4">{{cmpReplaceBody}}</p>
-    </section>
-
     <section class="mx-auto max-w-3xl px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
       <h2 class="section-title">{{compareFaqTitle}}</h2>
       <dl class="mt-8 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-700 dark:border-primary-700">
@@ -72,7 +72,7 @@
         <p class="mt-4 text-lg leading-relaxed text-primary-200">{{cmpClosingBody}}</p>
         <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer"
           class="btn mt-10 bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
-          {{productCta}}
+          {{contactDemoCta}}
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
           </svg>

@@ -10,6 +10,9 @@ export default {
       colors: {
         // Orange d’accent du site : même teinte que le soulignement et les traits des titres (amber-500).
         accent: '#f59e0b',
+        // Orange foncé pour le texte sur fond clair : contraste de 4,6 à 5,3 pour 1 (WCAG AA). L’orange d’accent
+        // reste réservé aux éléments décoratifs et au texte sur fond sombre.
+        'accent-text': '#a65600',
         primary: {
           DEFAULT: '#206dba',
           50: '#e5f0fb',

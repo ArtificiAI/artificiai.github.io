@@ -14,7 +14,7 @@ export default [
     fr: {
       metaTitle: 'Aide à la décision collaborative vs Microsoft 365 + Copilot',
       metaDescription:
-        'Notre plateforme d’aide à la décision intègre nativement l’argument mining et l’argument mapping. Comparez-la à Microsoft 365 et Copilot.',
+        'Microsoft 365 vous aide à travailler ensemble ; notre plateforme d’aide à la décision, à décider ensemble. Un complément, pas un remplacement.',
       breadcrumb: `Plateforme collaborative d’aide à la décision ou Microsoft 365 + Copilot${nb}?`,
       title: 'Plateforme collaborative d’aide à la décision ou',
       titleHighlight: `Microsoft 365 + Copilot${nb}?`,
@@ -22,11 +22,11 @@ export default [
       introHtml: [
         '<p>Microsoft 365 et Copilot permettent de recueillir des contributions, de les analyser et de documenter une décision.</p>',
         '<p>Notre plateforme collaborative d’aide à la décision va plus loin en proposant un environnement conçu spécifiquement pour faire évoluer les idées, rapprocher les points de vue et faciliter les décisions collectives.</p>',
-        '<p>Elle est la seule à intégrer nativement l’argument mining, qui extrait les arguments des contributions, et l’argument mapping, qui les représente et les relie aux options. Et la souveraineté numérique fait partie de sa conception dès le départ.</p>',
+        '<p>Elle se distingue par l’intégration native de l’argument mining, qui extrait les arguments des contributions, et de l’argument mapping, qui les représente et les relie aux options, au sein d’un même environnement collaboratif. La souveraineté numérique fait partie de sa conception dès le départ.</p>',
       ].join('\n'),
       tableTitle: 'Deux approches, deux objectifs',
       // Mention sous le nom de la plateforme, en tête de sa colonne.
-      oursNote: 'S’intègre à Microsoft 365 et à Teams',
+      oursNote: 'Peut s’intégrer à Microsoft 365 et à Teams',
       rows: [
         ['Objectif principal', 'Collaborer et analyser l’information', 'Faciliter la prise de décision collective'],
         ['Collecte des contributions', 'Oui', 'Oui'],
@@ -49,7 +49,7 @@ export default [
         ['Des décisions compréhensibles et traçables', 'Conservez non seulement les décisions, mais aussi les contributions et les justifications qui les ont alimentées.'],
       ],
       replaceTitle: `Faut-il remplacer Microsoft 365${nb}?`,
-      replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision complète vos outils existants et s’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams…',
+      replaceAnswer: 'Non. Notre plateforme collaborative d’aide à la décision complète vos outils existants. Elle fonctionne de façon autonome et peut s’intégrer à Microsoft 365 et à Teams.',
       replaceBody:
         'Microsoft 365 facilite le travail collaboratif au quotidien. Notre plateforme apporte un environnement spécialisé pour les situations où plusieurs personnes doivent réfléchir et décider ensemble.',
       faq: [
@@ -57,7 +57,7 @@ export default [
         [`La souveraineté numérique est-elle prise en compte${nb}?`, 'Oui. La souveraineté numérique fait partie de la conception de la plateforme dès le départ. Présentez-nous vos exigences lors de la démonstration.'],
         [`L’IA prend-elle la décision${nb}?`, 'Non. L’assistance IA aide à clarifier et à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.'],
         [`Sur quelle technologie repose la plateforme${nb}?`, 'Sur Sententiae, le moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions en structures de raisonnement claires et traçables.'],
-        [`La plateforme est-elle disponible${nb}?`, 'Oui. Demandez une démonstration sur la page de la plateforme pour la découvrir sur un sujet propre à votre organisation.'],
+        [`La plateforme est-elle disponible${nb}?`, 'Oui. Utilisez le bouton « Demander une démonstration » de cette page pour la découvrir sur un sujet propre à votre organisation.'],
       ],
       closingTitle: 'L’intelligence collective au service de vos décisions',
       closingTagline: 'Microsoft 365 vous aide à travailler ensemble. Notre plateforme collaborative d’aide à la décision vous aide à décider ensemble.',
@@ -68,7 +68,7 @@ export default [
     en: {
       metaTitle: 'Collaborative decision support vs Microsoft 365 + Copilot',
       metaDescription:
-        'Our decision-support platform natively integrates argument mining and argument mapping. Compare it with Microsoft 365 and Copilot.',
+        'Microsoft 365 helps you work together; our decision-support platform helps you decide together. A complement, not a replacement.',
       breadcrumb: 'Collaborative decision-support platform or Microsoft 365 + Copilot?',
       title: 'Collaborative decision-support platform or',
       titleHighlight: 'Microsoft 365 + Copilot?',
@@ -76,10 +76,10 @@ export default [
       introHtml: [
         '<p>Microsoft 365 and Copilot let you gather input, analyze it and document a decision.</p>',
         '<p>Our collaborative decision-support platform goes further, with an environment designed specifically to help ideas evolve, bring viewpoints closer together and support collective decisions.</p>',
-        '<p>It is the only one to natively integrate argument mining, which extracts the arguments from contributions, and argument mapping, which represents them and links them to the options. And digital sovereignty has been part of its design from the start.</p>',
+        '<p>It stands out by natively integrating argument mining, which extracts the arguments from contributions, and argument mapping, which represents them and links them to the options, in a single collaborative environment. Digital sovereignty has been part of its design from the start.</p>',
       ].join('\n'),
       tableTitle: 'Two approaches, two goals',
-      oursNote: 'Integrates with Microsoft 365 and Teams',
+      oursNote: 'Can integrate with Microsoft 365 and Teams',
       rows: [
         ['Main goal', 'Collaborate and analyze information', 'Support collective decision-making'],
         ['Gathering input', 'Yes', 'Yes'],
@@ -102,7 +102,7 @@ export default [
         ['Decisions that are clear and traceable', 'Keep not only the decisions, but also the contributions and the reasoning behind them.'],
       ],
       replaceTitle: 'Should you replace Microsoft 365?',
-      replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use and integrates with your collaboration platforms. Available integration: Microsoft 365, Teams…',
+      replaceAnswer: 'No. Our collaborative decision-support platform complements the tools you already use. It works on its own and can integrate with Microsoft 365 and Teams.',
       replaceBody:
         'Microsoft 365 makes everyday teamwork easier. Our platform provides a specialized environment for situations where several people need to think and decide together.',
       faq: [
@@ -110,7 +110,7 @@ export default [
         ['Is digital sovereignty taken into account?', 'Yes. Digital sovereignty has been part of the platform’s design from the start. Tell us about your requirements during the demo.'],
         ['Does the AI make the decision?', 'No. AI assistance helps clarify and structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.'],
         ['What technology is the platform built on?', 'Sententiae, the argument intelligence engine developed by Artifici, which turns contributions into clear, traceable reasoning structures.'],
-        ['Is the platform available?', 'Yes. Request a demo on the platform page to see it on a topic specific to your organization.'],
+        ['Is the platform available?', 'Yes. Use the “Request a demo” button on this page to see it on a topic specific to your organization.'],
       ],
       closingTitle: 'Collective intelligence for better decisions',
       closingTagline: 'Microsoft 365 helps you work together. Our collaborative decision-support platform helps you decide together.',

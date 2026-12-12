@@ -26,7 +26,7 @@ export const sources = {
 };
 
 export const products = {
-  plateforme: { name: 'Our platform', tag: 'Argumentation & decision', summary: 'The only one to natively integrate argument mining and argument mapping, all the way to a justified decision.', scope: 'Sovereign by design', good: 'Prepare a collective decision by structuring contributions and options.', limit: 'Features are presented in a demo, on a topic specific to your organization.' },
+  plateforme: { name: 'Our platform', tag: 'Argumentation & decision', summary: 'Natively integrates both argument mining and argument mapping, all the way to a justified decision.', scope: 'Sovereign by design', good: 'Prepare a collective decision by structuring contributions and options.', limit: 'Features are presented in a demo, on a topic specific to your organization.' },
   kialo: { name: 'Kialo', tag: 'Structured debate', summary: 'Build and explore a debate as pro and con claims.', scope: 'Kialo.com · excluding Kialo Edu', good: 'Examine the reasons that support or challenge a thesis.', limit: 'Impact voting on claims is distinct from a governance vote.' },
   loomio: { name: 'Loomio', tag: 'Deliberation & polls', summary: 'Discuss, vote and record a group’s decisions.', scope: 'Service documentation', good: 'Run a committee with several decision methods.', limit: 'Argument mapping and automatic extraction are not established in the sources used.' },
   polis: { name: 'Pol.is', tag: 'Opinion groups', summary: 'Identify opinion groups and the agreements that cut across them.', scope: 'Documented Polis core', good: 'Explore convergence and divergence in a consultation.', limit: 'The opinion map represents people’s responses, not the logical links between arguments.' },
@@ -173,16 +173,16 @@ export const page = {
   approachLead:
     'Our platform combines models and techniques to structure contributions, explore arguments and document the decision.',
   approachSpecialty:
-    'Its specialty: it is the only tool in this comparison to natively integrate argument mining and argument mapping, and to connect them to the decision, under human validation.',
+    'Its specialty: among the tools in this comparison, it is the only one to natively integrate both argument mining and argument mapping, and to connect them to the decision, under human validation.',
   approachSteps: [
     ['Identify', 'Spot what supports, challenges or qualifies each option.'],
     ['Represent', 'Explore the options and their contributions in a shared map.'],
     ['Validate and decide', 'Validate contributions, then record the choice and its reasons.'],
   ],
-  approachNote: 'Digital sovereignty has been part of its design from the start. The platform is available and integrates with your collaboration platforms. Available integration: Microsoft 365, Teams… Request a demo on a topic specific to your organization.',
-  methodTitle: 'A comparison you can verify.',
+  approachNote: 'Digital sovereignty has been part of its design from the start. The platform is available: it works on its own and can integrate with Microsoft 365 and Teams. Request a demo on a topic specific to your organization.',
+  methodTitle: 'A comparison that is open about its sources.',
   methodIntro:
-    'This page is published by Artifici, the company that develops the collaborative decision-support platform. It describes a documented scope and does not claim to be an independent audit.',
+    'This page is published by Artifici, the company that develops the collaborative decision-support platform. It describes a documented scope and does not claim to be an independent audit. The other tools’ capabilities rely on their public sources; our platform’s rely on our own documentation and can be verified in a demo.',
   // Method questions: shown on the page and repeated as FAQPage structured data.
   faq: [
     [
@@ -195,7 +195,7 @@ export const page = {
     ],
     [
       'Why these criteria and these tools?',
-      'The criteria follow three needs: understanding contributions, organizing the decision and keeping the results. They highlight our platform’s specialty, the only one to natively integrate argument mining and argument mapping, and to connect them to the decision. This selection is not exhaustive. Pricing, security guarantees, certifications, maximum capacity and legal compliance require specific checks and are not assessed here.',
+      'The criteria follow three needs: understanding contributions, organizing the decision and keeping the results. They highlight our platform’s specialty, the only one of the tools compared to natively integrate both argument mining and argument mapping, and to connect them to the decision. This selection is not exhaustive. Pricing, security guarantees, certifications, maximum capacity and legal compliance require specific checks and are not assessed here.',
     ],
     [
       'What is the difference between argument mining, mapping and AI?',
