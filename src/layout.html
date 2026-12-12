@@ -169,7 +169,7 @@
   </main>
 
   <footer class="border-t border-primary-100 dark:border-primary-800">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr] lg:px-8">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
       <div>
         <img src="/img/artifici_noir-300x62.png" alt="Artifici" width="120" height="25" loading="lazy" class="block dark:hidden">
         <img src="/img/artifici_blanc-300x62.png" alt="Artifici" width="120" height="25" loading="lazy" class="hidden dark:block">
@@ -187,6 +187,13 @@
           <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-white">{{navTeam}}</a></li>
           {{{blogFooterNavItem}}}
           <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-white">{{navContact}}</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="{{footerProductsTitle}}">
+        <h2 class="font-semibold">{{footerProductsTitle}}</h2>
+        <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
+          <li><a href="{{argumentlyUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{footerPlatform}}</a></li>
+          <li><a href="{{sententiaeUrl}}" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
       <div>

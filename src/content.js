@@ -169,6 +169,8 @@ export default {
     footerTagline: 'Intelligence artificielle appliquée et aide à la décision collaborative.',
     footerLocation: 'Québec, Canada',
     footerNavTitle: 'Navigation',
+    footerProductsTitle: 'Produits',
+    footerPlatform: 'Plateforme collaborative d’aide à la décision',
     footerFollowTitle: 'Suivre Artifici',
     footerCookies: 'Gérer les cookies',
     footerPrivacy: 'Politique de confidentialité',
@@ -204,6 +206,7 @@ export default {
   en: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.en,
+    sententiaeUrl: 'https://sententiae.ai/en/',
     metaTitle: 'Artifici | Collective intelligence, AI and decision support',
     metaDescription:
       'Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.',
@@ -341,6 +344,8 @@ export default {
     footerTagline: 'Applied artificial intelligence and collaborative decision support.',
     footerLocation: 'Québec, Canada',
     footerNavTitle: 'Navigation',
+    footerProductsTitle: 'Products',
+    footerPlatform: 'Collaborative decision-support platform',
     footerFollowTitle: 'Follow Artifici',
     footerCookies: 'Manage cookies',
     footerPrivacy: 'Privacy policy',
