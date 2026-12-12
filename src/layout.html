@@ -101,12 +101,12 @@
 
       <nav aria-label="{{mainNavLabel}}" class="hidden md:block">
         <ul class="flex gap-6 text-sm font-medium lg:gap-7">
-          <li><a href="{{navBase}}#entreprise" class="hover:text-primary-500 dark:hover:text-primary-200">{{navCompany}}</a></li>
-          <li><a href="{{navBase}}#plateforme" class="hover:text-primary-500 dark:hover:text-primary-200">{{navProduct}}</a></li>
-          <li><a href="{{navBase}}#services" class="hover:text-primary-500 dark:hover:text-primary-200">{{navServices}}</a></li>
-          <li><a href="{{navBase}}#equipe" class="hover:text-primary-500 dark:hover:text-primary-200">{{navTeam}}</a></li>
-          <li><a href="{{blogUrl}}" aria-current="{{blogCurrent}}" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">{{navBlog}}</a></li>
-          <li><a href="{{navBase}}#contact" class="hover:text-primary-500 dark:hover:text-primary-200">{{navContact}}</a></li>
+          <li><a href="{{navBase}}#{{anchorCompany}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navCompany}}</a></li>
+          <li><a href="{{navBase}}#{{anchorPlatform}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navProduct}}</a></li>
+          <li><a href="{{navBase}}#{{anchorServices}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navServices}}</a></li>
+          <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navTeam}}</a></li>
+          {{{blogNavItem}}}
+          <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navContact}}</a></li>
         </ul>
       </nav>
 
@@ -154,12 +154,12 @@
     <nav id="mobile-menu" aria-label="{{menuLabel}}"
       class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
       <ul class="text-base font-medium">
-        <li><a href="{{navBase}}#entreprise" class="block py-2.5">{{navCompany}}</a></li>
-        <li><a href="{{navBase}}#plateforme" class="block py-2.5">{{navProduct}}</a></li>
-        <li><a href="{{navBase}}#services" class="block py-2.5">{{navServices}}</a></li>
-        <li><a href="{{navBase}}#equipe" class="block py-2.5">{{navTeam}}</a></li>
-        <li><a href="{{blogUrl}}" aria-current="{{blogCurrent}}" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">{{navBlog}}</a></li>
-        <li><a href="{{navBase}}#contact" class="block py-2.5">{{navContact}}</a></li>
+        <li><a href="{{navBase}}#{{anchorCompany}}" class="block py-2.5">{{navCompany}}</a></li>
+        <li><a href="{{navBase}}#{{anchorPlatform}}" class="block py-2.5">{{navProduct}}</a></li>
+        <li><a href="{{navBase}}#{{anchorServices}}" class="block py-2.5">{{navServices}}</a></li>
+        <li><a href="{{navBase}}#{{anchorTeam}}" class="block py-2.5">{{navTeam}}</a></li>
+        {{{blogMobileNavItem}}}
+        <li><a href="{{navBase}}#{{anchorContact}}" class="block py-2.5">{{navContact}}</a></li>
       </ul>
     </nav>
   </header>
@@ -169,7 +169,7 @@
   </main>
 
   <footer class="border-t border-primary-100 dark:border-primary-800">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr] lg:px-8">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr_1fr] lg:px-8">
       <div>
         <img src="/img/artifici_noir-300x62.png" alt="Artifici" width="120" height="25" loading="lazy" class="block dark:hidden">
         <img src="/img/artifici_blanc-300x62.png" alt="Artifici" width="120" height="25" loading="lazy" class="hidden dark:block">
@@ -179,14 +179,21 @@
       <nav aria-label="{{footerNavTitle}}">
         <h2 class="font-semibold">{{footerNavTitle}}</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="{{navBase}}#entreprise" class="hover:text-primary-500 dark:hover:text-white">{{navCompany}}</a></li>
-          <li><a href="{{navBase}}#plateforme" class="hover:text-primary-500 dark:hover:text-white">{{navProduct}}</a></li>
+          <li><a href="{{navBase}}#{{anchorCompany}}" class="hover:text-primary-500 dark:hover:text-white">{{navCompany}}</a></li>
+          <li><a href="{{navBase}}#{{anchorPlatform}}" class="hover:text-primary-500 dark:hover:text-white">{{navProduct}}</a></li>
           <li><a href="{{compareUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{navCompare}}</a></li>
           {{{toolsNavItem}}}
-          <li><a href="{{navBase}}#services" class="hover:text-primary-500 dark:hover:text-white">{{navServices}}</a></li>
-          <li><a href="{{navBase}}#equipe" class="hover:text-primary-500 dark:hover:text-white">{{navTeam}}</a></li>
-          <li><a href="{{blogUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{navBlog}}</a></li>
-          <li><a href="{{navBase}}#contact" class="hover:text-primary-500 dark:hover:text-white">{{navContact}}</a></li>
+          <li><a href="{{navBase}}#{{anchorServices}}" class="hover:text-primary-500 dark:hover:text-white">{{navServices}}</a></li>
+          <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-white">{{navTeam}}</a></li>
+          {{{blogFooterNavItem}}}
+          <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-white">{{navContact}}</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="{{footerProductsTitle}}">
+        <h2 class="font-semibold">{{footerProductsTitle}}</h2>
+        <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
+          <li><a href="{{argumentlyUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{footerPlatform}}</a></li>
+          <li><a href="{{sententiaeUrl}}" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
       <div>

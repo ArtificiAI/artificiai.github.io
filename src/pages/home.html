@@ -16,8 +16,14 @@
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-primary-700 dark:text-primary-200 md:text-xl">
             {{heroSubtitle}}</p>
           <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href="#plateforme" class="btn-primary">{{heroCtaPrimary}}</a>
-            <a href="#contact" class="btn-secondary">{{heroCtaSecondary}}</a>
+            <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              {{heroCtaPrimary}}
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">{{newTab}}</span>
+            </a>
+            <a href="#{{anchorContact}}" class="btn-secondary">{{heroCtaSecondary}}</a>
           </div>
         </div>
 
@@ -64,7 +70,7 @@
       </div>
     </section>
 
-    <section id="entreprise" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+    <section id="{{anchorCompany}}" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 class="section-title">{{companyTitle}}</h2>
@@ -72,34 +78,40 @@
         </div>
         <div>
           <h3 class="text-xl font-bold">{{whyTitle}}</h3>
-          <ol class="mt-6 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-800 dark:border-primary-800">
+          <ul class="mt-6 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-800 dark:border-primary-800">
             <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="text-sm font-bold tabular-nums text-accent">01</span>
+              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
               <div>
                 <h4 class="text-lg font-semibold">{{why1}}</h4>
                 <p class="mt-1 text-primary-600 dark:text-primary-300">{{why1d}}</p>
               </div>
             </li>
             <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="text-sm font-bold tabular-nums text-accent">02</span>
+              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
               <div>
                 <h4 class="text-lg font-semibold">{{why2}}</h4>
                 <p class="mt-1 text-primary-600 dark:text-primary-300">{{why2d}}</p>
               </div>
             </li>
             <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="text-sm font-bold tabular-nums text-accent">03</span>
+              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
               <div>
                 <h4 class="text-lg font-semibold">{{why3}}</h4>
                 <p class="mt-1 text-primary-600 dark:text-primary-300">{{why3d}}</p>
               </div>
             </li>
-          </ol>
+          </ul>
         </div>
       </div>
+
+      <figure class="mt-16 rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:mt-20 md:py-12">
+        <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">{{missionTitle}}</p>
+        <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">{{missionStatement}}</blockquote>
+        <figcaption class="mt-5 max-w-3xl text-lg leading-relaxed text-primary-100">{{missionBody}}</figcaption>
+      </figure>
     </section>
 
-    <section id="plateforme" class="bg-primary-50 dark:bg-primary-800">
+    <section id="{{anchorPlatform}}" class="bg-primary-50 dark:bg-primary-800">
       <span id="produit" aria-hidden="true"></span><!-- ancienne ancre, gardée pour les liens existants -->
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -108,7 +120,7 @@
             <p class="lead mt-5">{{productBody}}</p>
             <p class="mt-4 text-primary-700 dark:text-primary-200">
               {{productEngineBefore}} <a href="{{sententiaeUrl}}" target="_blank" rel="noopener noreferrer"
-                class="font-semibold text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> {{newTab}}</span></a>{{productEngineAfter}}
+                class="font-semibold text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> {{newTab}}</span></a>{{productEngineAfter}} {{productEngineDetail}}
             </p>
             <p class="mt-3">
               <a href="{{compareUrl}}"
@@ -155,7 +167,28 @@
       </div>
     </section>
 
-    <section id="services" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+    <section id="{{anchorSovereignty}}" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="section-title">{{sovereigntyTitle}}</h2>
+        <p class="lead mt-6">{{sovereigntyBody}}</p>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+            <h3 class="text-lg font-semibold">{{sovereignty1}}</h3>
+            <p class="mt-2 text-primary-600 dark:text-primary-300">{{sovereignty1d}}</p>
+          </li>
+          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+            <h3 class="text-lg font-semibold">{{sovereignty2}}</h3>
+            <p class="mt-2 text-primary-600 dark:text-primary-300">{{{sovereignty2dHtml}}}</p>
+          </li>
+          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+            <h3 class="text-lg font-semibold">{{sovereignty3}}</h3>
+            <p class="mt-2 text-primary-600 dark:text-primary-300">{{sovereignty3d}}</p>
+          </li>
+      </ul>
+    </section>
+
+    <section id="{{anchorServices}}" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
       <div class="max-w-2xl">
         <h2 class="section-title">{{servicesTitle}}</h2>
         <p class="lead mt-6">{{servicesBody}}</p>
@@ -190,11 +223,11 @@
         </li>
       </ol>
       <div class="mt-14">
-        <a href="#contact" class="btn-primary">{{servicesCta}}</a>
+        <a href="#{{anchorContact}}" class="btn-primary">{{servicesCta}}</a>
       </div>
     </section>
 
-    <section id="equipe" class="bg-primary-50 dark:bg-primary-800">
+    <section id="{{anchorTeam}}" class="bg-primary-50 dark:bg-primary-800">
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div class="max-w-2xl">
           <h2 class="section-title">{{teamTitle}}</h2>
@@ -216,25 +249,13 @@
           </li>
         </ul>
 
-        <div
-          class="mt-8 flex flex-col gap-6 rounded-2xl border border-dashed border-primary-200 p-6 dark:border-primary-600 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-2xl">
-            <h3 class="text-xl font-bold">{{teamMultiTitle}}</h3>
-            <p class="mt-2 text-primary-700 dark:text-primary-200">{{teamMultiBody}}</p>
-          </div>
-          <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0 self-start lg:self-auto">
-            {{teamMultiCta}}
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-            </svg>
-            <span class="sr-only">{{newTab}}</span>
-          </a>
-        </div>
+        <p class="mt-8 text-primary-700 dark:text-primary-200">{{teamJoin}}
+          <a href="{{linkedinUrl}}" target="_blank" rel="noopener noreferrer"
+            class="font-medium text-primary-600 underline underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:hover:text-white">{{teamJoinLink}}<span class="sr-only"> {{newTab}}</span></a></p>
       </div>
     </section>
 
-    <section id="contact" class="bg-primary-900 text-white dark:bg-primary-950">
+    <section id="{{anchorContact}}" class="bg-primary-900 text-white dark:bg-primary-950">
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8">
         <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
           <div class="max-w-2xl">
@@ -244,8 +265,17 @@
               <a href="{{privacyUrl}}" class="underline underline-offset-2 hover:text-white">{{contactPrivacyLink}}</a>.</p>
           </div>
           <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-            <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer"
+            <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer"
               class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
+              {{contactDemoCta}}
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">{{newTab}}</span>
+            </a>
+            <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer"
+              class="btn border border-primary-600 text-white hover:bg-primary-800">
               {{contactCta}}
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 aria-hidden="true">

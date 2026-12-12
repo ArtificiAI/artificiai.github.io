@@ -2,7 +2,7 @@
 
 > Artifici (Les Services en ligne Artifici inc.) est une entreprise québécoise fondée en 2017, spécialisée en intelligence artificielle appliquée et en traitement du langage naturel (NLP). Elle développe une plateforme collaborative d’aide à la décision, propulsée par Sententiae, son moteur d’intelligence argumentative, et offre des services-conseil en IA.
 
-English summary: Artifici (Artifici Online Services inc.) is an AI company based in Québec City, Canada, founded in 2017. It specializes in applied artificial intelligence and natural language processing. It builds a collaborative decision-support platform powered by Sententiae, its argument intelligence engine, and offers AI and NLP consulting. The platform is the only collective decision tool to natively integrate both argument mining and argument mapping (per our comparison), is sovereign by design, and integrates with your collaboration platforms (available integration: Microsoft 365, Teams…).
+English summary: Artifici (Artifici Online Services inc.) is an AI company based in Québec City, Canada, founded in 2017. It specializes in applied artificial intelligence and natural language processing. It builds a collaborative decision-support platform powered by Sententiae, its argument intelligence engine, and offers AI and NLP consulting. Among the six collective decision tools in our comparison, it is the only one to natively integrate both argument mining and argument mapping. It is sovereign by design (hosted in Canada or with the client’s cloud provider of choice; in the dedicated Enterprise plan, content sent to Sententiae is not retained (Zero Data Retention), an option not included in the base multi-tenant plan), works on its own and can integrate with Microsoft 365 and Teams.
 
 ## Faits clés
 
@@ -10,12 +10,12 @@ English summary: Artifici (Artifici Online Services inc.) is an AI company based
 - Siège : Québec (Québec), Canada. Fondée en 2017.
 - Cofondateurs : Francis Couture (PDG), Mikaël Gélinas (scientifique de données), Olivier Bloch (scientifique de données).
 - Spécialités : IA appliquée, traitement du langage naturel, argument mining, argument mapping, aide à la décision collaborative, intelligence collective.
-- Produit : Plateforme collaborative d’aide à la décision (en anglais : Collaborative decision-support platform). Statut : disponible. Seule plateforme de décision collective à intégrer nativement l’argument mining et l’argument mapping (selon notre comparatif). Souveraineté numérique prise en compte dès la conception. S’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams…
-- Technologie : Sententiae, moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions humaines en structures de raisonnement claires et traçables.
+- Produit : Plateforme collaborative d’aide à la décision (en anglais : Collaborative decision-support platform). Statut : disponible. Parmi les six outils de décision collective de notre comparatif, la seule à intégrer nativement à la fois l’argument mining et l’argument mapping. Souveraineté numérique prise en compte dès la conception : hébergement au Canada ou chez le fournisseur infonuagique choisi par le client; dans le forfait Entreprise dédié, les contenus transmis à Sententiae ne sont pas conservés (Zero Data Retention), option non incluse dans le forfait de base mutualisé. Fonctionne de façon autonome et peut s’intégrer à Microsoft 365 et à Teams.
+- Technologie : Sententiae, moteur d’intelligence argumentative développé par Artifici, qui transforme les contributions humaines en structures de raisonnement claires et traçables. Ce n’est pas un simple appel à un grand modèle de langage : depuis 2017, l’équipe d’Artifici développe des modèles de traitement du langage naturel (analyse de sentiments, extraction d’entités nommées, argument mining, argument mapping), et Sententiae combine plusieurs de ces modèles spécialisés avec des modèles de langage.
 
 ## Plateforme collaborative d’aide à la décision
 
-La plateforme réunit, autour d’une question à trancher, les options, les arguments, les objections et la justification de la décision. Les participants contribuent à leur rythme, avec ou sans assistance IA. La plateforme s’intègre à vos plateformes de collaboration. Intégration disponible : Microsoft 365, Teams… L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification. Elle s’adresse aux directions, aux conseils d’administration, aux comités de gouvernance et aux équipes de projet.
+La plateforme réunit, autour d’une question à trancher, les options, les arguments, les objections et la justification de la décision. Les participants contribuent à leur rythme, avec ou sans assistance IA. Elle fonctionne de façon autonome et peut s’intégrer à Microsoft 365 et à Teams. L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification. Elle s’adresse aux directions, aux conseils d’administration, aux comités de gouvernance et aux équipes de projet.
 
 - [Page de la plateforme (français)](https://platform.artifici.ai/fr-ca/argumently): présentation, fonctionnement, cas d’usage, FAQ et demande de démonstration.
 - [Platform page (English)](https://platform.artifici.ai/en-ca/platform): overview, how it works, use cases, FAQ and demo request.
@@ -38,7 +38,8 @@ La plateforme réunit, autour d’une question à trancher, les options, les arg
 
 ## Contact
 
-- [Formulaire de contact](https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u)
+- Demande de démonstration : sur la [page de la plateforme](https://platform.artifici.ai/fr-ca/argumently).
+- [Formulaire de contact (questions générales)](https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u)
 - [LinkedIn](https://www.linkedin.com/company/artifici)
 - [GitHub](https://github.com/ArtificiAI)
 

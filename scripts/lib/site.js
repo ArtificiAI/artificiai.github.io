@@ -21,7 +21,8 @@ const otherLang = (lang) => LANGS.find((l) => l !== lang);
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 const PLATFORM_ID = `${SITE}/#platform`;
-const ENGINE_ID = 'https://sententiae.ai/#engine';
+// Même identifiant que sur sententiae.ai, pour que les deux sites décrivent la même entité.
+const ENGINE_ID = 'https://sententiae.ai/#sententiae';
 
 const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
@@ -193,7 +194,7 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
       name: 'Sententiae',
       description: t.engineDescription,
       url: t.sententiaeUrl,
-      applicationCategory: 'DeveloperApplication',
+      applicationCategory: 'BusinessApplication',
       creator: { '@id': ORG_ID },
     },
     {
@@ -224,6 +225,14 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
   // « < » échappé pour qu’aucun texte ne puisse fermer la balise <script>.
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
 }
+
+// Liens vers le blogue (menu, menu mobile, pied de page) : affichés seulement si la langue a au moins un article listé,
+// pour ne jamais mener le visiteur vers une page vide. blogListed est fixé au début de buildSite.
+let blogListed = {};
+const blogLink = (lang, { className, current = false }) =>
+  blogListed[lang]
+    ? `<li><a href="${blogPaths[lang]}" aria-current="${current ? 'page' : 'false'}" class="${className}">${escapeHtml(content[lang].navBlog)}</a></li>`
+    : '';
 
 // Variables communes au gabarit src/layout.html.
 function layoutVars(page) {
@@ -279,7 +288,9 @@ function layoutVars(page) {
     toolsInlineLink: `<p class="mt-3"><a href="${toolsUrls[page.lang]}" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`,
     // Ancres des sections de l’accueil : relatives sur l’accueil, absolues ailleurs.
     navBase: page.url === home.urls[page.lang] ? '' : home.urls[page.lang],
-    blogCurrent: page.blog ? 'page' : 'false',
+    blogNavItem: blogLink(page.lang, { current: page.blog, className: 'hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400' }),
+    blogMobileNavItem: blogLink(page.lang, { current: page.blog, className: 'block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400' }),
+    blogFooterNavItem: blogLink(page.lang, { className: 'hover:text-primary-500 dark:hover:text-white' }),
     jsonLd: page.jsonLd,
   };
 }
@@ -393,7 +404,7 @@ function toolsApproachSteps(o) {
   return o.page.approachSteps
     .map(([title, text], i) => [
       '          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
-      `            <span class="text-2xl font-extrabold text-amber-500" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
+      `            <span class="text-2xl font-extrabold text-accent-text dark:text-amber-400" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
       `            <div><h3 class="text-lg font-semibold">${escapeHtml(title)}</h3><p class="mt-1 text-primary-700 dark:text-primary-200">${escapeHtml(text)}</p></div>`,
       '          </li>',
     ].join('\n'))
@@ -497,6 +508,7 @@ export async function buildSite({
   checkSameKeys();
   const { articles, warnings } = await loadArticles(articlesDir, { includeDrafts, siteRoot: root });
   for (const warning of warnings) log(`⚠ ${warning}`);
+  blogListed = Object.fromEntries(LANGS.map((l) => [l, listedIn(articles, l).length > 0]));
 
   const tpl = {};
   for (const [name, file] of Object.entries(templateFiles)) {
@@ -534,7 +546,7 @@ export async function buildSite({
       main: render(tpl.notFound.text, Object.fromEntries(LANGS.flatMap((l) => [
         ...Object.entries(content[l]).map(([k, v]) => [`${l}_${k}`, v]),
         [`${l}_homeUrl`, home.urls[l]],
-        [`${l}_blogUrl`, blogPaths[l]],
+        [`${l}_blogLinkItem`, blogLink(l, { className: 'font-medium text-primary-600 underline underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:hover:text-white' })],
         [`${l}_compareUrl`, compareUrls(comparatifs[0])[l]],
       ])), tpl.notFound.source),
       jsonLd: '{}',
