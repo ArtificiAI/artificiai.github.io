@@ -27,8 +27,8 @@ export default {
     metaDescription:
       'Artifici développe des technologies d’IA qui aident les organisations à mobiliser leurs expertises, à rapprocher les points de vue et à décider de façon traçable.',
     ogLocale: 'fr_CA',
-    ogImage: 'https://artifici.ai/img/og-cover.jpg',
-    ogImageAlt: 'Artifici — Transformez vos conversations numériques en décisions éclairées.',
+    ogImage: 'https://artifici.ai/img/og-cover.jpg?v=2',
+    ogImageAlt: 'Artifici — Transformez l’intelligence collective de vos équipes en décisions éclairées.',
     // Données structurées (schema.org) : description de l’organisation et domaines d’expertise.
     orgDescription:
       'Entreprise technologique québécoise qui met l’intelligence artificielle au service de l’intelligence collective et de la décision : plateforme collaborative d’aide à la décision et services-conseil en IA.',
@@ -210,8 +210,8 @@ export default {
     metaDescription:
       'Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.',
     ogLocale: 'en_CA',
-    ogImage: 'https://artifici.ai/img/og-cover-en.jpg',
-    ogImageAlt: 'Artifici — Turn digital conversations into better decisions.',
+    ogImage: 'https://artifici.ai/img/og-cover-en.jpg?v=2',
+    ogImageAlt: 'Artifici — Turn your teams’ collective intelligence into better decisions.',
     orgDescription:
       'Québec-based technology company putting artificial intelligence to work for collective intelligence and decision-making: a collaborative decision-support platform and AI consulting services.',
     knowsAbout: [
