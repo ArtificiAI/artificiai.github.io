@@ -305,13 +305,6 @@ function heroTags(tags) {
     .join('\n');
 }
 
-// Exemple illustratif d’analyse argumentative (accueil) : paires élément / interprétation.
-function exampleRows(rows) {
-  return rows
-    .map(([term, value]) => `              <div class="flex justify-between gap-6 py-2.5"><dt class="font-medium">${escapeHtml(term)}</dt><dd class="text-right text-primary-700 dark:text-primary-200">${escapeHtml(value)}</dd></div>`)
-    .join('\n');
-}
-
 // Lignes du tableau comparatif : le libellé de chaque cellule sert d’intitulé sur téléphone.
 function compareRows(c, productName) {
   return c.rows
@@ -575,7 +568,7 @@ export async function buildSite({
         counterpart: page.urls,
         switchUrls: page.urls,
         body: { source: page.body[lang], text: await readFile(path.join(root, page.body[lang]), 'utf8') },
-        bodyVars: { heroTags: heroTags(t.heroTags), exampleRows: exampleRows(t.exampleRows) },
+        bodyVars: { heroTags: heroTags(t.heroTags) },
         jsonLd: structuredData({
           lang,
           url,

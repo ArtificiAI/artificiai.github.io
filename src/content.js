@@ -111,20 +111,6 @@ export default {
     productCompareLink: 'Comparer avec Microsoft 365 + Copilot',
     engineDescription:
       'Moteur d’intelligence argumentative d’Artifici : il combine des modèles d’apprentissage machine spécialisés et des modèles de langage pour transformer les contributions humaines en structures de raisonnement claires et traçables.',
-    // Exemple illustratif d’analyse argumentative (section plateforme de l’accueil).
-    exampleTitle: 'Exemple illustratif\u00a0: plus qu’un avis positif ou négatif',
-    exampleContributionLabel: 'Contribution',
-    exampleContribution:
-      'Je suis favorable à la modernisation de notre système, mais je crois que nous devrions attendre la fin de l’année financière pour éviter de compromettre les opérations.',
-    exampleResultLabel: 'Ce que l’analyse argumentative fait ressortir',
-    exampleRows: [
-      ['Position', 'Favorable sous condition'],
-      ['Proposition', 'Moderniser le système'],
-      ['Réserve', 'Risque pour les opérations'],
-      ['Condition', 'Attendre la fin de l’année financière'],
-      ['Validation', 'Soumise à l’auteur de la contribution'],
-    ],
-    exampleNote: 'Une analyse de sentiments n’y verrait qu’un avis «\u00a0positif\u00a0». Exemple fictif, à titre d’illustration.',
     // Sécurité et souveraineté (accueil) : court, sans nommer de fournisseur. Zero Data Retention seulement
     // dans le forfait Entreprise dédié (pas dans le forfait de base mutualisé).
     sovereigntyTitle: 'Sécurité et souveraineté numérique',
@@ -301,19 +287,6 @@ export default {
     productCompareLink: 'Compare with Microsoft 365 + Copilot',
     engineDescription:
       'Artifici’s argument intelligence engine: it combines specialized machine learning models with language models to turn human contributions into clear, traceable reasoning structures.',
-    exampleTitle: 'Illustrative example: more than a positive or negative opinion',
-    exampleContributionLabel: 'Contribution',
-    exampleContribution:
-      'I support modernizing our system, but I think we should wait until the end of the fiscal year so we don’t jeopardize operations.',
-    exampleResultLabel: 'What argument analysis brings out',
-    exampleRows: [
-      ['Position', 'In favour, with a condition'],
-      ['Proposal', 'Modernize the system'],
-      ['Reservation', 'Risk to operations'],
-      ['Condition', 'Wait until the end of the fiscal year'],
-      ['Validation', 'Submitted to the contribution’s author'],
-    ],
-    exampleNote: 'Sentiment analysis would only see a “positive” opinion. Fictional example, for illustration only.',
     sovereigntyTitle: 'Security and digital sovereignty',
     sovereigntyBody: 'Designed for digital sovereignty from the start.',
     sovereignty1: 'Hosting of your choice',
