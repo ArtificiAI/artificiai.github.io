@@ -103,11 +103,14 @@ export default {
     benefit3b: 'Historisation des décisions',
     productEngineBefore: 'Propulsée par',
     productEngineAfter: ', le moteur d’intelligence argumentative d’Artifici.',
+    // Sententiae : décrire ce qu’il fait et ses propriétés, jamais ses mécanismes internes (secret d’entreprise).
+    productEngineDetail:
+      'Il combine des modèles d’apprentissage machine spécialisés, développés par Artifici, et des modèles de langage, pour une analyse stable, reliée aux passages sources et validée par les personnes concernées.',
     productCta: 'Découvrir la plateforme',
     productName: 'Plateforme collaborative d’aide à la décision',
     productCompareLink: 'Comparer avec Microsoft 365 + Copilot',
     engineDescription:
-      'Moteur d’intelligence argumentative d’Artifici : il transforme les contributions humaines en structures de raisonnement claires et traçables.',
+      'Moteur d’intelligence argumentative d’Artifici : il combine des modèles d’apprentissage machine spécialisés et des modèles de langage pour transformer les contributions humaines en structures de raisonnement claires et traçables.',
     // Exemple illustratif d’analyse argumentative (section plateforme de l’accueil).
     exampleTitle: 'Exemple illustratif\u00a0: plus qu’un avis positif ou négatif',
     exampleContributionLabel: 'Contribution',
@@ -296,11 +299,13 @@ export default {
     benefit3b: 'Decision history preserved',
     productEngineBefore: 'Powered by',
     productEngineAfter: ', Artifici’s argument intelligence engine.',
+    productEngineDetail:
+      'It combines specialized machine learning models developed by Artifici with language models, for a stable analysis that stays linked to its source passages and is validated by the people concerned.',
     productCta: 'Discover the platform',
     productName: 'Collaborative decision-support platform',
     productCompareLink: 'Compare with Microsoft 365 + Copilot',
     engineDescription:
-      'Artifici’s argument intelligence engine: it turns human contributions into clear, traceable reasoning structures.',
+      'Artifici’s argument intelligence engine: it combines specialized machine learning models with language models to turn human contributions into clear, traceable reasoning structures.',
     exampleTitle: 'Illustrative example: more than a positive or negative opinion',
     exampleContributionLabel: 'Contribution',
     exampleContribution:
