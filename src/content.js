@@ -125,21 +125,16 @@ export default {
       ['Validation', 'Soumise à l’auteur de la contribution'],
     ],
     exampleNote: 'Une analyse de sentiments n’y verrait qu’un avis «\u00a0positif\u00a0». Exemple fictif, à titre d’illustration.',
-    // Sécurité et souveraineté (accueil). Faits confirmés le 2026-12-11 : hébergement au Canada chez OVHcloud OU
-    // Microsoft Azure selon le client; Zero Data Retention seulement dans le forfait Entreprise dédié (Azure),
-    // pas dans le forfait de base mutualisé.
+    // Sécurité et souveraineté (accueil) : court, sans nommer de fournisseur. Zero Data Retention seulement
+    // dans le forfait Entreprise dédié (pas dans le forfait de base mutualisé).
     sovereigntyTitle: 'Sécurité et souveraineté numérique',
-    sovereigntyBody:
-      'La souveraineté numérique fait partie de la conception de la plateforme dès le départ. Voici ce qui encadre vos données.',
-    sovereignty1: 'Hébergement au Canada',
-    sovereignty1d: 'La plateforme est hébergée au Canada, chez OVHcloud ou Microsoft Azure (régions canadiennes) selon le déploiement retenu.',
-    sovereignty2: 'Option sans conservation des données',
-    sovereignty2d:
-      'Le forfait Entreprise dédié, sur Microsoft Azure, offre des services d’IA avec une politique Zero Data Retention\u00a0: les contenus transmis aux modèles ne sont pas conservés par leurs fournisseurs. Le forfait de base, mutualisé, n’inclut pas cette option.',
+    sovereigntyBody: 'Conçue dès le départ pour la souveraineté numérique.',
+    sovereignty1: 'Hébergement au choix',
+    sovereignty1d: 'Au Canada ou chez le fournisseur infonuagique de votre choix.',
+    sovereignty2: 'Sans conservation des données',
+    sovereignty2d: 'Forfait Entreprise dédié\u00a0: les contenus transmis aux modèles d’IA ne sont pas conservés (Zero Data Retention).',
     sovereignty3: 'La décision reste humaine',
-    sovereignty3d:
-      'L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.',
-    sovereigntyNote: 'Vos exigences propres (sécurité, conformité, intégration) se précisent avec vous lors de la démonstration.',
+    sovereignty3d: 'L’IA structure les contributions. Les personnes habilitées décident.',
     // Pages comparatives (src/comparatifs.js)
     compareEyebrow: 'Comparatif',
     compareSeeTable: 'Voir le comparatif',
@@ -320,17 +315,13 @@ export default {
     ],
     exampleNote: 'Sentiment analysis would only see a “positive” opinion. Fictional example, for illustration only.',
     sovereigntyTitle: 'Security and digital sovereignty',
-    sovereigntyBody:
-      'Digital sovereignty has been part of the platform’s design from the start. Here is what governs your data.',
-    sovereignty1: 'Hosted in Canada',
-    sovereignty1d: 'The platform is hosted in Canada, on OVHcloud or Microsoft Azure (Canadian regions) depending on the deployment chosen.',
-    sovereignty2: 'Zero data retention option',
-    sovereignty2d:
-      'The dedicated Enterprise plan, on Microsoft Azure, provides AI services under a Zero Data Retention policy: content sent to the models is not retained by their providers. The base multi-tenant plan does not include this option.',
+    sovereigntyBody: 'Designed for digital sovereignty from the start.',
+    sovereignty1: 'Hosting of your choice',
+    sovereignty1d: 'In Canada or with the cloud provider of your choice.',
+    sovereignty2: 'No data retention',
+    sovereignty2d: 'Dedicated Enterprise plan: content sent to the AI models is not retained (Zero Data Retention).',
     sovereignty3: 'Humans make the decision',
-    sovereignty3d:
-      'AI helps structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.',
-    sovereigntyNote: 'Your specific requirements (security, compliance, integration) are discussed with you during the demo.',
+    sovereignty3d: 'AI structures the contributions. Authorized people decide.',
     compareEyebrow: 'Comparison',
     compareSeeTable: 'See the comparison',
     compareCriterion: 'Criterion',
