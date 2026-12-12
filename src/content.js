@@ -64,11 +64,10 @@ export default {
 
     // Mots-clés au-dessus du titre (termes anglais conservés : ce sont ceux reconnus dans le domaine).
     heroTags: ['IA appliquée', 'NLP', 'Argument mining', 'Argument mapping', 'Aide à la décision'],
-    // Orange foncé sur fond clair (contraste WCAG AA), orange d’accent sur fond sombre.
     heroTitleHtml:
-      'Mettez l’<span class="text-accent-text dark:text-accent">intelligence collective</span> au service de vos <span class="underline decoration-amber-500 decoration-4 underline-offset-8">décisions</span>.',
+      'Transformez vos <span class="text-accent">conversations numériques</span> en décisions <span class="underline decoration-amber-500 decoration-4 underline-offset-8">éclairées</span>.',
     heroSubtitle:
-      'Artifici développe des technologies d’intelligence artificielle qui permettent aux organisations de mobiliser leurs expertises, de rapprocher les points de vue et de prendre des décisions éclairées, cohérentes et traçables.',
+      'Artifici aide les organisations à analyser leurs commentaires, leurs échanges et leurs données textuelles pour faire émerger les signaux utiles à la décision.',
     heroCtaPrimary: 'Découvrir la plateforme',
     heroCtaSecondary: 'Discuter de votre projet',
 
@@ -246,9 +245,9 @@ export default {
 
     heroTags: ['Applied AI', 'NLP', 'Argument mining', 'Argument mapping', 'Decision support'],
     heroTitleHtml:
-      'Put <span class="text-accent-text dark:text-accent">collective intelligence</span> to work for your <span class="underline decoration-amber-500 decoration-4 underline-offset-8">decisions</span>.',
+      'Turn <span class="text-accent">digital conversations</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.',
     heroSubtitle:
-      'Artifici develops artificial intelligence technologies that help organizations draw on their expertise, bring viewpoints together and make informed, consistent and traceable decisions.',
+      'Artifici helps organizations analyze comments, discussions and textual data to surface the signals that matter for decision-making.',
     heroCtaPrimary: 'Discover the platform',
     heroCtaSecondary: 'Discuss your project',
 
