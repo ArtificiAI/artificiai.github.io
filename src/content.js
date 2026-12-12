@@ -65,7 +65,7 @@ export default {
     // Mots-clés au-dessus du titre (termes anglais conservés : ce sont ceux reconnus dans le domaine).
     heroTags: ['IA appliquée', 'NLP', 'Argument mining', 'Argument mapping', 'Aide à la décision'],
     heroTitleHtml:
-      'Transformez vos <span class="text-accent">conversations numériques</span> en décisions <span class="underline decoration-amber-500 decoration-4 underline-offset-8">éclairées</span>.',
+      'Transformez l’<span class="text-accent">intelligence collective</span> de vos équipes en décisions <span class="underline decoration-amber-500 decoration-4 underline-offset-8">éclairées</span>.',
     heroSubtitle:
       'Artifici aide les organisations à analyser leurs commentaires, leurs échanges et leurs données textuelles pour faire émerger les signaux utiles à la décision.',
     heroCtaPrimary: 'Découvrir la plateforme',
@@ -245,7 +245,7 @@ export default {
 
     heroTags: ['Applied AI', 'NLP', 'Argument mining', 'Argument mapping', 'Decision support'],
     heroTitleHtml:
-      'Turn <span class="text-accent">digital conversations</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.',
+      'Turn your teams’ <span class="text-accent">collective intelligence</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.',
     heroSubtitle:
       'Artifici helps organizations analyze comments, discussions and textual data to surface the signals that matter for decision-making.',
     heroCtaPrimary: 'Discover the platform',
