@@ -118,7 +118,7 @@ export default {
     sovereignty1: 'Hébergement au choix',
     sovereignty1d: 'Au Canada ou chez le fournisseur infonuagique de votre choix.',
     sovereignty2: 'Sans conservation des données',
-    sovereignty2d: 'Forfait Entreprise dédié\u00a0: les contenus transmis aux modèles d’IA ne sont pas conservés (Zero Data Retention).',
+    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="${shared.sententiaeUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> ne sont pas conservés (Zero Data Retention).`,
     sovereignty3: 'La décision reste humaine',
     sovereignty3d: 'L’IA structure les contributions. Les personnes habilitées décident.',
     // Pages comparatives (src/comparatifs.js)
@@ -292,7 +292,7 @@ export default {
     sovereignty1: 'Hosting of your choice',
     sovereignty1d: 'In Canada or with the cloud provider of your choice.',
     sovereignty2: 'No data retention',
-    sovereignty2d: 'Dedicated Enterprise plan: content sent to the AI models is not retained (Zero Data Retention).',
+    sovereignty2dHtml: `Dedicated Enterprise plan: content sent to <a href="${shared.sententiaeUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (opens in a new tab)</span></a> is not retained (Zero Data Retention).`,
     sovereignty3: 'Humans make the decision',
     sovereignty3d: 'AI structures the contributions. Authorized people decide.',
     compareEyebrow: 'Comparison',
