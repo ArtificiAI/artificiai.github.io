@@ -21,7 +21,8 @@ const otherLang = (lang) => LANGS.find((l) => l !== lang);
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 const PLATFORM_ID = `${SITE}/#platform`;
-const ENGINE_ID = 'https://sententiae.ai/#engine';
+// Même identifiant que sur sententiae.ai, pour que les deux sites décrivent la même entité.
+const ENGINE_ID = 'https://sententiae.ai/#sententiae';
 
 const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
@@ -193,7 +194,7 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
       name: 'Sententiae',
       description: t.engineDescription,
       url: t.sententiaeUrl,
-      applicationCategory: 'DeveloperApplication',
+      applicationCategory: 'BusinessApplication',
       creator: { '@id': ORG_ID },
     },
     {
