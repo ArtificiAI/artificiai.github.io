@@ -122,16 +122,17 @@ export default {
       ['Validation', 'Soumise à l’auteur de la contribution'],
     ],
     exampleNote: 'Une analyse de sentiments n’y verrait qu’un avis «\u00a0positif\u00a0». Exemple fictif, à titre d’illustration.',
-    // Sécurité et souveraineté (accueil). Faits confirmés le 2026-12-11 : hébergement OVHcloud Canada et
-    // Microsoft Azure Canada; services d’IA offerts avec une politique Zero Data Retention.
+    // Sécurité et souveraineté (accueil). Faits confirmés le 2026-12-11 : hébergement au Canada chez OVHcloud OU
+    // Microsoft Azure selon le client; Zero Data Retention seulement dans le forfait Entreprise dédié (Azure),
+    // pas dans le forfait de base mutualisé.
     sovereigntyTitle: 'Sécurité et souveraineté numérique',
     sovereigntyBody:
       'La souveraineté numérique fait partie de la conception de la plateforme dès le départ. Voici ce qui encadre vos données.',
     sovereignty1: 'Hébergement au Canada',
-    sovereignty1d: 'La plateforme est hébergée au Canada, chez OVHcloud et Microsoft Azure (régions canadiennes).',
-    sovereignty2: 'IA sans conservation des données',
+    sovereignty1d: 'La plateforme est hébergée au Canada, chez OVHcloud ou Microsoft Azure (régions canadiennes) selon le déploiement retenu.',
+    sovereignty2: 'Option sans conservation des données',
     sovereignty2d:
-      'Les services d’IA sont offerts avec une politique Zero Data Retention\u00a0: les contenus transmis aux modèles ne sont pas conservés par leurs fournisseurs.',
+      'Le forfait Entreprise dédié, sur Microsoft Azure, offre des services d’IA avec une politique Zero Data Retention\u00a0: les contenus transmis aux modèles ne sont pas conservés par leurs fournisseurs. Le forfait de base, mutualisé, n’inclut pas cette option.',
     sovereignty3: 'La décision reste humaine',
     sovereignty3d:
       'L’IA aide à structurer les contributions, et chacun valide ses propositions. Les personnes habilitées prennent la décision et en consignent la justification.',
@@ -317,10 +318,10 @@ export default {
     sovereigntyBody:
       'Digital sovereignty has been part of the platform’s design from the start. Here is what governs your data.',
     sovereignty1: 'Hosted in Canada',
-    sovereignty1d: 'The platform is hosted in Canada, on OVHcloud and Microsoft Azure (Canadian regions).',
-    sovereignty2: 'AI without data retention',
+    sovereignty1d: 'The platform is hosted in Canada, on OVHcloud or Microsoft Azure (Canadian regions) depending on the deployment chosen.',
+    sovereignty2: 'Zero data retention option',
     sovereignty2d:
-      'AI services are offered under a Zero Data Retention policy: content sent to the models is not retained by their providers.',
+      'The dedicated Enterprise plan, on Microsoft Azure, provides AI services under a Zero Data Retention policy: content sent to the models is not retained by their providers. The base multi-tenant plan does not include this option.',
     sovereignty3: 'Humans make the decision',
     sovereignty3d:
       'AI helps structure contributions, and each person reviews its suggestions. Authorized people make the decision and record its rationale.',
