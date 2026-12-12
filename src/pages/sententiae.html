@@ -1,0 +1,88 @@
+    <!-- Page Sententiae : textes dans src/content.js (clés sent*). Contenu repris de sententiae.ai, qui redirige ici. -->
+    <section class="bg-primary-50 dark:bg-primary-800">
+      <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent-text dark:text-amber-400">{{sentEyebrow}}</p>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
+          {{sentTitle}}
+          <span class="underline decoration-amber-500 decoration-[0.08em] underline-offset-[0.2em]">{{sentTitleHighlight}}</span>
+          {{sentTitleAfter}}
+        </h1>
+        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">{{sentLead}}</p>
+        <p class="lead mx-auto mt-6 max-w-2xl">{{sentIntro}}</p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            {{productCta}}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">{{newTab}}</span>
+          </a>
+          <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            {{sentPartnerCta}}<span class="sr-only"> {{newTab}}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
+      <h2 class="section-title">{{sentWhatTitle}}</h2>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+          <h3 class="text-lg font-semibold">{{sentWhat1}}</h3>
+          <p class="mt-2 text-primary-600 dark:text-primary-300">{{sentWhat1d}}</p>
+        </li>
+        <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+          <h3 class="text-lg font-semibold">{{sentWhat2}}</h3>
+          <p class="mt-2 text-primary-600 dark:text-primary-300">{{sentWhat2d}}</p>
+        </li>
+        <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+          <h3 class="text-lg font-semibold">{{sentWhat3}}</h3>
+          <p class="mt-2 text-primary-600 dark:text-primary-300">{{sentWhat3d}}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
+      <figure class="rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:py-12">
+        <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">{{sentWhyTitle}}</p>
+        <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">{{sentWhyQuote}}</blockquote>
+        <figcaption class="mt-5 max-w-3xl text-lg leading-relaxed text-primary-100">{{sentWhyBody}}</figcaption>
+      </figure>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
+      <h2 class="section-title">{{sentDomainsTitle}}</h2>
+      <div class="mt-10 rounded-2xl bg-primary-50 p-6 dark:bg-primary-800 sm:p-8">
+        <ul class="flex flex-wrap gap-3">
+{{{sentDomainList}}}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="section-title">{{sentTechTitle}}</h2>
+        <p class="lead mt-6">{{sentTechBody}}</p>
+        <p class="mt-4 text-primary-700 dark:text-primary-200">{{sentTechZdr}}</p>
+      </div>
+    </section>
+
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
+      <div class="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-20 sm:px-6 md:py-24 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <h2 class="section-title max-w-2xl">{{sentClosingTitle}}</h2>
+        <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+          <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer"
+            class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
+            {{sentPartnerCta}}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">{{newTab}}</span>
+          </a>
+          <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer"
+            class="btn border border-primary-600 text-white hover:bg-primary-800">
+            {{productCta}}<span class="sr-only"> {{newTab}}</span>
+          </a>
+        </div>
+      </div>
+    </section>

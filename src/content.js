@@ -13,8 +13,6 @@ const ARGUMENTLY_URLS = {
 
 const shared = {
   formUrl: FORM_URL,
-  // Sententiae : moteur d’intelligence argumentative d’Artifici, sur lequel repose la plateforme
-  sententiaeUrl: 'https://sententiae.ai/',
   linkedinUrl: 'https://www.linkedin.com/company/artifici',
   githubUrl: 'https://github.com/ArtificiAI',
 };
@@ -23,6 +21,8 @@ export default {
   fr: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.fr,
+    // Sententiae : moteur d’intelligence argumentative d’Artifici (page du site; sententiae.ai y redirige).
+    sententiaeUrl: '/sententiae/',
     metaTitle: 'Artifici | Intelligence collective, IA et aide à la décision',
     metaDescription:
       'Artifici développe des technologies d’IA qui aident les organisations à mobiliser leurs expertises, à rapprocher les points de vue et à décider de façon traçable.',
@@ -117,9 +117,54 @@ export default {
     sovereignty1: 'Hébergement au choix',
     sovereignty1d: 'Au Canada ou chez le fournisseur infonuagique de votre choix.',
     sovereignty2: 'Sans conservation des données',
-    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="${shared.sententiaeUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> ne sont pas conservés (Zero Data Retention).`,
+    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="/sententiae/" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a> ne sont pas conservés (Zero Data Retention).`,
     sovereignty3: 'La décision reste humaine',
     sovereignty3d: 'L’IA structure les contributions. Les personnes habilitées décident.',
+    // Page Sententiae (/sententiae/) : contenu repris de sententiae.ai, qui redirige ici.
+    navSententiae: 'Sententiae',
+    sententiaeMetaTitle: 'Sententiae, moteur d’intelligence argumentative | Artifici',
+    sententiaeMetaDescription:
+      'Sententiae, le moteur d’intelligence argumentative d’Artifici : structurez le raisonnement humain au cœur de vos plateformes.',
+    sentEyebrow: 'Technologie',
+    sentTitle: 'Le moteur',
+    sentTitleHighlight: 'd’intelligence argumentative',
+    sentTitleAfter: 'd’Artifici',
+    sentLead:
+      'Sententiae transforme les contributions humaines en structures de raisonnement claires et exploitables, prêtes à éclairer la décision.',
+    sentIntro:
+      'Développé par Artifici, Sententiae est le moteur de notre plateforme collaborative d’aide à la décision. Il alimente aussi nos plateformes d’intelligence collective et d’orchestration humain-IA, ainsi que certaines solutions de nos partenaires.',
+    sentPartnerCta: 'Discuter d’un partenariat',
+    sentWhatTitle: 'Ce que fait Sententiae',
+    sentWhat1: 'Comprendre les échanges',
+    sentWhat1d:
+      'Sententiae analyse les discussions, commentaires, documents et contributions libres pour en extraire les idées, tensions et signaux de décision.',
+    sentWhat2: 'Structurer le raisonnement',
+    sentWhat2d:
+      'Le moteur convertit le langage naturel en représentations structurées et traçables, utiles pour comprendre les positions, comparer les options et conserver la mémoire des décisions.',
+    sentWhat3: 'Augmenter l’intelligence collective',
+    sentWhat3d:
+      'Sententiae aide les organisations à mieux capter, organiser et valoriser les contributions humaines dans leurs processus de décision.',
+    sentWhyTitle: 'Pourquoi Sententiae',
+    sentWhyQuote: 'Les outils d’IA génèrent du texte. Sententiae structure le raisonnement.',
+    sentWhyBody:
+      'Le moteur combine des modèles d’apprentissage machine spécialisés, développés par Artifici, et des modèles de langage pour produire une intelligence argumentative plus claire, plus explicable et plus réutilisable.',
+    sentDomainsTitle: 'Domaines d’application',
+    sentDomains: [
+      'Aide à la décision collaborative',
+      'Intelligence collective',
+      'Consultation et délibération',
+      'Gouvernance organisationnelle',
+      'Analyse de commentaires',
+      'Priorisation d’options',
+      'Mémoire décisionnelle',
+      'Orchestration humain-IA',
+    ],
+    sentTechTitle: 'Une technologie Artifici',
+    sentTechBody:
+      'Sententiae est une technologie propriétaire développée par Les Services en ligne Artifici inc., entreprise canadienne spécialisée en intelligence artificielle, orchestration IA, intelligence collective et systèmes d’aide à la décision.',
+    sentTechZdr:
+      'Avec le forfait Entreprise dédié de la plateforme collaborative d’aide à la décision, les contenus transmis à Sententiae ne sont pas conservés (Zero Data Retention).',
+    sentClosingTitle: 'Structurez le raisonnement humain au cœur de vos plateformes.',
     // Pages comparatives (src/comparatifs.js)
     compareEyebrow: 'Comparatif',
     compareSeeTable: 'Voir le comparatif',
@@ -205,7 +250,7 @@ export default {
   en: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.en,
-    sententiaeUrl: 'https://sententiae.ai/en/',
+    sententiaeUrl: '/en/sententiae/',
     metaTitle: 'Artifici | Collective intelligence, AI and decision support',
     metaDescription:
       'Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.',
@@ -294,9 +339,53 @@ export default {
     sovereignty1: 'Hosting of your choice',
     sovereignty1d: 'In Canada or with the cloud provider of your choice.',
     sovereignty2: 'No data retention',
-    sovereignty2dHtml: `Dedicated Enterprise plan: content sent to <a href="${shared.sententiaeUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (opens in a new tab)</span></a> is not retained (Zero Data Retention).`,
+    sovereignty2dHtml: `Dedicated Enterprise plan: content sent to <a href="/en/sententiae/" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a> is not retained (Zero Data Retention).`,
     sovereignty3: 'Humans make the decision',
     sovereignty3d: 'AI structures the contributions. Authorized people decide.',
+    navSententiae: 'Sententiae',
+    sententiaeMetaTitle: 'Sententiae, argument intelligence engine | Artifici',
+    sententiaeMetaDescription:
+      'Sententiae, Artifici’s argument intelligence engine: put structured human reasoning at the core of your platforms.',
+    sentEyebrow: 'Technology',
+    sentTitle: 'Artifici’s',
+    sentTitleHighlight: 'argument intelligence',
+    sentTitleAfter: 'engine',
+    sentLead:
+      'Sententiae transforms human contributions into clear, actionable reasoning structures ready to inform decision-making.',
+    sentIntro:
+      'Developed by Artifici, Sententiae is the engine behind our collaborative decision-support platform. It also powers our collective intelligence and human-AI orchestration platforms, as well as selected partner solutions.',
+    sentPartnerCta: 'Discuss a partnership',
+    sentWhatTitle: 'What Sententiae does',
+    sentWhat1: 'Understand exchanges',
+    sentWhat1d:
+      'Sententiae analyzes discussions, comments, documents and free-form contributions to extract ideas, tensions and decision signals.',
+    sentWhat2: 'Structure reasoning',
+    sentWhat2d:
+      'The engine turns natural language into traceable structured representations to understand positions, compare options and preserve decision memory.',
+    sentWhat3: 'Boost collective intelligence',
+    sentWhat3d:
+      'Sententiae helps organizations better capture, organize and leverage human contributions in decision-making processes.',
+    sentWhyTitle: 'Why Sententiae',
+    sentWhyQuote: 'AI tools generate text. Sententiae structures reasoning.',
+    sentWhyBody:
+      'The engine combines specialized machine learning models developed by Artifici with language models to deliver argument intelligence that is clearer, more explainable and more reusable.',
+    sentDomainsTitle: 'Application domains',
+    sentDomains: [
+      'Collaborative decision support',
+      'Collective intelligence',
+      'Consultation and deliberation',
+      'Organizational governance',
+      'Comment analysis',
+      'Option prioritization',
+      'Decision memory',
+      'Human-AI orchestration',
+    ],
+    sentTechTitle: 'An Artifici technology',
+    sentTechBody:
+      'Sententiae is a proprietary technology developed by Artifici Online Services inc., a Canadian company specialized in artificial intelligence, AI orchestration, collective intelligence and decision support systems.',
+    sentTechZdr:
+      'With the dedicated Enterprise plan of the collaborative decision-support platform, content sent to Sententiae is not retained (Zero Data Retention).',
+    sentClosingTitle: 'Put structured human reasoning at the core of your platforms.',
     compareEyebrow: 'Comparison',
     compareSeeTable: 'See the comparison',
     compareCriterion: 'Criterion',

@@ -29,6 +29,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/confidentialite/"/>
   </url>
   <url>
+    <loc>https://artifici.ai/sententiae/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/sententiae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/sententiae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/sententiae/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/sententiae/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/sententiae/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/sententiae/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/sententiae/"/>
+  </url>
+  <url>
     <loc>https://artifici.ai/plateforme/vs-microsoft-365/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/vs-microsoft-365/"/>

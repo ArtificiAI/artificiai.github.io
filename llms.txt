@@ -21,7 +21,7 @@ La plateforme réunit, autour d’une question à trancher, les options, les arg
 - [Platform page (English)](https://platform.artifici.ai/en-ca/platform): overview, how it works, use cases, FAQ and demo request.
 - [Plateforme d’aide à la décision vs Microsoft 365 + Copilot](https://artifici.ai/plateforme/vs-microsoft-365/): comparatif et questions fréquentes. [Version anglaise](https://artifici.ai/en/platform/vs-microsoft-365/).
 - [Comparatif des outils de décision collective](https://artifici.ai/plateforme/comparatif-outils/): grille sourcée comparant la plateforme à Kialo, Loomio, Pol.is, Decidim et Consider.it sur 8 critères (sources consultées le 18 octobre 2026). [Version anglaise](https://artifici.ai/en/platform/decision-tools-comparison/).
-- [Sententiae](https://sententiae.ai/): le moteur d’intelligence argumentative sur lequel repose la plateforme.
+- [Sententiae](https://artifici.ai/sententiae/): le moteur d’intelligence argumentative sur lequel repose la plateforme.
 
 ## Services-conseil en IA et NLP
 

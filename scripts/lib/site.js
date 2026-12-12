@@ -21,11 +21,12 @@ const otherLang = (lang) => LANGS.find((l) => l !== lang);
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 const PLATFORM_ID = `${SITE}/#platform`;
-// Même identifiant que sur sententiae.ai, pour que les deux sites décrivent la même entité.
-const ENGINE_ID = 'https://sententiae.ai/#sententiae';
+// Sententiae a sa page sur artifici.ai (sententiae.ai y redirige).
+const ENGINE_ID = `${SITE}/sententiae/#sententiae`;
 
 const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
+const sententiae = { urls: { fr: '/sententiae/', en: '/en/sententiae/' } };
 const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
 // Comparatif multi-outils : français seulement.
 const toolsUrls = { fr: `/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
@@ -83,6 +84,14 @@ const staticPages = [
     description: 'privacyMetaDescription',
     breadcrumb: 'footerPrivacy',
     sources: ['src/pages/privacy.fr.html', 'src/pages/privacy.en.html'],
+  },
+  {
+    ...sententiae,
+    body: { fr: 'src/pages/sententiae.html', en: 'src/pages/sententiae.html' },
+    title: 'sententiaeMetaTitle',
+    description: 'sententiaeMetaDescription',
+    breadcrumb: 'navSententiae',
+    sources: ['src/pages/sententiae.html', 'src/content.js'],
   },
 ];
 
@@ -193,7 +202,8 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
       '@id': ENGINE_ID,
       name: 'Sententiae',
       description: t.engineDescription,
-      url: t.sententiaeUrl,
+      url: absolute(t.sententiaeUrl),
+      sameAs: ['https://sententiae.ai/'],
       applicationCategory: 'BusinessApplication',
       creator: { '@id': ORG_ID },
     },
@@ -279,6 +289,7 @@ function layoutVars(page) {
     enCounterpart: page.lang === 'fr' && page.counterpart ? page.counterpart.en : '',
     homeUrl: home.urls[page.lang],
     privacyUrl: privacy.urls[page.lang],
+    sententiaeCurrent: page.url === sententiae.urls[page.lang] ? 'page' : 'false',
     blogUrl: blogPaths[page.lang],
     rssUrl: `${blogPaths[page.lang]}rss.xml`,
     // Page comparative mise en avant (accueil et pied de page) : la première de src/comparatifs.js.
@@ -305,6 +316,12 @@ function heroTags(tags) {
     })
     .join('\n');
 }
+
+// Domaines d’application de Sententiae, en pastilles.
+const sentDomainList = (domains) =>
+  domains
+    .map((d) => `          <li class="rounded-full bg-white px-4 py-2 font-medium text-primary-800 ring-1 ring-primary-100 dark:bg-primary-900 dark:text-primary-100 dark:ring-primary-700">${escapeHtml(d)}</li>`)
+    .join('\n');
 
 // Lignes du tableau comparatif : le libellé de chaque cellule sert d’intitulé sur téléphone.
 function compareRows(c, productName) {
@@ -335,15 +352,15 @@ function compareReasons(reasons) {
 const compareFaqItems = (c) => [[c.replaceTitle, `${c.replaceAnswer} ${c.replaceBody}`], ...c.faq];
 
 // Les réponses sont du texte brut (aussi repris en JSON-LD) ; la première mention de Sententiae devient un lien.
-const linkSententiae = (html) =>
-  html.replace('Sententiae', `<a href="${content.fr.sententiaeUrl}" target="_blank" rel="noopener" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Sententiae</a>`);
+const linkSententiae = (html, lang) =>
+  html.replace('Sententiae', `<a href="${content[lang].sententiaeUrl}" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Sententiae</a>`);
 
-function compareFaq(faq) {
+function compareFaq(faq, lang) {
   return faq
     .map(([question, answer]) => [
       '          <div class="py-6">',
       `            <dt class="text-lg font-semibold">${escapeHtml(question)}</dt>`,
-      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${linkSententiae(escapeHtml(answer))}</dd>`,
+      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${linkSententiae(escapeHtml(answer), lang)}</dd>`,
       '          </div>',
     ].join('\n'))
     .join('\n');
@@ -569,7 +586,7 @@ export async function buildSite({
         counterpart: page.urls,
         switchUrls: page.urls,
         body: { source: page.body[lang], text: await readFile(path.join(root, page.body[lang]), 'utf8') },
-        bodyVars: { heroTags: heroTags(t.heroTags) },
+        bodyVars: { heroTags: heroTags(t.heroTags), sentDomainList: sentDomainList(t.sentDomains) },
         jsonLd: structuredData({
           lang,
           url,
@@ -619,7 +636,7 @@ export async function buildSite({
           cmpClosingBody: c.closingBody,
           cmpLegal: c.legal,
           // La question « Faut-il remplacer… » a déjà sa propre section : seules les autres sont listées ici.
-          cmpFaq: compareFaq(c.faq),
+          cmpFaq: compareFaq(c.faq, lang),
         },
         jsonLd: structuredData({
           lang,
