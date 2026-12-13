@@ -85,20 +85,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/services/"/>
   </url>
   <url>
-    <loc>https://artifici.ai/fr/equipe/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/equipe/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/team/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/equipe/"/>
-  </url>
-  <url>
-    <loc>https://artifici.ai/en/team/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/equipe/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/team/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/equipe/"/>
-  </url>
-  <url>
     <loc>https://artifici.ai/fr/contact/</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/contact/"/>

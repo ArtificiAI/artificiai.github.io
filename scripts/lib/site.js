@@ -33,9 +33,11 @@ const sections = {
   platform: { urls: { fr: '/fr/plateforme/', en: '/en/platform/' }, nav: 'navProduct', anchor: 'anchorPlatform' },
   sententiae: { urls: { fr: '/fr/sententiae/', en: '/en/sententiae/' }, nav: 'navSententiae' },
   services: { urls: { fr: '/fr/services/', en: '/en/services/' }, nav: 'navServices', anchor: 'anchorServices' },
-  team: { urls: { fr: '/fr/equipe/', en: '/en/team/' }, nav: 'navTeam', anchor: 'anchorTeam' },
   contact: { urls: { fr: '/fr/contact/', en: '/en/contact/' }, nav: 'navContact', anchor: 'anchorContact' },
 };
+// L’équipe est une section de la page L’entreprise ; son ancienne page (et l’ancre #equipe / #team de l’accueil) y redirige.
+const teamUrl = (lang) => `${sections.company.urls[lang]}#${content[lang].anchorTeam}`;
+const oldTeamUrls = { fr: '/fr/equipe/', en: '/en/team/' };
 const compareUrls = (cmp) => ({ fr: `/fr/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
 // Comparatif multi-outils : français seulement.
 const toolsUrls = { fr: `/fr/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
@@ -99,7 +101,6 @@ const staticPages = [
     ['platform', 'plateforme', 'platform'],
     ['sententiae', 'sententiae', 'sententiae', { ctaTitle: 'sentClosingTitle', ctaBody: 'sentClosingBody' }],
     ['services', 'services', 'services'],
-    ['team', 'equipe', 'team'],
     // La page Contact est elle-même le bloc de contact : pas de bloc en bas.
     ['contact', 'contact', 'contact', false],
   ].map(([section, file, meta, cta]) => ({
@@ -127,7 +128,8 @@ const redirectPage = (to) => [
   `  <link rel="canonical" href="${SITE + to}">`,
   '  <meta name="robots" content="noindex">',
   `  <meta http-equiv="refresh" content="0; url=${to}">`,
-  `  <script>location.replace('${to}' + location.hash);</script>`,
+  // L’ancre de l’ancienne adresse est conservée, sauf si la nouvelle adresse a déjà la sienne.
+  `  <script>location.replace('${to}'${to.includes('#') ? '' : ' + location.hash'});</script>`,
   '</head>',
   `<body><p><a href="${to}">${SITE + to}</a></p></body>`,
   '</html>',
@@ -295,7 +297,7 @@ function navItems(page, className, { footer = false } = {}) {
   const plain = (url, label) => `<li><a href="${url}" class="${className}">${escapeHtml(label)}</a></li>`;
   const items = [item('company'), item('platform')];
   if (footer) items.push(plain(compareUrls(comparatifs[0])[page.lang], t.navCompare), plain(toolsUrls[page.lang], outilsByLang[page.lang].page.navLabel));
-  items.push(item('sententiae'), item('services'), item('team'), blogLink(page.lang, { current: page.blog, className }), item('contact'));
+  items.push(item('sententiae'), item('services'), blogLink(page.lang, { current: page.blog, className }), item('contact'));
   const indent = footer ? '          ' : page.mobile ? '        ' : '          ';
   return items.filter(Boolean).map((li) => indent + li).join('\n');
 }
@@ -305,6 +307,7 @@ function legacyAnchors(lang) {
   const t = content[lang];
   const map = Object.fromEntries(Object.values(sections).filter((s) => s.anchor).map((s) => [t[s.anchor], s.urls[lang]]));
   map[t.anchorSovereignty] = `${sections.platform.urls[lang]}#${t.anchorSovereignty}`;
+  map[t.anchorTeam] = teamUrl(lang);
   if (lang === 'fr') map.produit = sections.platform.urls.fr;
   return JSON.stringify(map);
 }
@@ -359,6 +362,7 @@ function layoutVars(page) {
     homeUrl: home.urls[page.lang],
     privacyUrl: privacy.urls[page.lang],
     ...Object.fromEntries(Object.entries(sections).map(([key, s]) => [`${key}Url`, s.urls[page.lang]])),
+    teamUrl: teamUrl(page.lang),
     mainNavItems: navItems(page, NAV_CLASS),
     mobileNavItems: navItems({ ...page, mobile: true }, MOBILE_NAV_CLASS),
     footerNavItems: navItems(page, FOOTER_NAV_CLASS, { footer: true }),
@@ -948,6 +952,7 @@ export async function buildSite({
     }
     for (const l of LANGS) anchors[content[l].anchorSovereignty] = Object.fromEntries(LANGS.map((x) => [x, `${sections.platform.urls[x]}#${content[x].anchorSovereignty}`]));
     anchors.produit = sections.platform.urls;
+    for (const l of LANGS) anchors[content[l].anchorTeam] = Object.fromEntries(LANGS.map((x) => [x, teamUrl(x)]));
     const t = content.fr;
     const html = render(tpl.languageChoice.text, {
       ...shared,
@@ -968,8 +973,9 @@ export async function buildSite({
     log('✓ index.html (choix de la langue)');
   }
 
-  // Anciennes adresses françaises (sans /fr/) : redirection vers la nouvelle adresse, jamais indexées.
+  // Anciennes adresses (françaises sans /fr/, page L’équipe) : redirection vers la nouvelle adresse, jamais indexées.
   const legacy = [
+    ...LANGS.map((l) => [oldTeamUrls[l], teamUrl(l)]),
     [privacy.urls.fr.replace(/^\/fr/, ''), privacy.urls.fr],
     [sections.sententiae.urls.fr.replace(/^\/fr/, ''), sections.sententiae.urls.fr],
     ...comparatifs.map((cmp) => [compareUrls(cmp).fr.replace(/^\/fr/, ''), compareUrls(cmp).fr]),

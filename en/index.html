@@ -282,7 +282,6 @@
           <li><a href="/en/platform/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Platform</a></li>
           <li><a href="/en/sententiae/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
           <li><a href="/en/services/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Services</a></li>
-          <li><a href="/en/team/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Team</a></li>
           <li><a href="/en/contact/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Contact</a></li>
         </ul>
       </nav>
@@ -335,7 +334,6 @@
         <li><a href="/en/platform/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Platform</a></li>
         <li><a href="/en/sententiae/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
         <li><a href="/en/services/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Services</a></li>
-        <li><a href="/en/team/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Team</a></li>
         <li><a href="/en/contact/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Contact</a></li>
       </ul>
     </nav>
@@ -444,7 +442,7 @@
           <p class="lead mt-6 max-w-xl">Artifici is a technology company based in Québec. It puts artificial intelligence, natural language processing and argument analysis to work for collective intelligence and organizational decision-making.</p>
           <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <a href="/en/company/" class="text-link">Discover the company<span aria-hidden="true">→</span></a>
-            <a href="/en/team/" class="text-link">Meet the team<span aria-hidden="true">→</span></a>
+            <a href="/en/company/#team" class="text-link">Meet the team<span aria-hidden="true">→</span></a>
           </p>
         </div>
         <figure class="rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:py-12">
@@ -506,7 +504,6 @@
           <li><a href="/en/platform/decision-tools-comparison/" class="hover:text-primary-500 dark:hover:text-white">Decision tools comparison</a></li>
           <li><a href="/en/sententiae/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
           <li><a href="/en/services/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
-          <li><a href="/en/team/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Team</a></li>
           <li><a href="/en/contact/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
         </ul>
       </nav>
@@ -542,7 +539,7 @@
       var root = document.documentElement;
 
       // Anciennes ancres de l’accueil (#entreprise, #contact…) : chaque section a maintenant sa page.
-      var legacy = {"company":"/en/company/","platform":"/en/platform/","services":"/en/services/","team":"/en/team/","contact":"/en/contact/","sovereignty":"/en/platform/#sovereignty"};
+      var legacy = {"company":"/en/company/","platform":"/en/platform/","services":"/en/services/","contact":"/en/contact/","sovereignty":"/en/platform/#sovereignty","team":"/en/company/#team"};
       var legacyTarget = legacy[location.hash.slice(1)];
       if (legacyTarget) location.replace(legacyTarget);
 

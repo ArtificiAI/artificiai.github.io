@@ -282,7 +282,6 @@
           <li><a href="/fr/plateforme/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Plateforme</a></li>
           <li><a href="/fr/sententiae/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
           <li><a href="/fr/services/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Services</a></li>
-          <li><a href="/fr/equipe/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">L’équipe</a></li>
           <li><a href="/fr/contact/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Contact</a></li>
         </ul>
       </nav>
@@ -335,7 +334,6 @@
         <li><a href="/fr/plateforme/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Plateforme</a></li>
         <li><a href="/fr/sententiae/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
         <li><a href="/fr/services/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Services</a></li>
-        <li><a href="/fr/equipe/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">L’équipe</a></li>
         <li><a href="/fr/contact/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Contact</a></li>
       </ul>
     </nav>
@@ -444,7 +442,7 @@
           <p class="lead mt-6 max-w-xl">Artifici est une entreprise technologique québécoise. Elle met l’intelligence artificielle, le traitement du langage naturel et l’analyse argumentative au service de l’intelligence collective et des décisions des organisations.</p>
           <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <a href="/fr/entreprise/" class="text-link">Découvrir l’entreprise<span aria-hidden="true">→</span></a>
-            <a href="/fr/equipe/" class="text-link">Rencontrer l’équipe<span aria-hidden="true">→</span></a>
+            <a href="/fr/entreprise/#equipe" class="text-link">Rencontrer l’équipe<span aria-hidden="true">→</span></a>
           </p>
         </div>
         <figure class="rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:py-12">
@@ -506,7 +504,6 @@
           <li><a href="/fr/plateforme/comparatif-outils/" class="hover:text-primary-500 dark:hover:text-white">Comparatif des outils de décision</a></li>
           <li><a href="/fr/sententiae/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
           <li><a href="/fr/services/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
-          <li><a href="/fr/equipe/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">L’équipe</a></li>
           <li><a href="/fr/contact/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
         </ul>
       </nav>
@@ -542,7 +539,7 @@
       var root = document.documentElement;
 
       // Anciennes ancres de l’accueil (#entreprise, #contact…) : chaque section a maintenant sa page.
-      var legacy = {"entreprise":"/fr/entreprise/","plateforme":"/fr/plateforme/","services":"/fr/services/","equipe":"/fr/equipe/","contact":"/fr/contact/","souverainete":"/fr/plateforme/#souverainete","produit":"/fr/plateforme/"};
+      var legacy = {"entreprise":"/fr/entreprise/","plateforme":"/fr/plateforme/","services":"/fr/services/","contact":"/fr/contact/","souverainete":"/fr/plateforme/#souverainete","equipe":"/fr/entreprise/#equipe","produit":"/fr/plateforme/"};
       var legacyTarget = legacy[location.hash.slice(1)];
       if (legacyTarget) location.replace(legacyTarget);
 

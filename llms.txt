@@ -33,10 +33,9 @@ La plateforme réunit, autour d’une question à trancher, les options, les arg
 ## Pages principales
 
 - [Accueil (français)](https://artifici.ai/fr/) · [Home (English)](https://artifici.ai/en/)
-- [L’entreprise](https://artifici.ai/fr/entreprise/) · [Company](https://artifici.ai/en/company/): mission et approche.
+- [L’entreprise](https://artifici.ai/fr/entreprise/) · [Company](https://artifici.ai/en/company/): mission, approche et cofondateurs.
 - [Plateforme](https://artifici.ai/fr/plateforme/) · [Platform](https://artifici.ai/en/platform/): bénéfices, moteur, comparatifs, sécurité et souveraineté.
 - [Services](https://artifici.ai/fr/services/) · [Services (English)](https://artifici.ai/en/services/): services-conseil en IA et NLP.
-- [L’équipe](https://artifici.ai/fr/equipe/) · [Team](https://artifici.ai/en/team/): les cofondateurs.
 - [Contact](https://artifici.ai/fr/contact/) · [Contact (English)](https://artifici.ai/en/contact/): démonstration, questions et partenariats.
 - [Politique de confidentialité](https://artifici.ai/fr/confidentialite/) · [Privacy policy](https://artifici.ai/en/privacy/)
 
