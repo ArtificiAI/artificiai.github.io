@@ -1,0 +1,15 @@
+# Dependabot : mises à jour de sécurité seulement (activées dans les paramètres du dépôt).
+# open-pull-requests-limit: 0 désactive les mises à jour de version courantes ; les règles ignore
+# s'appliquent aussi aux mises à jour de sécurité.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      # Tailwind 4 change la configuration et la ligne de commande : migration à faire à part,
+      # en vérifiant tout l'affichage du site. Les correctifs de Tailwind 3 restent proposés.
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]
