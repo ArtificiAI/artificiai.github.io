@@ -5,8 +5,15 @@
   <title>Artifici</title>
   <link rel="canonical" href="https://artifici.ai/fr/sententiae/">
   <meta name="robots" content="noindex">
+  <script>var urls = {"fr":"/fr/sententiae/","en":"/en/sententiae/"}, lang = null;
+    try { lang = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : null); } catch (e) {}
+    if (!urls[lang]) {
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < list.length && !urls[lang]; i++) lang = String(list[i]).slice(0, 2).toLowerCase();
+      if (!urls[lang]) lang = 'en';
+    }
+    location.replace(urls[lang] + location.hash);</script>
   <meta http-equiv="refresh" content="0; url=/fr/sententiae/">
-  <script>location.replace('/fr/sententiae/' + location.hash);</script>
 </head>
 <body><p><a href="/fr/sententiae/">https://artifici.ai/fr/sententiae/</a></p></body>
 </html>

@@ -254,11 +254,15 @@ describe('référencement', () => {
     assert.match(rootHtml, /hreflang="x-default" href="https:\/\/artifici\.ai\/"/);
     assert.match(rootHtml, /"contact":\{"fr":"\/fr\/contact\/","en":"\/en\/contact\/"\}/);
     assert.match(await site.read('fr/index.html'), /hreflang="x-default" href="https:\/\/artifici\.ai\/"/);
-    for (const [from, to] of [['confidentialite', '/fr/confidentialite/'], ['plateforme/vs-microsoft-365', '/fr/plateforme/vs-microsoft-365/'], ['sententiae', '/fr/sententiae/']]) {
+    for (const [from, to] of [['confidentialite', '/fr/confidentialite/'], ['plateforme/vs-microsoft-365', '/fr/plateforme/vs-microsoft-365/']]) {
       const html = await site.read(`${from}/index.html`);
       assert.ok(html.includes(`location.replace('${to}'`) && html.includes('content="noindex"'), from);
     }
     assert.ok(!(await site.read('sitemap.xml')).includes('<loc>https://artifici.ai/confidentialite/'));
+    // /sententiae/ (cible de la redirection de sententiae.ai) choisit la langue du visiteur.
+    const sent = await site.read('sententiae/index.html');
+    assert.ok(sent.includes('"fr":"/fr/sententiae/","en":"/en/sententiae/"') && sent.includes('navigator.languages'));
+    assert.ok(sent.includes('url=/fr/sententiae/') && sent.includes('content="noindex"'));
   });
 
   test('la plateforme et son moteur sont décrits dans les données structurées', async () => {

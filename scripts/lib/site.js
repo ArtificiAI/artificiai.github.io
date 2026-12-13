@@ -119,22 +119,38 @@ const staticPages = [
 const LEGACY_BLOG = '/blogue/';
 
 // Page de redirection d’une ancienne adresse (GitHub Pages ne permet pas de redirection 301).
-const redirectPage = (to) => [
-  '<!DOCTYPE html>',
-  '<html lang="fr">',
-  '<head>',
-  '  <meta charset="UTF-8">',
-  '  <title>Artifici</title>',
-  `  <link rel="canonical" href="${SITE + to}">`,
-  '  <meta name="robots" content="noindex">',
-  `  <meta http-equiv="refresh" content="0; url=${to}">`,
-  // L’ancre de l’ancienne adresse est conservée, sauf si la nouvelle adresse a déjà la sienne.
-  `  <script>location.replace('${to}'${to.includes('#') ? '' : ' + location.hash'});</script>`,
-  '</head>',
-  `<body><p><a href="${to}">${SITE + to}</a></p></body>`,
-  '</html>',
-  '',
-].join('\n');
+// to : nouvelle adresse, ou { fr, en } pour choisir la langue comme la racine : choix mémorisé avec le bouton FR/EN,
+// sinon langue du fureteur, anglais par défaut ; sans JavaScript, le français.
+const redirectPage = (to) => {
+  const byLang = typeof to === 'object';
+  const fallback = byLang ? to.fr : to;
+  const script = byLang
+    ? `var urls = ${JSON.stringify(to)}, lang = null;
+    try { lang = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : null); } catch (e) {}
+    if (!urls[lang]) {
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < list.length && !urls[lang]; i++) lang = String(list[i]).slice(0, 2).toLowerCase();
+      if (!urls[lang]) lang = 'en';
+    }
+    location.replace(urls[lang] + location.hash);`
+    : // L’ancre de l’ancienne adresse est conservée, sauf si la nouvelle adresse a déjà la sienne.
+      `location.replace('${to}'${to.includes('#') ? '' : ' + location.hash'});`;
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="fr">',
+    '<head>',
+    '  <meta charset="UTF-8">',
+    '  <title>Artifici</title>',
+    `  <link rel="canonical" href="${SITE + fallback}">`,
+    '  <meta name="robots" content="noindex">',
+    `  <script>${script}</script>`,
+    `  <meta http-equiv="refresh" content="0; url=${fallback}">`,
+    '</head>',
+    `<body><p><a href="${fallback}">${SITE + fallback}</a></p></body>`,
+    '</html>',
+    '',
+  ].join('\n');
+};
 
 // Date (AAAA-MM-JJ) du dernier commit touchant ces fichiers ; rien si git n’est pas disponible.
 function lastCommitDate(files) {
@@ -977,7 +993,8 @@ export async function buildSite({
   const legacy = [
     ...LANGS.map((l) => [oldTeamUrls[l], teamUrl(l)]),
     [privacy.urls.fr.replace(/^\/fr/, ''), privacy.urls.fr],
-    [sections.sententiae.urls.fr.replace(/^\/fr/, ''), sections.sententiae.urls.fr],
+    // Cible de la redirection 301 de sententiae.ai (chez 101domain) : la langue du visiteur décide.
+    [sections.sententiae.urls.fr.replace(/^\/fr/, ''), sections.sententiae.urls],
     ...comparatifs.map((cmp) => [compareUrls(cmp).fr.replace(/^\/fr/, ''), compareUrls(cmp).fr]),
     [toolsUrls.fr.replace(/^\/fr/, ''), toolsUrls.fr],
     [LEGACY_BLOG, blogPaths.fr],
