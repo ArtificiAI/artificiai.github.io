@@ -10,6 +10,8 @@ const ARGUMENTLY_URLS = {
   fr: 'https://platform.artifici.ai/fr-ca/argumently',
   en: 'https://platform.artifici.ai/en-ca/platform',
 };
+// Section du formulaire de demande de démonstration sur ces pages : les boutons « Demander une démonstration » y mènent directement.
+const DEMO_ANCHORS = { fr: '#demande', en: '#request' };
 
 const shared = {
   formUrl: FORM_URL,
@@ -21,6 +23,7 @@ export default {
   fr: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.fr,
+    demoUrl: ARGUMENTLY_URLS.fr + DEMO_ANCHORS.fr,
     // Sententiae : moteur d’intelligence argumentative d’Artifici (page du site; sententiae.ai y redirige).
     sententiaeUrl: '/fr/sententiae/',
     metaTitle: 'Artifici | Intelligence collective, IA et aide à la décision',
@@ -289,6 +292,7 @@ export default {
   en: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.en,
+    demoUrl: ARGUMENTLY_URLS.en + DEMO_ANCHORS.en,
     sententiaeUrl: '/en/sententiae/',
     metaTitle: 'Artifici | Collective intelligence, AI and decision support',
     metaDescription:
