@@ -1,0 +1,32 @@
+    <!-- Bloc de contact : fin de chaque page (sauf Contact et 404). Titre et texte propres à la page au besoin. -->
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="section-title">{{ctaTitle}}</h2>
+            <p class="mt-6 text-lg leading-relaxed text-primary-100">{{ctaBody}}</p>
+            <p class="mt-6 text-sm text-primary-200">{{contactPrivacyNote}}
+              <a href="{{privacyUrl}}" class="underline underline-offset-2 hover:text-white">{{contactPrivacyLink}}</a>.</p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+            <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-on-dark">
+              {{contactDemoCta}}
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">{{newTab}}</span>
+            </a>
+            <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              {{contactCta}}
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">{{newTab}}</span>
+            </a>
+            <a href="{{linkedinUrl}}" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              {{contactLinkedin}}<span class="sr-only"> {{newTab}}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>

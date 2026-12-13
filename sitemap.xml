@@ -29,6 +29,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/confidentialite/"/>
   </url>
   <url>
+    <loc>https://artifici.ai/entreprise/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/entreprise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/entreprise/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/company/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/entreprise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/company/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/entreprise/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/plateforme/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/platform/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/plateforme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/plateforme/"/>
+  </url>
+  <url>
     <loc>https://artifici.ai/sententiae/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/sententiae/"/>
@@ -41,6 +69,48 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/sententiae/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/sententiae/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/sententiae/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/services/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/services/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/services/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/services/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/equipe/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/equipe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/team/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/equipe/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/team/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/equipe/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/team/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/equipe/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/contact/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/contact/"/>
+  </url>
+  <url>
+    <loc>https://artifici.ai/en/contact/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/contact/"/>
   </url>
   <url>
     <loc>https://artifici.ai/plateforme/vs-microsoft-365/</loc>

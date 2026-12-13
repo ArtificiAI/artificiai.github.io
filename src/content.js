@@ -54,7 +54,7 @@ export default {
     navServices: 'Services',
     navTeam: 'L’équipe',
     navContact: 'Contact',
-    // Ancres des sections de l’accueil, dans la langue de la page.
+    // Anciennes ancres de l’accueil (une page par section désormais) : redirigées vers la page correspondante.
     anchorCompany: 'entreprise',
     anchorPlatform: 'plateforme',
     anchorServices: 'services',
@@ -165,6 +165,45 @@ export default {
     sentTechZdr:
       'Avec le forfait Entreprise dédié de la plateforme collaborative d’aide à la décision, les contenus transmis à Sententiae ne sont pas conservés (Zero Data Retention).',
     sentClosingTitle: 'Structurez le raisonnement humain au cœur de vos plateformes.',
+    sentClosingBody: 'Vous souhaitez intégrer Sententiae à vos plateformes ou explorer un partenariat ? Écrivez-nous.',
+
+    // Une page par entrée du menu : titre et description de la page, titre de l’en-tête (« highlight » = souligné orange).
+    companyMetaTitle: 'L’entreprise | Artifici',
+    companyMetaDescription:
+      'Artifici, entreprise technologique québécoise fondée en 2017 : IA, traitement du langage naturel et analyse argumentative au service de l’intelligence collective.',
+    companyHeroHtml: 'Une entreprise québécoise d’<span class="highlight">IA appliquée</span>, depuis 2017.',
+    companyTeamLink: 'Rencontrer l’équipe',
+    platformMetaTitle: 'Plateforme collaborative d’aide à la décision | Artifici',
+    platformMetaDescription:
+      'Structurez les options, suivez les objections et conservez l’historique des décisions avec la plateforme collaborative d’aide à la décision d’Artifici.',
+    platformHeroHtml: 'Une plateforme collaborative d’<span class="highlight">aide à la décision</span>.',
+    platformBenefitsTitle: 'Ce que la plateforme apporte',
+    platformEngineTitle: 'Propulsée par Sententiae',
+    platformEngineLink: 'Découvrir Sententiae',
+    platformCompareTitle: 'Comment se compare-t-elle ?',
+    servicesMetaTitle: 'Services-conseil en IA et NLP | Artifici',
+    servicesMetaDescription:
+      'Audit, prototypes, fine-tuning, MLOps et formation : Artifici accompagne vos équipes pour transformer vos données textuelles en enseignements exploitables.',
+    servicesHeroHtml: 'Services-conseil en <span class="highlight">IA et NLP</span>.',
+    servicesStepsTitle: 'De l’audit au déploiement',
+    teamMetaTitle: 'L’équipe | Artifici',
+    teamMetaDescription: 'Les trois cofondateurs d’Artifici, passionnés par l’intelligence artificielle, les données et l’entrepreneuriat.',
+    teamHeroHtml: 'Les personnes derrière <span class="highlight">Artifici</span>.',
+    teamFoundersTitle: 'Les cofondateurs',
+    contactMetaTitle: 'Nous contacter | Artifici',
+    contactMetaDescription:
+      'Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.',
+    contactHeroHtml: 'Parlons de votre <span class="highlight">projet</span>.',
+    contactDemoText: 'Voyez la plateforme à l’œuvre sur un sujet propre à votre organisation.',
+    contactQuestionText: 'Une question, un projet de services-conseil ou un partenariat ? Écrivez-nous.',
+    contactLinkedinText: 'Nos nouvelles, nos publications et nos occasions d’emploi.',
+    // Accueil : aperçu qui renvoie vers chaque page.
+    homeExploreTitle: 'Ce que nous faisons',
+    homePlatformTeaser: 'Structurez les options, suivez les objections et conservez l’historique de vos décisions.',
+    homeSententiaeTeaser: 'Le moteur d’intelligence argumentative qui transforme les contributions humaines en raisonnements clairs et traçables.',
+    homeServicesTeaser: 'De l’audit au déploiement, nous accompagnons vos équipes en IA et en traitement du langage naturel.',
+    homeCompanyLink: 'Découvrir l’entreprise',
+    learnMore: 'En savoir plus',
     // Pages comparatives (src/comparatifs.js)
     compareEyebrow: 'Comparatif',
     compareSeeTable: 'Voir le comparatif',
@@ -386,6 +425,43 @@ export default {
     sentTechZdr:
       'With the dedicated Enterprise plan of the collaborative decision-support platform, content sent to Sententiae is not retained (Zero Data Retention).',
     sentClosingTitle: 'Put structured human reasoning at the core of your platforms.',
+    sentClosingBody: 'Want to integrate Sententiae into your platforms or explore a partnership? Write to us.',
+
+    companyMetaTitle: 'Company | Artifici',
+    companyMetaDescription:
+      'Artifici, a Québec-based technology company founded in 2017: AI, natural language processing and argument analysis for collective intelligence.',
+    companyHeroHtml: 'A Québec-based <span class="highlight">applied AI</span> company since 2017.',
+    companyTeamLink: 'Meet the team',
+    platformMetaTitle: 'Collaborative decision-support platform | Artifici',
+    platformMetaDescription:
+      'Structure options, track objections and preserve decision history with Artifici’s collaborative decision-support platform.',
+    platformHeroHtml: 'A collaborative <span class="highlight">decision-support</span> platform.',
+    platformBenefitsTitle: 'What the platform delivers',
+    platformEngineTitle: 'Powered by Sententiae',
+    platformEngineLink: 'Discover Sententiae',
+    platformCompareTitle: 'How does it compare?',
+    servicesMetaTitle: 'AI and NLP consulting | Artifici',
+    servicesMetaDescription:
+      'Audit, prototypes, fine-tuning, MLOps and training: Artifici helps your teams turn textual data into actionable insights.',
+    servicesHeroHtml: '<span class="highlight">AI and NLP</span> consulting.',
+    servicesStepsTitle: 'From audit to deployment',
+    teamMetaTitle: 'Team | Artifici',
+    teamMetaDescription: 'Artifici’s three co-founders, passionate about artificial intelligence, data and entrepreneurship.',
+    teamHeroHtml: 'The people behind <span class="highlight">Artifici</span>.',
+    teamFoundersTitle: 'Co-founders',
+    contactMetaTitle: 'Contact us | Artifici',
+    contactMetaDescription:
+      'Request a demo of the collaborative decision-support platform or write to us about an AI consulting project.',
+    contactHeroHtml: 'Let’s talk about your <span class="highlight">project</span>.',
+    contactDemoText: 'See the platform at work on a topic specific to your organization.',
+    contactQuestionText: 'A question, a consulting project or a partnership? Write to us.',
+    contactLinkedinText: 'Our news, publications and job openings.',
+    homeExploreTitle: 'What we do',
+    homePlatformTeaser: 'Structure options, track objections and preserve the history of your decisions.',
+    homeSententiaeTeaser: 'The argument intelligence engine that turns human contributions into clear, traceable reasoning.',
+    homeServicesTeaser: 'From audit to deployment, we support your teams in AI and natural language processing.',
+    homeCompanyLink: 'Discover the company',
+    learnMore: 'Learn more',
     compareEyebrow: 'Comparison',
     compareSeeTable: 'See the comparison',
     compareCriterion: 'Criterion',

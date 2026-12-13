@@ -88,7 +88,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FHT9F05X4"></script>
 
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=dc24402e04">
+  <link rel="stylesheet" href="/assets/site.css?v=069f47658e">
 
   <script type="application/ld+json">
 {
@@ -335,13 +335,12 @@
 
       <nav aria-label="Main navigation" class="hidden md:block">
         <ul class="flex gap-6 text-sm font-medium lg:gap-7">
-          <li><a href="/en/#company" class="hover:text-primary-500 dark:hover:text-primary-200">Company</a></li>
-          <li><a href="/en/#platform" class="hover:text-primary-500 dark:hover:text-primary-200">Platform</a></li>
+          <li><a href="/en/company/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Company</a></li>
+          <li><a href="/en/platform/" aria-current="page" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Platform</a></li>
           <li><a href="/en/sententiae/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
-          <li><a href="/en/#services" class="hover:text-primary-500 dark:hover:text-primary-200">Services</a></li>
-          <li><a href="/en/#team" class="hover:text-primary-500 dark:hover:text-primary-200">Team</a></li>
-          
-          <li><a href="/en/#contact" class="hover:text-primary-500 dark:hover:text-primary-200">Contact</a></li>
+          <li><a href="/en/services/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Services</a></li>
+          <li><a href="/en/team/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Team</a></li>
+          <li><a href="/en/contact/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Contact</a></li>
         </ul>
       </nav>
 
@@ -389,33 +388,30 @@
     <nav id="mobile-menu" aria-label="Menu"
       class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
       <ul class="text-base font-medium">
-        <li><a href="/en/#company" class="block py-2.5">Company</a></li>
-        <li><a href="/en/#platform" class="block py-2.5">Platform</a></li>
+        <li><a href="/en/company/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Company</a></li>
+        <li><a href="/en/platform/" aria-current="page" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Platform</a></li>
         <li><a href="/en/sententiae/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
-        <li><a href="/en/#services" class="block py-2.5">Services</a></li>
-        <li><a href="/en/#team" class="block py-2.5">Team</a></li>
-        
-        <li><a href="/en/#contact" class="block py-2.5">Contact</a></li>
+        <li><a href="/en/services/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Services</a></li>
+        <li><a href="/en/team/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Team</a></li>
+        <li><a href="/en/contact/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenu">
     <!-- Comparatif multi-outils : données et textes dans src/comparatif-outils.js, rendu dans scripts/lib/site.js. -->
-    <section class="bg-primary-50 dark:bg-primary-800">
-      <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 md:py-24 lg:px-8">
-        <p class="text-sm font-semibold uppercase tracking-wider text-accent-text dark:text-amber-400">Collective decisions · Comparison guide</p>
-        <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">
-          Choose how to
-          <span class="underline decoration-amber-500 decoration-[0.08em] underline-offset-[0.2em]">decide together.</span>
-        </h1>
-        <p class="mt-8 text-xl leading-relaxed text-primary-800 dark:text-primary-100 md:text-2xl">Compare the approaches and documented capabilities of six collective decision tools. Only one natively integrates argument mining and argument mapping: our platform.</p>
-        <p class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
+    <section class="hero">
+      <div aria-hidden="true" class="hero-glow"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Collective decisions · Comparison guide</p>
+        <h1 class="page-title mt-4">Choose how to <span class="highlight">decide together.</span></h1>
+        <p class="hero-lead mt-6">Compare the approaches and documented capabilities of six collective decision tools. Only one natively integrates argument mining and argument mapping: our platform.</p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-primary-700 dark:text-primary-200">
           <span>Comparison published by Artifici</span>
           <span aria-hidden="true">·</span>
           <a href="#methode" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Read the comparison scope</a>
         </p>
-        <div class="mt-10 flex justify-center">
+        <div class="mt-10">
           <a href="#grille" class="btn-primary">Explore the grid ↓</a>
         </div>
       </div>
@@ -841,25 +837,25 @@
       <p class="mt-6 text-primary-700 dark:text-primary-200"><strong>No overall score.</strong> A different method is not a flaw. The right choice depends on the process you need to run.</p>
     </section>
 
-    <section class="bg-primary-50 dark:bg-primary-800">
-      <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-2 lg:px-8">
+    <section class="band">
+      <div class="section grid gap-12 lg:grid-cols-2">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-wider text-accent-text dark:text-amber-400">Our approach</p>
+          <p class="eyebrow">Our approach</p>
           <h2 class="section-title mt-3">Several techniques. One shared structure.</h2>
           <p class="lead mt-5">Our platform combines models and techniques to structure contributions, explore arguments and document the decision.</p>
           <p class="mt-4 font-semibold text-primary-800 dark:text-primary-100">Its specialty: among the tools in this comparison, it is the only one to natively integrate both argument mining and argument mapping, and to connect them to the decision, under human validation.</p>
           <p class="mt-6 text-sm italic text-primary-600 dark:text-primary-300">Digital sovereignty has been part of its design from the start. The platform is available: it works on its own and can integrate with Microsoft 365 and Teams. Request a demo on a topic specific to your organization.</p>
         </div>
         <ol class="space-y-4">
-          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+          <li class="card flex gap-5">
             <span class="text-2xl font-extrabold text-accent-text dark:text-amber-400" aria-hidden="true">01</span>
             <div><h3 class="text-lg font-semibold">Identify</h3><p class="mt-1 text-primary-700 dark:text-primary-200">Spot what supports, challenges or qualifies each option.</p></div>
           </li>
-          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+          <li class="card flex gap-5">
             <span class="text-2xl font-extrabold text-accent-text dark:text-amber-400" aria-hidden="true">02</span>
             <div><h3 class="text-lg font-semibold">Represent</h3><p class="mt-1 text-primary-700 dark:text-primary-200">Explore the options and their contributions in a shared map.</p></div>
           </li>
-          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
+          <li class="card flex gap-5">
             <span class="text-2xl font-extrabold text-accent-text dark:text-amber-400" aria-hidden="true">03</span>
             <div><h3 class="text-lg font-semibold">Validate and decide</h3><p class="mt-1 text-primary-700 dark:text-primary-200">Validate contributions, then record the choice and its reasons.</p></div>
           </li>
@@ -914,24 +910,40 @@
             </ol>
           </details>
         </div>
+        <p class="mt-10 text-xs text-primary-600 dark:text-primary-300">Kialo, Loomio, Pol.is, Decidim and Consider.it are trademarks of their respective owners. Artifici is not affiliated with any of these publishers. Documentary comparison provided for information only.</p>
       </div>
     </section>
 
+    <!-- Bloc de contact : fin de chaque page (sauf Contact et 404). Titre et texte propres à la page au besoin. -->
     <section class="bg-primary-900 text-white dark:bg-primary-950">
-      <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 md:py-24 lg:px-8">
-        <h2 class="text-3xl font-bold tracking-tight md:text-4xl">A decision to prepare together?</h2>
-        <p class="mt-6 text-lg leading-relaxed text-primary-200">See how our platform structures contributions and documents the decision, on a topic specific to your organization.</p>
-        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="https://platform.artifici.ai/en-ca/platform" target="_blank" rel="noopener noreferrer"
-            class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
-            Request a demo<span class="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a href="/en/platform/vs-microsoft-365/"
-            class="btn border border-primary-600 text-white hover:bg-primary-800">
-            Platform vs Microsoft 365
-          </a>
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="section-title">A decision to prepare together?</h2>
+            <p class="mt-6 text-lg leading-relaxed text-primary-100">See how our platform structures contributions and documents the decision, on a topic specific to your organization.</p>
+            <p class="mt-6 text-sm text-primary-200">Your information is handled in accordance with our
+              <a href="/en/privacy/" class="underline underline-offset-2 hover:text-white">privacy policy</a>.</p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+            <a href="https://platform.artifici.ai/en-ca/platform" target="_blank" rel="noopener noreferrer" class="btn-on-dark">
+              Request a demo
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              Ask a question
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            <a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              Follow us on LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
-        <p class="mx-auto mt-10 max-w-2xl text-xs text-primary-300">Kialo, Loomio, Pol.is, Decidim and Consider.it are trademarks of their respective owners. Artifici is not affiliated with any of these publishers. Documentary comparison provided for information only.</p>
       </div>
     </section>
 
@@ -948,20 +960,20 @@
       <nav aria-label="Navigation">
         <h2 class="font-semibold">Navigation</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="/en/#company" class="hover:text-primary-500 dark:hover:text-white">Company</a></li>
-          <li><a href="/en/#platform" class="hover:text-primary-500 dark:hover:text-white">Platform</a></li>
+          <li><a href="/en/company/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Company</a></li>
+          <li><a href="/en/platform/" aria-current="page" class="hover:text-primary-500 dark:hover:text-white">Platform</a></li>
           <li><a href="/en/platform/vs-microsoft-365/" class="hover:text-primary-500 dark:hover:text-white">Platform vs Microsoft 365</a></li>
           <li><a href="/en/platform/decision-tools-comparison/" class="hover:text-primary-500 dark:hover:text-white">Decision tools comparison</a></li>
-          <li><a href="/en/#services" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
-          <li><a href="/en/#team" class="hover:text-primary-500 dark:hover:text-white">Team</a></li>
-          
-          <li><a href="/en/#contact" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
+          <li><a href="/en/sententiae/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
+          <li><a href="/en/services/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
+          <li><a href="/en/team/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Team</a></li>
+          <li><a href="/en/contact/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
         </ul>
       </nav>
       <nav aria-label="Products">
         <h2 class="font-semibold">Products</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="https://platform.artifici.ai/en-ca/platform" class="hover:text-primary-500 dark:hover:text-white">Collaborative decision-support platform</a></li>
+          <li><a href="/en/platform/" class="hover:text-primary-500 dark:hover:text-white">Collaborative decision-support platform</a></li>
           <li><a href="/en/sententiae/" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
@@ -988,6 +1000,11 @@
   <script>
     (function () {
       var root = document.documentElement;
+
+      // Anciennes ancres de l’accueil (#entreprise, #contact…) : chaque section a maintenant sa page.
+      var legacy = {};
+      var legacyTarget = legacy[location.hash.slice(1)];
+      if (legacyTarget) location.replace(legacyTarget);
 
       var themeButton = document.getElementById('theme-toggle');
       function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }

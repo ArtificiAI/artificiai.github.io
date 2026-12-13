@@ -26,7 +26,15 @@ const ENGINE_ID = `${SITE}/sententiae/#sententiae`;
 
 const home = { urls: { fr: '/', en: '/en/' } };
 const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
-const sententiae = { urls: { fr: '/sententiae/', en: '/en/sententiae/' } };
+// Une page par entrée du menu, dans l’ordre du menu. anchor : ancienne ancre de l’accueil, redirigée vers la page.
+const sections = {
+  company: { urls: { fr: '/entreprise/', en: '/en/company/' }, nav: 'navCompany', anchor: 'anchorCompany' },
+  platform: { urls: { fr: '/plateforme/', en: '/en/platform/' }, nav: 'navProduct', anchor: 'anchorPlatform' },
+  sententiae: { urls: { fr: '/sententiae/', en: '/en/sententiae/' }, nav: 'navSententiae' },
+  services: { urls: { fr: '/services/', en: '/en/services/' }, nav: 'navServices', anchor: 'anchorServices' },
+  team: { urls: { fr: '/equipe/', en: '/en/team/' }, nav: 'navTeam', anchor: 'anchorTeam' },
+  contact: { urls: { fr: '/contact/', en: '/en/contact/' }, nav: 'navContact', anchor: 'anchorContact' },
+};
 const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
 // Comparatif multi-outils : français seulement.
 const toolsUrls = { fr: `/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
@@ -85,14 +93,24 @@ const staticPages = [
     breadcrumb: 'footerPrivacy',
     sources: ['src/pages/privacy.fr.html', 'src/pages/privacy.en.html'],
   },
-  {
-    ...sententiae,
-    body: { fr: 'src/pages/sententiae.html', en: 'src/pages/sententiae.html' },
-    title: 'sententiaeMetaTitle',
-    description: 'sententiaeMetaDescription',
-    breadcrumb: 'navSententiae',
-    sources: ['src/pages/sententiae.html', 'src/content.js'],
-  },
+  ...[
+    ['company', 'entreprise', 'company'],
+    ['platform', 'plateforme', 'platform'],
+    ['sententiae', 'sententiae', 'sententiae', { ctaTitle: 'sentClosingTitle', ctaBody: 'sentClosingBody' }],
+    ['services', 'services', 'services'],
+    ['team', 'equipe', 'team'],
+    // La page Contact est elle-même le bloc de contact : pas de bloc en bas.
+    ['contact', 'contact', 'contact', false],
+  ].map(([section, file, meta, cta]) => ({
+    ...sections[section],
+    section,
+    body: { fr: `src/pages/${file}.html`, en: `src/pages/${file}.html` },
+    title: `${meta}MetaTitle`,
+    description: `${meta}MetaDescription`,
+    breadcrumb: sections[section].nav,
+    cta,
+    sources: [`src/pages/${file}.html`, 'src/content.js'],
+  })),
 ];
 
 // Date (AAAA-MM-JJ) du dernier commit touchant ces fichiers ; rien si git n’est pas disponible.
@@ -114,6 +132,7 @@ const templateFiles = {
   draftBanner: 'src/partials/draft-banner.html',
   notFound: 'src/pages/404.html',
   tools: 'src/pages/comparatif-outils.html',
+  contactBlock: 'src/partials/contact-block.html',
 };
 
 const founders = [
@@ -244,6 +263,34 @@ const blogLink = (lang, { className, current = false }) =>
     ? `<li><a href="${blogPaths[lang]}" aria-current="${current ? 'page' : 'false'}" class="${className}">${escapeHtml(content[lang].navBlog)}</a></li>`
     : '';
 
+// Menus (principal, mobile, pied de page) : une page par entrée ; la page courante, ou sa section, est marquée.
+function navItems(page, className, { footer = false } = {}) {
+  const t = content[page.lang];
+  const item = (key) => {
+    const s = sections[key];
+    return `<li><a href="${s.urls[page.lang]}" aria-current="${page.section === key ? 'page' : 'false'}" class="${className}">${escapeHtml(t[s.nav])}</a></li>`;
+  };
+  const plain = (url, label) => `<li><a href="${url}" class="${className}">${escapeHtml(label)}</a></li>`;
+  const items = [item('company'), item('platform')];
+  if (footer) items.push(plain(compareUrls(comparatifs[0])[page.lang], t.navCompare), plain(toolsUrls[page.lang], outilsByLang[page.lang].page.navLabel));
+  items.push(item('sententiae'), item('services'), item('team'), blogLink(page.lang, { current: page.blog, className }), item('contact'));
+  const indent = footer ? '          ' : page.mobile ? '        ' : '          ';
+  return items.filter(Boolean).map((li) => indent + li).join('\n');
+}
+
+// Anciennes ancres de l’accueil vers les pages qui les remplacent (accueil seulement).
+function legacyAnchors(lang) {
+  const t = content[lang];
+  const map = Object.fromEntries(Object.values(sections).filter((s) => s.anchor).map((s) => [t[s.anchor], s.urls[lang]]));
+  map[t.anchorSovereignty] = `${sections.platform.urls[lang]}#${t.anchorSovereignty}`;
+  if (lang === 'fr') map.produit = sections.platform.urls.fr;
+  return JSON.stringify(map);
+}
+
+const NAV_CLASS = 'hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400';
+const MOBILE_NAV_CLASS = 'block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400';
+const FOOTER_NAV_CLASS = 'hover:text-primary-500 dark:hover:text-white';
+
 // Variables communes au gabarit src/layout.html.
 function layoutVars(page) {
   const t = content[page.lang];
@@ -289,19 +336,18 @@ function layoutVars(page) {
     enCounterpart: page.lang === 'fr' && page.counterpart ? page.counterpart.en : '',
     homeUrl: home.urls[page.lang],
     privacyUrl: privacy.urls[page.lang],
-    sententiaeCurrent: page.url === sententiae.urls[page.lang] ? 'page' : 'false',
+    ...Object.fromEntries(Object.entries(sections).map(([key, s]) => [`${key}Url`, s.urls[page.lang]])),
+    mainNavItems: navItems(page, NAV_CLASS),
+    mobileNavItems: navItems({ ...page, mobile: true }, MOBILE_NAV_CLASS),
+    footerNavItems: navItems(page, FOOTER_NAV_CLASS, { footer: true }),
+    legacyAnchors: page.url === home.urls[page.lang] ? legacyAnchors(page.lang) : '{}',
     blogUrl: blogPaths[page.lang],
     rssUrl: `${blogPaths[page.lang]}rss.xml`,
     // Page comparative mise en avant (accueil et pied de page) : la première de src/comparatifs.js.
     compareUrl: compareUrls(comparatifs[0])[page.lang],
     // Comparatif multi-outils : pied de page, accueil et comparatif Microsoft 365.
     toolsNavItem: `<li><a href="${toolsUrls[page.lang]}" class="hover:text-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.navLabel)}</a></li>`,
-    toolsInlineLink: `<p class="mt-3"><a href="${toolsUrls[page.lang]}" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`,
-    // Ancres des sections de l’accueil : relatives sur l’accueil, absolues ailleurs.
-    navBase: page.url === home.urls[page.lang] ? '' : home.urls[page.lang],
-    blogNavItem: blogLink(page.lang, { current: page.blog, className: 'hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400' }),
-    blogMobileNavItem: blogLink(page.lang, { current: page.blog, className: 'block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400' }),
-    blogFooterNavItem: blogLink(page.lang, { className: 'hover:text-primary-500 dark:hover:text-white' }),
+    toolsInlineLink: `<p class="mt-3"><a href="${toolsUrls[page.lang]}" class="text-link">${escapeHtml(outilsByLang[page.lang].page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`,
     jsonLd: page.jsonLd,
   };
 }
@@ -320,7 +366,7 @@ function heroTags(tags) {
 // Domaines d’application de Sententiae, en pastilles.
 const sentDomainList = (domains) =>
   domains
-    .map((d) => `          <li class="rounded-full bg-white px-4 py-2 font-medium text-primary-800 ring-1 ring-primary-100 dark:bg-primary-900 dark:text-primary-100 dark:ring-primary-700">${escapeHtml(d)}</li>`)
+    .map((d) => `          <li class="rounded-full bg-primary-50 px-4 py-2 font-medium text-primary-800 ring-1 ring-primary-100 dark:bg-primary-800 dark:text-primary-100 dark:ring-primary-700">${escapeHtml(d)}</li>`)
     .join('\n');
 
 // Lignes du tableau comparatif : le libellé de chaque cellule sert d’intitulé sur téléphone.
@@ -339,9 +385,9 @@ function compareRows(c, productName) {
 function compareReasons(reasons) {
   return reasons
     .map(([title, text]) => [
-      '          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
+      '          <li class="card">',
       `            <h3 class="text-lg font-semibold">${escapeHtml(title)}</h3>`,
-      `            <p class="mt-2 text-primary-600 dark:text-primary-300">${escapeHtml(text)}</p>`,
+      `            <p class="card-text">${escapeHtml(text)}</p>`,
       '          </li>',
     ].join('\n'))
     .join('\n');
@@ -420,7 +466,7 @@ function toolsTableBody(o) {
 function toolsApproachSteps(o) {
   return o.page.approachSteps
     .map(([title, text], i) => [
-      '          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
+      '          <li class="card flex gap-5">',
       `            <span class="text-2xl font-extrabold text-accent-text dark:text-amber-400" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
       `            <div><h3 class="text-lg font-semibold">${escapeHtml(title)}</h3><p class="mt-1 text-primary-700 dark:text-primary-200">${escapeHtml(text)}</p></div>`,
       '          </li>',
@@ -544,7 +590,11 @@ export async function buildSite({
     const vars = { ...content[page.lang], ...shared, ...layoutVars(page) };
     const bodyTemplate = typeof page.body === 'string' ? tpl[page.body] : page.body;
     const main = render(bodyTemplate.text, { ...vars, ...page.bodyVars }, bodyTemplate.source);
-    const html = render(tpl.layout.text, { ...vars, main }, tpl.layout.source);
+    // Bloc de contact en bas de page : titre et texte propres à la page (page.cta) ou ceux de la page Contact.
+    const contactBlock = page.cta === false
+      ? ''
+      : render(tpl.contactBlock.text, { ...vars, ctaTitle: page.cta?.title ?? vars.contactTitle, ctaBody: page.cta?.body ?? vars.contactBody }, tpl.contactBlock.source);
+    const html = render(tpl.layout.text, { ...vars, main, contactBlock }, tpl.layout.source);
     const file = path.join(outDir, page.url, 'index.html');
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, html);
@@ -559,6 +609,7 @@ export async function buildSite({
       ...content.fr,
       ...shared,
       ...layoutVars({ lang: 'fr', url: '/404.html', title: content.fr.notFoundMetaTitle, description: content.fr.notFoundBody, switchUrls: home.urls, noindex: true }),
+      contactBlock: '',
       // Textes des deux langues, préfixés : {{fr_notFoundTitle}}, {{en_notFoundTitle}}…
       main: render(tpl.notFound.text, Object.fromEntries(LANGS.flatMap((l) => [
         ...Object.entries(content[l]).map(([k, v]) => [`${l}_${k}`, v]),
@@ -585,6 +636,8 @@ export async function buildSite({
         lastmod,
         counterpart: page.urls,
         switchUrls: page.urls,
+        section: page.section,
+        cta: page.cta ? { title: t[page.cta.ctaTitle], body: t[page.cta.ctaBody] } : page.cta,
         body: { source: page.body[lang], text: await readFile(path.join(root, page.body[lang]), 'utf8') },
         bodyVars: { heroTags: heroTags(t.heroTags), sentDomainList: sentDomainList(t.sentDomains) },
         jsonLd: structuredData({
@@ -615,6 +668,8 @@ export async function buildSite({
         lastmod: compareLastmod,
         counterpart: urls,
         switchUrls: urls,
+        section: 'platform',
+        cta: { title: c.closingTitle, body: `${c.closingTagline} ${c.closingBody}` },
         body: 'comparatif',
         bodyVars: {
           cmpTitle: c.title,
@@ -631,9 +686,6 @@ export async function buildSite({
           cmpReplaceTitle: c.replaceTitle,
           cmpReplaceAnswer: c.replaceAnswer,
           cmpReplaceBody: c.replaceBody,
-          cmpClosingTitle: c.closingTitle,
-          cmpClosingTagline: c.closingTagline,
-          cmpClosingBody: c.closingBody,
           cmpLegal: c.legal,
           // La question « Faut-il remplacer… » a déjà sa propre section : seules les autres sont listées ici.
           cmpFaq: compareFaq(c.faq, lang),
@@ -682,6 +734,8 @@ export async function buildSite({
       lastmod: toolsLastmod,
       counterpart: toolsUrls,
       switchUrls: toolsUrls,
+      section: 'platform',
+      cta: { title: p.ctaTitle, body: p.ctaBody },
       body: 'tools',
       bodyVars: {
         ...toolsVars,

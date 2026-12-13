@@ -101,13 +101,7 @@
 
       <nav aria-label="{{mainNavLabel}}" class="hidden md:block">
         <ul class="flex gap-6 text-sm font-medium lg:gap-7">
-          <li><a href="{{navBase}}#{{anchorCompany}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navCompany}}</a></li>
-          <li><a href="{{navBase}}#{{anchorPlatform}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navProduct}}</a></li>
-          <li><a href="{{sententiaeUrl}}" aria-current="{{sententiaeCurrent}}" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">{{navSententiae}}</a></li>
-          <li><a href="{{navBase}}#{{anchorServices}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navServices}}</a></li>
-          <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navTeam}}</a></li>
-          {{{blogNavItem}}}
-          <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navContact}}</a></li>
+{{{mainNavItems}}}
         </ul>
       </nav>
 
@@ -155,19 +149,14 @@
     <nav id="mobile-menu" aria-label="{{menuLabel}}"
       class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
       <ul class="text-base font-medium">
-        <li><a href="{{navBase}}#{{anchorCompany}}" class="block py-2.5">{{navCompany}}</a></li>
-        <li><a href="{{navBase}}#{{anchorPlatform}}" class="block py-2.5">{{navProduct}}</a></li>
-        <li><a href="{{sententiaeUrl}}" aria-current="{{sententiaeCurrent}}" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">{{navSententiae}}</a></li>
-        <li><a href="{{navBase}}#{{anchorServices}}" class="block py-2.5">{{navServices}}</a></li>
-        <li><a href="{{navBase}}#{{anchorTeam}}" class="block py-2.5">{{navTeam}}</a></li>
-        {{{blogMobileNavItem}}}
-        <li><a href="{{navBase}}#{{anchorContact}}" class="block py-2.5">{{navContact}}</a></li>
+{{{mobileNavItems}}}
       </ul>
     </nav>
   </header>
 
   <main id="contenu">
 {{{main}}}
+{{{contactBlock}}}
   </main>
 
   <footer class="border-t border-primary-100 dark:border-primary-800">
@@ -181,20 +170,13 @@
       <nav aria-label="{{footerNavTitle}}">
         <h2 class="font-semibold">{{footerNavTitle}}</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="{{navBase}}#{{anchorCompany}}" class="hover:text-primary-500 dark:hover:text-white">{{navCompany}}</a></li>
-          <li><a href="{{navBase}}#{{anchorPlatform}}" class="hover:text-primary-500 dark:hover:text-white">{{navProduct}}</a></li>
-          <li><a href="{{compareUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{navCompare}}</a></li>
-          {{{toolsNavItem}}}
-          <li><a href="{{navBase}}#{{anchorServices}}" class="hover:text-primary-500 dark:hover:text-white">{{navServices}}</a></li>
-          <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-white">{{navTeam}}</a></li>
-          {{{blogFooterNavItem}}}
-          <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-white">{{navContact}}</a></li>
+{{{footerNavItems}}}
         </ul>
       </nav>
       <nav aria-label="{{footerProductsTitle}}">
         <h2 class="font-semibold">{{footerProductsTitle}}</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="{{argumentlyUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{footerPlatform}}</a></li>
+          <li><a href="{{platformUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{footerPlatform}}</a></li>
           <li><a href="{{sententiaeUrl}}" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
@@ -221,6 +203,11 @@
   <script>
     (function () {
       var root = document.documentElement;
+
+      // Anciennes ancres de l’accueil (#entreprise, #contact…) : chaque section a maintenant sa page.
+      var legacy = {{{legacyAnchors}}};
+      var legacyTarget = legacy[location.hash.slice(1)];
+      if (legacyTarget) location.replace(legacyTarget);
 
       var themeButton = document.getElementById('theme-toggle');
       function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }

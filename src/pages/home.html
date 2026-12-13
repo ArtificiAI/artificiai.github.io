@@ -1,13 +1,9 @@
-    <section
-      class="relative isolate overflow-hidden bg-gradient-to-b from-primary-50 to-white dark:from-primary-800 dark:to-primary-900">
-      <div aria-hidden="true"
-        class="absolute -right-32 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-200/40 blur-3xl dark:bg-primary-400/15">
-      </div>
+    <section class="hero">
+      <div aria-hidden="true" class="hero-glow"></div>
       <div
         class="mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
         <div>
-          <ul
-            class="flex flex-wrap gap-x-2 gap-y-1 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-200">
+          <ul class="eyebrow flex flex-wrap gap-x-2 gap-y-1">
 {{{heroTags}}}
           </ul>
           <h1
@@ -23,7 +19,7 @@
               </svg>
               <span class="sr-only">{{newTab}}</span>
             </a>
-            <a href="#{{anchorContact}}" class="btn-secondary">{{heroCtaSecondary}}</a>
+            <a href="{{contactUrl}}" class="btn-secondary">{{heroCtaSecondary}}</a>
           </div>
         </div>
 
@@ -70,225 +66,42 @@
       </div>
     </section>
 
-    <section id="{{anchorCompany}}" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="section-title">{{companyTitle}}</h2>
-          <p class="lead mt-6 max-w-xl">{{companyBody}}</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">{{whyTitle}}</h3>
-          <ul class="mt-6 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-800 dark:border-primary-800">
-            <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
-              <div>
-                <h4 class="text-lg font-semibold">{{why1}}</h4>
-                <p class="mt-1 text-primary-600 dark:text-primary-300">{{why1d}}</p>
-              </div>
-            </li>
-            <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
-              <div>
-                <h4 class="text-lg font-semibold">{{why2}}</h4>
-                <p class="mt-1 text-primary-600 dark:text-primary-300">{{why2d}}</p>
-              </div>
-            </li>
-            <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
-              <div>
-                <h4 class="text-lg font-semibold">{{why3}}</h4>
-                <p class="mt-1 text-primary-600 dark:text-primary-300">{{why3d}}</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
 
-      <figure class="mt-16 rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:mt-20 md:py-12">
-        <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">{{missionTitle}}</p>
-        <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">{{missionStatement}}</blockquote>
-        <figcaption class="mt-5 max-w-3xl text-lg leading-relaxed text-primary-100">{{missionBody}}</figcaption>
-      </figure>
-    </section>
 
-    <section id="{{anchorPlatform}}" class="bg-primary-50 dark:bg-primary-800">
-      <span id="produit" aria-hidden="true"></span><!-- ancienne ancre, gardée pour les liens existants -->
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-2xl">
-            <h2 class="section-title">{{productTitle}}</h2>
-            <p class="lead mt-5">{{productBody}}</p>
-            <p class="mt-4 text-primary-700 dark:text-primary-200">
-              {{productEngineBefore}} <a href="{{sententiaeUrl}}"
-                class="font-semibold text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a>{{productEngineAfter}} {{productEngineDetail}}
-            </p>
-            <p class="mt-3">
-              <a href="{{compareUrl}}"
-                class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">{{productCompareLink}}<span aria-hidden="true">→</span></a>
-            </p>
-            {{{toolsInlineLink}}}
-          </div>
-          <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0 self-start lg:self-auto">
-            {{productCta}}
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-            </svg>
-            <span class="sr-only">{{newTab}}</span>
-          </a>
-        </div>
-
-        <div
-          class="mt-12 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700 md:grid-cols-3">
-          <div class="p-7 lg:p-8">
-            <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">{{benefit1}}</h3>
-            <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit1a}}</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit1b}}</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit1c}}</li>
-            </ul>
-          </div>
-          <div class="border-t border-primary-100 p-7 dark:border-primary-700 md:border-l md:border-t-0 lg:p-8">
-            <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">{{benefit2}}</h3>
-            <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit2a}}</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit2b}}</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit2c}}</li>
-            </ul>
-          </div>
-          <div class="border-t border-primary-100 p-7 dark:border-primary-700 md:border-l md:border-t-0 lg:p-8">
-            <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">{{benefit3}}</h3>
-            <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit3a}}</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit3b}}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="{{anchorSovereignty}}" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="section-title">{{sovereigntyTitle}}</h2>
-        <p class="lead mt-6">{{sovereigntyBody}}</p>
-      </div>
+    <section class="section">
+      <h2 class="section-title">{{homeExploreTitle}}</h2>
       <ul class="mt-12 grid gap-6 md:grid-cols-3">
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <h3 class="text-lg font-semibold">{{sovereignty1}}</h3>
-            <p class="mt-2 text-primary-600 dark:text-primary-300">{{sovereignty1d}}</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <h3 class="text-lg font-semibold">{{sovereignty2}}</h3>
-            <p class="mt-2 text-primary-600 dark:text-primary-300">{{{sovereignty2dHtml}}}</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <h3 class="text-lg font-semibold">{{sovereignty3}}</h3>
-            <p class="mt-2 text-primary-600 dark:text-primary-300">{{sovereignty3d}}</p>
-          </li>
+        <li class="card relative flex flex-col transition hover:ring-primary-300 dark:hover:ring-primary-500">
+          <h3 class="text-xl font-bold"><a href="{{platformUrl}}" class="after:absolute after:inset-0 after:rounded-2xl">{{productTitle}}</a></h3>
+          <p class="card-text flex-1">{{homePlatformTeaser}}</p>
+          <p aria-hidden="true" class="mt-5 font-medium text-primary-600 dark:text-primary-100">{{learnMore}} →</p>
+        </li>
+        <li class="card relative flex flex-col transition hover:ring-primary-300 dark:hover:ring-primary-500">
+          <h3 class="text-xl font-bold"><a href="{{sententiaeUrl}}" class="after:absolute after:inset-0 after:rounded-2xl">Sententiae</a></h3>
+          <p class="card-text flex-1">{{homeSententiaeTeaser}}</p>
+          <p aria-hidden="true" class="mt-5 font-medium text-primary-600 dark:text-primary-100">{{learnMore}} →</p>
+        </li>
+        <li class="card relative flex flex-col transition hover:ring-primary-300 dark:hover:ring-primary-500">
+          <h3 class="text-xl font-bold"><a href="{{servicesUrl}}" class="after:absolute after:inset-0 after:rounded-2xl">{{servicesTitle}}</a></h3>
+          <p class="card-text flex-1">{{homeServicesTeaser}}</p>
+          <p aria-hidden="true" class="mt-5 font-medium text-primary-600 dark:text-primary-100">{{learnMore}} →</p>
+        </li>
       </ul>
     </section>
 
-    <section id="{{anchorServices}}" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="section-title">{{servicesTitle}}</h2>
-        <p class="lead mt-6">{{servicesBody}}</p>
-      </div>
-      <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-        <li
-          class="relative lg:after:absolute lg:after:-right-8 lg:after:left-14 lg:after:top-5 lg:after:h-px lg:after:bg-primary-200 dark:lg:after:bg-primary-700">
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">1</span>
-          <h3 class="mt-5 text-lg font-semibold">{{service1}}</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">{{service1d}}</p>
-        </li>
-        <li
-          class="relative lg:after:absolute lg:after:-right-8 lg:after:left-14 lg:after:top-5 lg:after:h-px lg:after:bg-primary-200 dark:lg:after:bg-primary-700">
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">2</span>
-          <h3 class="mt-5 text-lg font-semibold">{{service2}}</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">{{service2d}}</p>
-        </li>
-        <li
-          class="relative lg:after:absolute lg:after:-right-8 lg:after:left-14 lg:after:top-5 lg:after:h-px lg:after:bg-primary-200 dark:lg:after:bg-primary-700">
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">3</span>
-          <h3 class="mt-5 text-lg font-semibold">{{service3}}</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">{{service3d}}</p>
-        </li>
-        <li>
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">4</span>
-          <h3 class="mt-5 text-lg font-semibold">{{service4}}</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">{{service4d}}</p>
-        </li>
-      </ol>
-      <div class="mt-14">
-        <a href="#{{anchorContact}}" class="btn-primary">{{servicesCta}}</a>
-      </div>
-    </section>
-
-    <section id="{{anchorTeam}}" class="bg-primary-50 dark:bg-primary-800">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div class="max-w-2xl">
-          <h2 class="section-title">{{teamTitle}}</h2>
-          <p class="lead mt-6">{{teamBody}}</p>
+    <section class="band">
+      <div class="section grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="section-title">{{companyTitle}}</h2>
+          <p class="lead mt-6 max-w-xl">{{companyBody}}</p>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="{{companyUrl}}" class="text-link">{{homeCompanyLink}}<span aria-hidden="true">→</span></a>
+            <a href="{{teamUrl}}" class="text-link">{{companyTeamLink}}<span aria-hidden="true">→</span></a>
+          </p>
         </div>
-
-        <ul class="mt-12 grid gap-6 sm:grid-cols-3">
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <p class="text-lg font-bold">Francis Couture</p>
-            <p class="mt-1 text-primary-600 dark:text-primary-300">{{role1}}</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <p class="text-lg font-bold">Mikaël Gélinas, M. Sc.</p>
-            <p class="mt-1 text-primary-600 dark:text-primary-300">{{role2}}</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <p class="text-lg font-bold">Olivier Bloch, M. Sc.</p>
-            <p class="mt-1 text-primary-600 dark:text-primary-300">{{role3}}</p>
-          </li>
-        </ul>
-
-        <p class="mt-8 text-primary-700 dark:text-primary-200">{{teamJoin}}
-          <a href="{{linkedinUrl}}" target="_blank" rel="noopener noreferrer"
-            class="font-medium text-primary-600 underline underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:hover:text-white">{{teamJoinLink}}<span class="sr-only"> {{newTab}}</span></a></p>
-      </div>
-    </section>
-
-    <section id="{{anchorContact}}" class="bg-primary-900 text-white dark:bg-primary-950">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8">
-        <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-2xl">
-            <h2 class="section-title">{{contactTitle}}</h2>
-            <p class="mt-6 text-lg leading-relaxed text-primary-100">{{contactBody}}</p>
-            <p class="mt-6 text-sm text-primary-200">{{contactPrivacyNote}}
-              <a href="{{privacyUrl}}" class="underline underline-offset-2 hover:text-white">{{contactPrivacyLink}}</a>.</p>
-          </div>
-          <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-            <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer"
-              class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
-              {{contactDemoCta}}
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-              </svg>
-              <span class="sr-only">{{newTab}}</span>
-            </a>
-            <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer"
-              class="btn border border-primary-600 text-white hover:bg-primary-800">
-              {{contactCta}}
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-              </svg>
-              <span class="sr-only">{{newTab}}</span>
-            </a>
-            <a href="{{linkedinUrl}}" target="_blank" rel="noopener noreferrer"
-              class="btn border border-primary-600 text-white hover:bg-primary-800">
-              {{contactLinkedin}}
-              <span class="sr-only">{{newTab}}</span>
-            </a>
-          </div>
-        </div>
+        <figure class="rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:py-12">
+          <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">{{missionTitle}}</p>
+          <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">{{missionStatement}}</blockquote>
+        </figure>
       </div>
     </section>

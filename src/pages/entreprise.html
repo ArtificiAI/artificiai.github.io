@@ -1,0 +1,51 @@
+    <!-- Page L’entreprise : textes dans src/content.js (company*, why*, mission*). -->
+    <section class="hero">
+      <div aria-hidden="true" class="hero-glow"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">{{navCompany}}</p>
+        <h1 class="page-title mt-4">{{{companyHeroHtml}}}</h1>
+        <p class="hero-lead mt-6">{{companyBody}}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <h2 class="section-title">{{whyTitle}}</h2>
+        <ul class="divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-800 dark:border-primary-800">
+          <li class="flex gap-5 py-6">
+            <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
+            <div>
+              <h3 class="text-lg font-semibold">{{why1}}</h3>
+              <p class="mt-1 text-primary-600 dark:text-primary-300">{{why1d}}</p>
+            </div>
+          </li>
+          <li class="flex gap-5 py-6">
+            <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
+            <div>
+              <h3 class="text-lg font-semibold">{{why2}}</h3>
+              <p class="mt-1 text-primary-600 dark:text-primary-300">{{why2d}}</p>
+            </div>
+          </li>
+          <li class="flex gap-5 py-6">
+            <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
+            <div>
+              <h3 class="text-lg font-semibold">{{why3}}</h3>
+              <p class="mt-1 text-primary-600 dark:text-primary-300">{{why3d}}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section">
+        <figure class="rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:py-12">
+          <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">{{missionTitle}}</p>
+          <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">{{missionStatement}}</blockquote>
+          <figcaption class="mt-5 max-w-3xl text-lg leading-relaxed text-primary-100">{{missionBody}}</figcaption>
+        </figure>
+        <p class="mt-10">
+          <a href="{{teamUrl}}" class="text-link">{{companyTeamLink}}<span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </section>
