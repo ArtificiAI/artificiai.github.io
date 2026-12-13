@@ -55,7 +55,6 @@ export default {
     navCompany: 'L’entreprise',
     navProduct: 'Plateforme',
     navServices: 'Services',
-    navTeam: 'L’équipe',
     navContact: 'Contact',
     // Anciennes ancres de l’accueil (une page par section désormais) : redirigées vers la page correspondante.
     anchorCompany: 'entreprise',
@@ -173,7 +172,7 @@ export default {
     // Une page par entrée du menu : titre et description de la page, titre de l’en-tête (« highlight » = souligné orange).
     companyMetaTitle: 'L’entreprise | Artifici',
     companyMetaDescription:
-      'Artifici, entreprise technologique québécoise fondée en 2017 : IA, traitement du langage naturel et analyse argumentative au service de l’intelligence collective.',
+      'Artifici, entreprise technologique québécoise fondée en 2017 : IA, traitement du langage naturel et analyse argumentative au service de l’intelligence collective. Mission, approche et cofondateurs.',
     companyHeroHtml: 'Une entreprise québécoise d’<span class="highlight">IA appliquée</span>, depuis 2017.',
     companyTeamLink: 'Rencontrer l’équipe',
     platformMetaTitle: 'Plateforme collaborative d’aide à la décision | Artifici',
@@ -189,10 +188,6 @@ export default {
       'Audit, prototypes, fine-tuning, MLOps et formation : Artifici accompagne vos équipes pour transformer vos données textuelles en enseignements exploitables.',
     servicesHeroHtml: 'Services-conseil en <span class="highlight">IA et NLP</span>.',
     servicesStepsTitle: 'De l’audit au déploiement',
-    teamMetaTitle: 'L’équipe | Artifici',
-    teamMetaDescription: 'Les trois cofondateurs d’Artifici, passionnés par l’intelligence artificielle, les données et l’entrepreneuriat.',
-    teamHeroHtml: 'Les personnes derrière <span class="highlight">Artifici</span>.',
-    teamFoundersTitle: 'Les cofondateurs',
     contactMetaTitle: 'Nous contacter | Artifici',
     contactMetaDescription:
       'Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.',
@@ -322,7 +317,6 @@ export default {
     navCompany: 'Company',
     navProduct: 'Platform',
     navServices: 'Services',
-    navTeam: 'Team',
     navContact: 'Contact',
     anchorCompany: 'company',
     anchorPlatform: 'platform',
@@ -433,7 +427,7 @@ export default {
 
     companyMetaTitle: 'Company | Artifici',
     companyMetaDescription:
-      'Artifici, a Québec-based technology company founded in 2017: AI, natural language processing and argument analysis for collective intelligence.',
+      'Artifici, a Québec-based technology company founded in 2017: AI, natural language processing and argument analysis for collective intelligence. Mission, approach and co-founders.',
     companyHeroHtml: 'A Québec-based <span class="highlight">applied AI</span> company since 2017.',
     companyTeamLink: 'Meet the team',
     platformMetaTitle: 'Collaborative decision-support platform | Artifici',
@@ -449,10 +443,6 @@ export default {
       'Audit, prototypes, fine-tuning, MLOps and training: Artifici helps your teams turn textual data into actionable insights.',
     servicesHeroHtml: '<span class="highlight">AI and NLP</span> consulting.',
     servicesStepsTitle: 'From audit to deployment',
-    teamMetaTitle: 'Team | Artifici',
-    teamMetaDescription: 'Artifici’s three co-founders, passionate about artificial intelligence, data and entrepreneurship.',
-    teamHeroHtml: 'The people behind <span class="highlight">Artifici</span>.',
-    teamFoundersTitle: 'Co-founders',
     contactMetaTitle: 'Contact us | Artifici',
     contactMetaDescription:
       'Request a demo of the collaborative decision-support platform or write to us about an AI consulting project.',

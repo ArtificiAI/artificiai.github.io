@@ -16,14 +16,14 @@
   </url>
   <url>
     <loc>https://artifici.ai/fr/confidentialite/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/confidentialite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/confidentialite/"/>
   </url>
   <url>
     <loc>https://artifici.ai/en/privacy/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/confidentialite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/confidentialite/"/>
@@ -85,20 +85,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/services/"/>
   </url>
   <url>
-    <loc>https://artifici.ai/fr/equipe/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/equipe/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/team/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/equipe/"/>
-  </url>
-  <url>
-    <loc>https://artifici.ai/en/team/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/equipe/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/team/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/equipe/"/>
-  </url>
-  <url>
     <loc>https://artifici.ai/fr/contact/</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/contact/"/>
@@ -128,14 +114,14 @@
   </url>
   <url>
     <loc>https://artifici.ai/fr/plateforme/comparatif-outils/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/plateforme/comparatif-outils/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/decision-tools-comparison/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/plateforme/comparatif-outils/"/>
   </url>
   <url>
     <loc>https://artifici.ai/en/platform/decision-tools-comparison/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/plateforme/comparatif-outils/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://artifici.ai/en/platform/decision-tools-comparison/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/plateforme/comparatif-outils/"/>
