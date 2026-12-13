@@ -22,7 +22,7 @@ export default {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.fr,
     // Sententiae : moteur d’intelligence argumentative d’Artifici (page du site; sententiae.ai y redirige).
-    sententiaeUrl: '/sententiae/',
+    sententiaeUrl: '/fr/sententiae/',
     metaTitle: 'Artifici | Intelligence collective, IA et aide à la décision',
     metaDescription:
       'Artifici développe des technologies d’IA qui aident les organisations à mobiliser leurs expertises, à rapprocher les points de vue et à décider de façon traçable.',
@@ -117,10 +117,10 @@ export default {
     sovereignty1: 'Hébergement au choix',
     sovereignty1d: 'Au Canada ou chez le fournisseur infonuagique de votre choix.',
     sovereignty2: 'Sans conservation des données',
-    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="/sententiae/" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a> ne sont pas conservés (Zero Data Retention).`,
+    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="/fr/sententiae/" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a> ne sont pas conservés (Zero Data Retention).`,
     sovereignty3: 'La décision reste humaine',
     sovereignty3d: 'L’IA structure les contributions. Les personnes habilitées décident.',
-    // Page Sententiae (/sententiae/) : contenu repris de sententiae.ai, qui redirige ici.
+    // Page Sententiae (/fr/sententiae/) : contenu repris de sententiae.ai, qui redirige ici.
     navSententiae: 'Sententiae',
     sententiaeMetaTitle: 'Sententiae, moteur d’intelligence argumentative | Artifici',
     sententiaeMetaDescription:

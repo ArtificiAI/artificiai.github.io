@@ -8,9 +8,9 @@
   <title>Contact us | Artifici</title>
   <meta name="description" content="Request a demo of the collaborative decision-support platform or write to us about an AI consulting project.">
   <link rel="canonical" href="https://artifici.ai/en/contact/">
-  <link rel="alternate" hreflang="fr" href="https://artifici.ai/contact/">
+  <link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/contact/">
   <link rel="alternate" hreflang="en" href="https://artifici.ai/en/contact/">
-  <link rel="alternate" hreflang="x-default" href="https://artifici.ai/contact/">
+  <link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/contact/">
   <meta property="og:locale:alternate" content="fr_CA">
   <link rel="alternate" type="application/rss+xml" title="Artifici blog" href="/en/blog/rss.xml">
 
@@ -40,17 +40,20 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <script>
-    // Thème et langue choisis lors d’une visite précédente, appliqués avant l’affichage.
+    // Thème et langue, appliqués avant l’affichage.
     (function () {
       try {
+        // Thème : celui du système (clair ou sombre) par défaut, sauf choix explicite avec le bouton.
         var root = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        var stored = localStorage.theme;
+        if (stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
           root.classList.add('dark');
         }
-        // Seul un choix explicite de l’anglais redirige (les anciennes versions du site enregistraient « fr » par défaut),
-        // et seulement vers un vrai équivalent anglais de la page.
-        var en = '';
-        if (en && root.lang === 'fr' && localStorage.lang === 'en') location.replace(en + location.hash);
+        // Langue : si le visiteur a choisi l’autre langue avec le sélecteur FR/EN, on l’y envoie,
+        // seulement vers un vrai équivalent de la page. (« lang = en » : choix enregistré par l’ancienne version du site.)
+        var pages = {"fr":"/fr/contact/","en":"/en/contact/"};
+        var choice = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : '');
+        if (choice && choice !== root.lang && pages[choice]) location.replace(pages[choice] + location.hash);
       } catch (e) {}
     })();
   </script>
@@ -212,12 +215,12 @@
         "@id": "https://artifici.ai/#organization"
       },
       "isBasedOn": {
-        "@id": "https://artifici.ai/sententiae/#sententiae"
+        "@id": "https://artifici.ai/#sententiae"
       }
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://artifici.ai/sententiae/#sententiae",
+      "@id": "https://artifici.ai/#sententiae",
       "name": "Sententiae",
       "description": "Artifici’s argument intelligence engine: it combines specialized machine learning models with language models to turn human contributions into clear, traceable reasoning structures.",
       "url": "https://artifici.ai/en/sententiae/",
@@ -305,7 +308,7 @@
       <div class="flex items-center gap-1 sm:gap-3">
         <nav aria-label="Language"
           class="inline-flex rounded-lg border border-primary-200 p-1 text-xs font-medium dark:border-primary-700 sm:text-sm">
-          <a href="/contact/" lang="fr" hreflang="fr" data-lang="fr" aria-current="false"
+          <a href="/fr/contact/" lang="fr" hreflang="fr" data-lang="fr" aria-current="false"
             class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
             <span class="sr-only">Français</span><span aria-hidden="true">FR</span>
           </a>
@@ -463,12 +466,25 @@
       var legacyTarget = legacy[location.hash.slice(1)];
       if (legacyTarget) location.replace(legacyTarget);
 
+      // Thème : suit le système (y compris s’il change pendant la visite) tant que le visiteur n’a rien choisi.
+      // Un choix identique au thème du système est oublié : le site suit de nouveau le système.
       var themeButton = document.getElementById('theme-toggle');
+      var systemDark = matchMedia('(prefers-color-scheme: dark)');
       function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }
+      function storedTheme() { try { return localStorage.theme; } catch (e) { return null; } }
       syncTheme();
       themeButton.addEventListener('click', function () {
-        root.classList.toggle('dark');
-        try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch (e) {}
+        var dark = root.classList.toggle('dark');
+        try {
+          if (dark === systemDark.matches) localStorage.removeItem('theme');
+          else localStorage.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+        syncTheme();
+      });
+      systemDark.addEventListener('change', function (event) {
+        var stored = storedTheme();
+        if (stored === 'dark' || stored === 'light') return;
+        root.classList.toggle('dark', event.matches);
         syncTheme();
       });
 
@@ -493,7 +509,7 @@
 
       document.querySelectorAll('[data-lang]').forEach(function (link) {
         link.addEventListener('click', function () {
-          try { localStorage.lang = link.getAttribute('data-lang'); } catch (e) {}
+          try { localStorage.langChoice = link.getAttribute('data-lang'); localStorage.removeItem('lang'); } catch (e) {}
         });
       });
 

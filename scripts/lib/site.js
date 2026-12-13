@@ -22,22 +22,23 @@ const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 const PLATFORM_ID = `${SITE}/#platform`;
 // Sententiae a sa page sur artifici.ai (sententiae.ai y redirige).
-const ENGINE_ID = `${SITE}/sententiae/#sententiae`;
+const ENGINE_ID = `${SITE}/#sententiae`;
 
-const home = { urls: { fr: '/', en: '/en/' } };
-const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
+// Chaque langue a son préfixe (/fr/, /en/). La racine (/) choisit la langue du visiteur.
+const home = { urls: { fr: '/fr/', en: '/en/' }, xDefault: '/' };
+const privacy = { urls: { fr: '/fr/confidentialite/', en: '/en/privacy/' } };
 // Une page par entrée du menu, dans l’ordre du menu. anchor : ancienne ancre de l’accueil, redirigée vers la page.
 const sections = {
-  company: { urls: { fr: '/entreprise/', en: '/en/company/' }, nav: 'navCompany', anchor: 'anchorCompany' },
-  platform: { urls: { fr: '/plateforme/', en: '/en/platform/' }, nav: 'navProduct', anchor: 'anchorPlatform' },
-  sententiae: { urls: { fr: '/sententiae/', en: '/en/sententiae/' }, nav: 'navSententiae' },
-  services: { urls: { fr: '/services/', en: '/en/services/' }, nav: 'navServices', anchor: 'anchorServices' },
-  team: { urls: { fr: '/equipe/', en: '/en/team/' }, nav: 'navTeam', anchor: 'anchorTeam' },
-  contact: { urls: { fr: '/contact/', en: '/en/contact/' }, nav: 'navContact', anchor: 'anchorContact' },
+  company: { urls: { fr: '/fr/entreprise/', en: '/en/company/' }, nav: 'navCompany', anchor: 'anchorCompany' },
+  platform: { urls: { fr: '/fr/plateforme/', en: '/en/platform/' }, nav: 'navProduct', anchor: 'anchorPlatform' },
+  sententiae: { urls: { fr: '/fr/sententiae/', en: '/en/sententiae/' }, nav: 'navSententiae' },
+  services: { urls: { fr: '/fr/services/', en: '/en/services/' }, nav: 'navServices', anchor: 'anchorServices' },
+  team: { urls: { fr: '/fr/equipe/', en: '/en/team/' }, nav: 'navTeam', anchor: 'anchorTeam' },
+  contact: { urls: { fr: '/fr/contact/', en: '/en/contact/' }, nav: 'navContact', anchor: 'anchorContact' },
 };
-const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
+const compareUrls = (cmp) => ({ fr: `/fr/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
 // Comparatif multi-outils : français seulement.
-const toolsUrls = { fr: `/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
+const toolsUrls = { fr: `/fr/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
 
 // Comparatif multi-outils dans une langue : le français est la source (URL, statuts, références, ordre) ;
 // l’anglais (src/comparatif-outils.en.js) n’apporte que les textes, par identifiant.
@@ -113,6 +114,26 @@ const staticPages = [
   })),
 ];
 
+// Ancien dossier du blogue français (avant le préfixe /fr/).
+const LEGACY_BLOG = '/blogue/';
+
+// Page de redirection d’une ancienne adresse (GitHub Pages ne permet pas de redirection 301).
+const redirectPage = (to) => [
+  '<!DOCTYPE html>',
+  '<html lang="fr">',
+  '<head>',
+  '  <meta charset="UTF-8">',
+  '  <title>Artifici</title>',
+  `  <link rel="canonical" href="${SITE + to}">`,
+  '  <meta name="robots" content="noindex">',
+  `  <meta http-equiv="refresh" content="0; url=${to}">`,
+  `  <script>location.replace('${to}' + location.hash);</script>`,
+  '</head>',
+  `<body><p><a href="${to}">${SITE + to}</a></p></body>`,
+  '</html>',
+  '',
+].join('\n');
+
 // Date (AAAA-MM-JJ) du dernier commit touchant ces fichiers ; rien si git n’est pas disponible.
 function lastCommitDate(files) {
   try {
@@ -133,6 +154,7 @@ const templateFiles = {
   notFound: 'src/pages/404.html',
   tools: 'src/pages/comparatif-outils.html',
   contactBlock: 'src/partials/contact-block.html',
+  languageChoice: 'src/pages/langue.html',
 };
 
 const founders = [
@@ -298,7 +320,7 @@ function layoutVars(page) {
   const alternates = page.counterpart
     ? [
         ...LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE + page.counterpart[l]}">`),
-        `  <link rel="alternate" hreflang="x-default" href="${SITE + page.counterpart.fr}">`,
+        `  <link rel="alternate" hreflang="x-default" href="${SITE + (page.counterpart['x-default'] ?? page.counterpart.fr)}">`,
         `  <meta property="og:locale:alternate" content="${content[otherLang(page.lang)].ogLocale}">`,
       ]
     : [];
@@ -332,8 +354,8 @@ function layoutVars(page) {
     enUrl: page.switchUrls.en,
     frCurrent: page.lang === 'fr' ? 'page' : 'false',
     enCurrent: page.lang === 'en' ? 'page' : 'false',
-    // Redirection vers l’anglais (choix mémorisé) seulement si cette page a un vrai équivalent anglais.
-    enCounterpart: page.lang === 'fr' && page.counterpart ? page.counterpart.en : '',
+    // Choix de langue mémorisé : redirection seulement vers un vrai équivalent de la page dans l’autre langue.
+    counterpartUrls: JSON.stringify(page.counterpart ? Object.fromEntries(LANGS.map((l) => [l, page.counterpart[l]])) : {}),
     homeUrl: home.urls[page.lang],
     privacyUrl: privacy.urls[page.lang],
     ...Object.fromEntries(Object.entries(sections).map(([key, s]) => [`${key}Url`, s.urls[page.lang]])),
@@ -511,7 +533,7 @@ function sitemap(entries) {
     ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
     ...(counterpart
       ? [...LANGS, 'x-default'].map((l) => {
-          const href = SITE + counterpart[l === 'x-default' ? 'fr' : l];
+          const href = SITE + (l === 'x-default' ? counterpart['x-default'] ?? counterpart.fr : counterpart[l]);
           return `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`;
         })
       : []),
@@ -582,7 +604,7 @@ export async function buildSite({
 
   // Les dossiers du blogue sont entièrement générés : on les vide pour qu’aucun article retiré
   // ou repassé en brouillon ne reste en ligne.
-  for (const dir of Object.values(blogPaths)) await rm(path.join(outDir, dir), { recursive: true, force: true });
+  for (const dir of [...Object.values(blogPaths), LEGACY_BLOG]) await rm(path.join(outDir, dir), { recursive: true, force: true });
 
   const written = [];
   const sitemapEntries = [];
@@ -634,7 +656,7 @@ export async function buildSite({
         title: t[page.title],
         description: t[page.description],
         lastmod,
-        counterpart: page.urls,
+        counterpart: page.xDefault ? { ...page.urls, 'x-default': page.xDefault } : page.urls,
         switchUrls: page.urls,
         section: page.section,
         cta: page.cta ? { title: t[page.cta.ctaTitle], body: t[page.cta.ctaBody] } : page.cta,
@@ -916,6 +938,51 @@ export async function buildSite({
       }),
     });
   }
+
+  // Racine : choix de la langue (choix mémorisé, sinon langue du fureteur), anciennes ancres comprises.
+  {
+    const anchors = {};
+    for (const s of Object.values(sections)) {
+      if (!s.anchor) continue;
+      for (const l of LANGS) anchors[content[l][s.anchor]] = s.urls;
+    }
+    for (const l of LANGS) anchors[content[l].anchorSovereignty] = Object.fromEntries(LANGS.map((x) => [x, `${sections.platform.urls[x]}#${content[x].anchorSovereignty}`]));
+    anchors.produit = sections.platform.urls;
+    const t = content.fr;
+    const html = render(tpl.languageChoice.text, {
+      ...shared,
+      ogImage: t.ogImage,
+      ogImageAlt: t.ogImageAlt,
+      alternateLinks: [
+        ...LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE + home.urls[l]}">`),
+        `  <link rel="alternate" hreflang="x-default" href="${SITE}/">`,
+      ].join('\n'),
+      homeUrls: JSON.stringify(home.urls),
+      legacyAnchors: JSON.stringify(anchors),
+      frUrl: home.urls.fr,
+      enUrl: home.urls.en,
+      frMetaTitle: t.metaTitle,
+      frMetaDescription: t.metaDescription,
+    }, tpl.languageChoice.source);
+    await writeFile(path.join(outDir, 'index.html'), html);
+    log('✓ index.html (choix de la langue)');
+  }
+
+  // Anciennes adresses françaises (sans /fr/) : redirection vers la nouvelle adresse, jamais indexées.
+  const legacy = [
+    [privacy.urls.fr.replace(/^\/fr/, ''), privacy.urls.fr],
+    [sections.sententiae.urls.fr.replace(/^\/fr/, ''), sections.sententiae.urls.fr],
+    ...comparatifs.map((cmp) => [compareUrls(cmp).fr.replace(/^\/fr/, ''), compareUrls(cmp).fr]),
+    [toolsUrls.fr.replace(/^\/fr/, ''), toolsUrls.fr],
+    [LEGACY_BLOG, blogPaths.fr],
+    ...articles.filter((a) => a.lang === 'fr' && !a.draft).map((a) => [`${LEGACY_BLOG}${a.slug}/`, articlePath(a)]),
+  ];
+  for (const [from, to] of legacy) {
+    const file = path.join(outDir, from, 'index.html');
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, redirectPage(to));
+  }
+  log(`✓ ${legacy.length} redirection(s) d’anciennes adresses`);
 
   await writeFile(path.join(outDir, 'sitemap.xml'), sitemap(sitemapEntries));
   log('✓ sitemap.xml');

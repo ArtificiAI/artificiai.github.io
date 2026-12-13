@@ -5,20 +5,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nous contacter | Artifici</title>
-  <meta name="description" content="Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.">
-  <link rel="canonical" href="https://artifici.ai/contact/">
-  <link rel="alternate" hreflang="fr" href="https://artifici.ai/contact/">
-  <link rel="alternate" hreflang="en" href="https://artifici.ai/en/contact/">
-  <link rel="alternate" hreflang="x-default" href="https://artifici.ai/contact/">
+  <title>Blogue | Artifici</title>
+  <meta name="description" content="Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.">
+  <link rel="canonical" href="https://artifici.ai/fr/blogue/">
+  <link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/blogue/">
+  <link rel="alternate" hreflang="en" href="https://artifici.ai/en/blog/">
+  <link rel="alternate" hreflang="x-default" href="https://artifici.ai/fr/blogue/">
   <meta property="og:locale:alternate" content="en_CA">
-  <link rel="alternate" type="application/rss+xml" title="Blogue Artifici" href="/blogue/rss.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blogue Artifici" href="/fr/blogue/rss.xml">
 
   <meta property="og:locale" content="fr_CA">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nous contacter | Artifici">
-  <meta property="og:description" content="Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.">
-  <meta property="og:url" content="https://artifici.ai/contact/">
+  <meta property="og:title" content="Blogue | Artifici">
+  <meta property="og:description" content="Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.">
+  <meta property="og:url" content="https://artifici.ai/fr/blogue/">
   <meta property="og:site_name" content="Artifici.ai">
   <meta property="og:image" content="https://artifici.ai/img/og-cover.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -27,9 +27,9 @@
   <meta name="twitter:image" content="https://artifici.ai/img/og-cover.jpg?v=2">
   <meta name="twitter:image:alt" content="Artifici — Transformez l’intelligence collective de vos équipes en décisions éclairées.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nous contacter | Artifici">
-  <meta name="twitter:description" content="Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.">
-
+  <meta name="twitter:title" content="Blogue | Artifici">
+  <meta name="twitter:description" content="Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.">
+  <meta name="robots" content="noindex">
 
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d2f4f" media="(prefers-color-scheme: dark)">
@@ -40,17 +40,20 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <script>
-    // Thème et langue choisis lors d’une visite précédente, appliqués avant l’affichage.
+    // Thème et langue, appliqués avant l’affichage.
     (function () {
       try {
+        // Thème : celui du système (clair ou sombre) par défaut, sauf choix explicite avec le bouton.
         var root = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        var stored = localStorage.theme;
+        if (stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
           root.classList.add('dark');
         }
-        // Seul un choix explicite de l’anglais redirige (les anciennes versions du site enregistraient « fr » par défaut),
-        // et seulement vers un vrai équivalent anglais de la page.
-        var en = '/en/contact/';
-        if (en && root.lang === 'fr' && localStorage.lang === 'en') location.replace(en + location.hash);
+        // Langue : si le visiteur a choisi l’autre langue avec le sélecteur FR/EN, on l’y envoie,
+        // seulement vers un vrai équivalent de la page. (« lang = en » : choix enregistré par l’ancienne version du site.)
+        var pages = {"fr":"/fr/blogue/","en":"/en/blog/"};
+        var choice = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : '');
+        if (choice && choice !== root.lang && pages[choice]) location.replace(pages[choice] + location.hash);
       } catch (e) {}
     })();
   </script>
@@ -212,15 +215,15 @@
         "@id": "https://artifici.ai/#organization"
       },
       "isBasedOn": {
-        "@id": "https://artifici.ai/sententiae/#sententiae"
+        "@id": "https://artifici.ai/#sententiae"
       }
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://artifici.ai/sententiae/#sententiae",
+      "@id": "https://artifici.ai/#sententiae",
       "name": "Sententiae",
       "description": "Moteur d’intelligence argumentative d’Artifici : il combine des modèles d’apprentissage machine spécialisés et des modèles de langage pour transformer les contributions humaines en structures de raisonnement claires et traçables.",
-      "url": "https://artifici.ai/sententiae/",
+      "url": "https://artifici.ai/fr/sententiae/",
       "sameAs": [
         "https://sententiae.ai/"
       ],
@@ -244,35 +247,47 @@
     },
     {
       "@type": "WebPage",
-      "@id": "https://artifici.ai/contact/#webpage",
-      "url": "https://artifici.ai/contact/",
-      "name": "Nous contacter | Artifici",
-      "description": "Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.",
+      "@id": "https://artifici.ai/fr/blogue/#webpage",
+      "url": "https://artifici.ai/fr/blogue/",
+      "name": "Blogue | Artifici",
+      "description": "Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.",
       "inLanguage": "fr-CA",
       "isPartOf": {
         "@id": "https://artifici.ai/#website"
       },
       "breadcrumb": {
-        "@id": "https://artifici.ai/contact/#breadcrumb"
+        "@id": "https://artifici.ai/fr/blogue/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://artifici.ai/contact/#breadcrumb",
+      "@id": "https://artifici.ai/fr/blogue/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Artifici",
-          "item": "https://artifici.ai/"
+          "item": "https://artifici.ai/fr/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Contact",
-          "item": "https://artifici.ai/contact/"
+          "name": "Blogue",
+          "item": "https://artifici.ai/fr/blogue/"
         }
       ]
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://artifici.ai/fr/blogue/#blog",
+      "url": "https://artifici.ai/fr/blogue/",
+      "name": "Blogue Artifici",
+      "description": "Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.",
+      "inLanguage": "fr-CA",
+      "publisher": {
+        "@id": "https://artifici.ai/#organization"
+      },
+      "blogPost": []
     }
   ]
 }
@@ -286,30 +301,30 @@
   <header
     class="sticky top-0 z-50 border-b border-primary-100 bg-white/90 backdrop-blur dark:border-primary-800 dark:bg-primary-900/85">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="/" class="shrink-0" aria-label="Artifici — accueil">
+      <a href="/fr/" class="shrink-0" aria-label="Artifici — accueil">
         <img src="/img/artifici_noir-300x62.png" alt="" width="150" height="31" class="block h-auto w-28 dark:hidden sm:w-[150px]">
         <img src="/img/artifici_blanc-300x62.png" alt="" width="150" height="31" class="hidden h-auto w-28 dark:block sm:w-[150px]">
       </a>
 
       <nav aria-label="Navigation principale" class="hidden md:block">
         <ul class="flex gap-6 text-sm font-medium lg:gap-7">
-          <li><a href="/entreprise/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">L’entreprise</a></li>
-          <li><a href="/plateforme/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Plateforme</a></li>
-          <li><a href="/sententiae/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
-          <li><a href="/services/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Services</a></li>
-          <li><a href="/equipe/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">L’équipe</a></li>
-          <li><a href="/contact/" aria-current="page" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Contact</a></li>
+          <li><a href="/fr/entreprise/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">L’entreprise</a></li>
+          <li><a href="/fr/plateforme/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Plateforme</a></li>
+          <li><a href="/fr/sententiae/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
+          <li><a href="/fr/services/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Services</a></li>
+          <li><a href="/fr/equipe/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">L’équipe</a></li>
+          <li><a href="/fr/contact/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Contact</a></li>
         </ul>
       </nav>
 
       <div class="flex items-center gap-1 sm:gap-3">
         <nav aria-label="Langue"
           class="inline-flex rounded-lg border border-primary-200 p-1 text-xs font-medium dark:border-primary-700 sm:text-sm">
-          <a href="/contact/" lang="fr" hreflang="fr" data-lang="fr" aria-current="page"
+          <a href="/fr/blogue/" lang="fr" hreflang="fr" data-lang="fr" aria-current="page"
             class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
             <span class="sr-only">Français</span><span aria-hidden="true">FR</span>
           </a>
-          <a href="/en/contact/" lang="en" hreflang="en" data-lang="en" aria-current="false"
+          <a href="/en/blog/" lang="en" hreflang="en" data-lang="en" aria-current="false"
             class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
             <span class="sr-only">English</span><span aria-hidden="true">EN</span>
           </a>
@@ -346,63 +361,70 @@
     <nav id="mobile-menu" aria-label="Menu"
       class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
       <ul class="text-base font-medium">
-        <li><a href="/entreprise/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">L’entreprise</a></li>
-        <li><a href="/plateforme/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Plateforme</a></li>
-        <li><a href="/sententiae/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
-        <li><a href="/services/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Services</a></li>
-        <li><a href="/equipe/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">L’équipe</a></li>
-        <li><a href="/contact/" aria-current="page" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Contact</a></li>
+        <li><a href="/fr/entreprise/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">L’entreprise</a></li>
+        <li><a href="/fr/plateforme/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Plateforme</a></li>
+        <li><a href="/fr/sententiae/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
+        <li><a href="/fr/services/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Services</a></li>
+        <li><a href="/fr/equipe/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">L’équipe</a></li>
+        <li><a href="/fr/contact/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenu">
-    <!-- Page Contact : textes dans src/content.js (contact*). Pas de bloc de contact en bas de cette page. -->
     <section class="hero">
       <div aria-hidden="true" class="hero-glow"></div>
-      <div class="hero-inner">
-        <p class="eyebrow">Contact</p>
-        <h1 class="page-title mt-4">Parlons de votre <span class="highlight">projet</span>.</h1>
-        <p class="hero-lead mt-6">Pour voir la plateforme à l’œuvre sur un sujet propre à votre organisation, demandez une démonstration. Pour toute autre question ou un projet de services-conseil, écrivez-nous.</p>
+      <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <h1 class="page-title">Blogue</h1>
+        <p class="hero-lead mt-6">Nos travaux sur la plateforme collaborative d’aide à la décision, l’argument mining et l’IA locale.</p>
+        <p class="mt-6 text-sm">
+          <a href="/fr/blogue/rss.xml" class="inline-flex items-center gap-2 font-medium text-primary-600 hover:text-primary-500 dark:text-primary-200 dark:hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" />
+            </svg>
+            S’abonner au flux RSS
+          </a>
+        </p>
       </div>
     </section>
 
-    <section class="section">
-      <ul class="grid gap-6 md:grid-cols-3">
-        <li class="card flex flex-col">
-          <h2 class="text-xl font-bold">Demander une démonstration</h2>
-          <p class="card-text flex-1">Voyez la plateforme à l’œuvre sur un sujet propre à votre organisation.</p>
-          <a href="https://platform.artifici.ai/fr-ca/argumently" target="_blank" rel="noopener noreferrer" class="btn-primary mt-6 self-start">
-            Demander une démonstration
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-            </svg>
-            <span class="sr-only">(s’ouvre dans un nouvel onglet)</span>
-          </a>
-        </li>
-        <li class="card flex flex-col">
-          <h2 class="text-xl font-bold">Poser une question</h2>
-          <p class="card-text flex-1">Une question, un projet de services-conseil ou un partenariat ? Écrivez-nous.</p>
-          <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u" target="_blank" rel="noopener noreferrer" class="btn-secondary mt-6 self-start">
-            Poser une question
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-            </svg>
-            <span class="sr-only">(s’ouvre dans un nouvel onglet)</span>
-          </a>
-        </li>
-        <li class="card flex flex-col">
-          <h2 class="text-xl font-bold">LinkedIn</h2>
-          <p class="card-text flex-1">Nos nouvelles, nos publications et nos occasions d’emploi.</p>
-          <a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer" class="btn-secondary mt-6 self-start">
-            Suivez-nous sur LinkedIn<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span>
-          </a>
-        </li>
-      </ul>
-      <p class="mt-10 text-sm text-primary-600 dark:text-primary-300">Vos renseignements sont traités conformément à notre
-        <a href="/confidentialite/" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">politique de confidentialité</a>.</p>
-    </section>
+    <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <p class="rounded-2xl border border-dashed border-primary-200 p-8 text-center text-primary-700 dark:border-primary-600 dark:text-primary-200">Aucun article publié pour le moment. Revenez bientôt !</p>
 
+    </div>
+
+    <!-- Bloc de contact : fin de chaque page (sauf Contact et 404). Titre et texte propres à la page au besoin. -->
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
+      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="section-title">Nous contacter</h2>
+            <p class="mt-6 text-lg leading-relaxed text-primary-100">Pour voir la plateforme à l’œuvre sur un sujet propre à votre organisation, demandez une démonstration. Pour toute autre question ou un projet de services-conseil, écrivez-nous.</p>
+            <p class="mt-6 text-sm text-primary-200">Vos renseignements sont traités conformément à notre
+              <a href="/fr/confidentialite/" class="underline underline-offset-2 hover:text-white">politique de confidentialité</a>.</p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+            <a href="https://platform.artifici.ai/fr-ca/argumently" target="_blank" rel="noopener noreferrer" class="btn-on-dark">
+              Demander une démonstration
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">(s’ouvre dans un nouvel onglet)</span>
+            </a>
+            <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              Poser une question
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+              <span class="sr-only">(s’ouvre dans un nouvel onglet)</span>
+            </a>
+            <a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              Suivez-nous sur LinkedIn<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -417,21 +439,21 @@
       <nav aria-label="Navigation">
         <h2 class="font-semibold">Navigation</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="/entreprise/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">L’entreprise</a></li>
-          <li><a href="/plateforme/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Plateforme</a></li>
-          <li><a href="/plateforme/vs-microsoft-365/" class="hover:text-primary-500 dark:hover:text-white">Plateforme vs Microsoft 365</a></li>
-          <li><a href="/plateforme/comparatif-outils/" class="hover:text-primary-500 dark:hover:text-white">Comparatif des outils de décision</a></li>
-          <li><a href="/sententiae/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
-          <li><a href="/services/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
-          <li><a href="/equipe/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">L’équipe</a></li>
-          <li><a href="/contact/" aria-current="page" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
+          <li><a href="/fr/entreprise/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">L’entreprise</a></li>
+          <li><a href="/fr/plateforme/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Plateforme</a></li>
+          <li><a href="/fr/plateforme/vs-microsoft-365/" class="hover:text-primary-500 dark:hover:text-white">Plateforme vs Microsoft 365</a></li>
+          <li><a href="/fr/plateforme/comparatif-outils/" class="hover:text-primary-500 dark:hover:text-white">Comparatif des outils de décision</a></li>
+          <li><a href="/fr/sententiae/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
+          <li><a href="/fr/services/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
+          <li><a href="/fr/equipe/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">L’équipe</a></li>
+          <li><a href="/fr/contact/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
         </ul>
       </nav>
       <nav aria-label="Produits">
         <h2 class="font-semibold">Produits</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="/plateforme/" class="hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision</a></li>
-          <li><a href="/sententiae/" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
+          <li><a href="/fr/plateforme/" class="hover:text-primary-500 dark:hover:text-white">Plateforme collaborative d’aide à la décision</a></li>
+          <li><a href="/fr/sententiae/" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
       <div>
@@ -447,7 +469,7 @@
         class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-primary-600 dark:text-primary-300 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p>© 2026 Les Services en ligne Artifici inc. Tous droits réservés.</p>
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
-          <li><a href="/confidentialite/" class="hover:text-primary-500 dark:hover:text-white">Politique de confidentialité</a></li>
+          <li><a href="/fr/confidentialite/" class="hover:text-primary-500 dark:hover:text-white">Politique de confidentialité</a></li>
           <li><button type="button" data-cookie-settings class="hover:text-primary-500 dark:hover:text-white">Gérer les cookies</button></li>
         </ul>
       </div>
@@ -463,12 +485,25 @@
       var legacyTarget = legacy[location.hash.slice(1)];
       if (legacyTarget) location.replace(legacyTarget);
 
+      // Thème : suit le système (y compris s’il change pendant la visite) tant que le visiteur n’a rien choisi.
+      // Un choix identique au thème du système est oublié : le site suit de nouveau le système.
       var themeButton = document.getElementById('theme-toggle');
+      var systemDark = matchMedia('(prefers-color-scheme: dark)');
       function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }
+      function storedTheme() { try { return localStorage.theme; } catch (e) { return null; } }
       syncTheme();
       themeButton.addEventListener('click', function () {
-        root.classList.toggle('dark');
-        try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch (e) {}
+        var dark = root.classList.toggle('dark');
+        try {
+          if (dark === systemDark.matches) localStorage.removeItem('theme');
+          else localStorage.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+        syncTheme();
+      });
+      systemDark.addEventListener('change', function (event) {
+        var stored = storedTheme();
+        if (stored === 'dark' || stored === 'light') return;
+        root.classList.toggle('dark', event.matches);
         syncTheme();
       });
 
@@ -493,7 +528,7 @@
 
       document.querySelectorAll('[data-lang]').forEach(function (link) {
         link.addEventListener('click', function () {
-          try { localStorage.lang = link.getAttribute('data-lang'); } catch (e) {}
+          try { localStorage.langChoice = link.getAttribute('data-lang'); localStorage.removeItem('lang'); } catch (e) {}
         });
       });
 

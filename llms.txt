@@ -19,9 +19,9 @@ La plateforme réunit, autour d’une question à trancher, les options, les arg
 
 - [Page de la plateforme (français)](https://platform.artifici.ai/fr-ca/argumently): présentation, fonctionnement, cas d’usage, FAQ et demande de démonstration.
 - [Platform page (English)](https://platform.artifici.ai/en-ca/platform): overview, how it works, use cases, FAQ and demo request.
-- [Plateforme d’aide à la décision vs Microsoft 365 + Copilot](https://artifici.ai/plateforme/vs-microsoft-365/): comparatif et questions fréquentes. [Version anglaise](https://artifici.ai/en/platform/vs-microsoft-365/).
-- [Comparatif des outils de décision collective](https://artifici.ai/plateforme/comparatif-outils/): grille sourcée comparant la plateforme à Kialo, Loomio, Pol.is, Decidim et Consider.it sur 8 critères (sources consultées le 18 octobre 2026). [Version anglaise](https://artifici.ai/en/platform/decision-tools-comparison/).
-- [Sententiae](https://artifici.ai/sententiae/): le moteur d’intelligence argumentative sur lequel repose la plateforme.
+- [Plateforme d’aide à la décision vs Microsoft 365 + Copilot](https://artifici.ai/fr/plateforme/vs-microsoft-365/): comparatif et questions fréquentes. [Version anglaise](https://artifici.ai/en/platform/vs-microsoft-365/).
+- [Comparatif des outils de décision collective](https://artifici.ai/fr/plateforme/comparatif-outils/): grille sourcée comparant la plateforme à Kialo, Loomio, Pol.is, Decidim et Consider.it sur 8 critères (sources consultées le 18 octobre 2026). [Version anglaise](https://artifici.ai/en/platform/decision-tools-comparison/).
+- [Sententiae](https://artifici.ai/fr/sententiae/): le moteur d’intelligence argumentative sur lequel repose la plateforme.
 
 ## Services-conseil en IA et NLP
 
@@ -32,13 +32,13 @@ La plateforme réunit, autour d’une question à trancher, les options, les arg
 
 ## Pages principales
 
-- [Accueil (français)](https://artifici.ai/) · [Home (English)](https://artifici.ai/en/)
-- [L’entreprise](https://artifici.ai/entreprise/) · [Company](https://artifici.ai/en/company/): mission et approche.
-- [Plateforme](https://artifici.ai/plateforme/) · [Platform](https://artifici.ai/en/platform/): bénéfices, moteur, comparatifs, sécurité et souveraineté.
-- [Services](https://artifici.ai/services/) · [Services (English)](https://artifici.ai/en/services/): services-conseil en IA et NLP.
-- [L’équipe](https://artifici.ai/equipe/) · [Team](https://artifici.ai/en/team/): les cofondateurs.
-- [Contact](https://artifici.ai/contact/) · [Contact (English)](https://artifici.ai/en/contact/): démonstration, questions et partenariats.
-- [Politique de confidentialité](https://artifici.ai/confidentialite/) · [Privacy policy](https://artifici.ai/en/privacy/)
+- [Accueil (français)](https://artifici.ai/fr/) · [Home (English)](https://artifici.ai/en/)
+- [L’entreprise](https://artifici.ai/fr/entreprise/) · [Company](https://artifici.ai/en/company/): mission et approche.
+- [Plateforme](https://artifici.ai/fr/plateforme/) · [Platform](https://artifici.ai/en/platform/): bénéfices, moteur, comparatifs, sécurité et souveraineté.
+- [Services](https://artifici.ai/fr/services/) · [Services (English)](https://artifici.ai/en/services/): services-conseil en IA et NLP.
+- [L’équipe](https://artifici.ai/fr/equipe/) · [Team](https://artifici.ai/en/team/): les cofondateurs.
+- [Contact](https://artifici.ai/fr/contact/) · [Contact (English)](https://artifici.ai/en/contact/): démonstration, questions et partenariats.
+- [Politique de confidentialité](https://artifici.ai/fr/confidentialite/) · [Privacy policy](https://artifici.ai/en/privacy/)
 
 ## Contact
 
@@ -49,4 +49,4 @@ La plateforme réunit, autour d’une question à trancher, les options, les arg
 
 ## Optional
 
-- [Blogue](https://artifici.ai/blogue/): articles sur la plateforme, l’argument mining et l’IA locale (à venir).
+- [Blogue](https://artifici.ai/fr/blogue/): articles sur la plateforme, l’argument mining et l’IA locale (à venir).
