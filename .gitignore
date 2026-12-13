@@ -1,3 +1,5 @@
 node_modules/
 # Aperçu local du blogue (brouillons compris) : jamais publié.
 _apercu/
+# Revues internes du site (non publiées)
+_docs/

@@ -21,14 +21,24 @@ const otherLang = (lang) => LANGS.find((l) => l !== lang);
 const ORG_ID = `${SITE}/#organization`;
 const SITE_ID = `${SITE}/#website`;
 const PLATFORM_ID = `${SITE}/#platform`;
-// Même identifiant que sur sententiae.ai, pour que les deux sites décrivent la même entité.
-const ENGINE_ID = 'https://sententiae.ai/#sententiae';
+// Sententiae a sa page sur artifici.ai (sententiae.ai y redirige).
+const ENGINE_ID = `${SITE}/#sententiae`;
 
-const home = { urls: { fr: '/', en: '/en/' } };
-const privacy = { urls: { fr: '/confidentialite/', en: '/en/privacy/' } };
-const compareUrls = (cmp) => ({ fr: `/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
+// Chaque langue a son préfixe (/fr/, /en/). La racine (/) choisit la langue du visiteur.
+const home = { urls: { fr: '/fr/', en: '/en/' }, xDefault: '/' };
+const privacy = { urls: { fr: '/fr/confidentialite/', en: '/en/privacy/' } };
+// Une page par entrée du menu, dans l’ordre du menu. anchor : ancienne ancre de l’accueil, redirigée vers la page.
+const sections = {
+  company: { urls: { fr: '/fr/entreprise/', en: '/en/company/' }, nav: 'navCompany', anchor: 'anchorCompany' },
+  platform: { urls: { fr: '/fr/plateforme/', en: '/en/platform/' }, nav: 'navProduct', anchor: 'anchorPlatform' },
+  sententiae: { urls: { fr: '/fr/sententiae/', en: '/en/sententiae/' }, nav: 'navSententiae' },
+  services: { urls: { fr: '/fr/services/', en: '/en/services/' }, nav: 'navServices', anchor: 'anchorServices' },
+  team: { urls: { fr: '/fr/equipe/', en: '/en/team/' }, nav: 'navTeam', anchor: 'anchorTeam' },
+  contact: { urls: { fr: '/fr/contact/', en: '/en/contact/' }, nav: 'navContact', anchor: 'anchorContact' },
+};
+const compareUrls = (cmp) => ({ fr: `/fr/plateforme/vs-${cmp.slug}/`, en: `/en/platform/vs-${cmp.slug}/` });
 // Comparatif multi-outils : français seulement.
-const toolsUrls = { fr: `/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
+const toolsUrls = { fr: `/fr/plateforme/${outils.page.slug}/`, en: `/en/platform/${outilsEn.page.slug}/` };
 
 // Comparatif multi-outils dans une langue : le français est la source (URL, statuts, références, ordre) ;
 // l’anglais (src/comparatif-outils.en.js) n’apporte que les textes, par identifiant.
@@ -84,7 +94,45 @@ const staticPages = [
     breadcrumb: 'footerPrivacy',
     sources: ['src/pages/privacy.fr.html', 'src/pages/privacy.en.html'],
   },
+  ...[
+    ['company', 'entreprise', 'company'],
+    ['platform', 'plateforme', 'platform'],
+    ['sententiae', 'sententiae', 'sententiae', { ctaTitle: 'sentClosingTitle', ctaBody: 'sentClosingBody' }],
+    ['services', 'services', 'services'],
+    ['team', 'equipe', 'team'],
+    // La page Contact est elle-même le bloc de contact : pas de bloc en bas.
+    ['contact', 'contact', 'contact', false],
+  ].map(([section, file, meta, cta]) => ({
+    ...sections[section],
+    section,
+    body: { fr: `src/pages/${file}.html`, en: `src/pages/${file}.html` },
+    title: `${meta}MetaTitle`,
+    description: `${meta}MetaDescription`,
+    breadcrumb: sections[section].nav,
+    cta,
+    sources: [`src/pages/${file}.html`, 'src/content.js'],
+  })),
 ];
+
+// Ancien dossier du blogue français (avant le préfixe /fr/).
+const LEGACY_BLOG = '/blogue/';
+
+// Page de redirection d’une ancienne adresse (GitHub Pages ne permet pas de redirection 301).
+const redirectPage = (to) => [
+  '<!DOCTYPE html>',
+  '<html lang="fr">',
+  '<head>',
+  '  <meta charset="UTF-8">',
+  '  <title>Artifici</title>',
+  `  <link rel="canonical" href="${SITE + to}">`,
+  '  <meta name="robots" content="noindex">',
+  `  <meta http-equiv="refresh" content="0; url=${to}">`,
+  `  <script>location.replace('${to}' + location.hash);</script>`,
+  '</head>',
+  `<body><p><a href="${to}">${SITE + to}</a></p></body>`,
+  '</html>',
+  '',
+].join('\n');
 
 // Date (AAAA-MM-JJ) du dernier commit touchant ces fichiers ; rien si git n’est pas disponible.
 function lastCommitDate(files) {
@@ -105,6 +153,8 @@ const templateFiles = {
   draftBanner: 'src/partials/draft-banner.html',
   notFound: 'src/pages/404.html',
   tools: 'src/pages/comparatif-outils.html',
+  contactBlock: 'src/partials/contact-block.html',
+  languageChoice: 'src/pages/langue.html',
 };
 
 const founders = [
@@ -193,7 +243,8 @@ function structuredData({ lang, url, title, description, isHome = false, breadcr
       '@id': ENGINE_ID,
       name: 'Sententiae',
       description: t.engineDescription,
-      url: t.sententiaeUrl,
+      url: absolute(t.sententiaeUrl),
+      sameAs: ['https://sententiae.ai/'],
       applicationCategory: 'BusinessApplication',
       creator: { '@id': ORG_ID },
     },
@@ -234,6 +285,34 @@ const blogLink = (lang, { className, current = false }) =>
     ? `<li><a href="${blogPaths[lang]}" aria-current="${current ? 'page' : 'false'}" class="${className}">${escapeHtml(content[lang].navBlog)}</a></li>`
     : '';
 
+// Menus (principal, mobile, pied de page) : une page par entrée ; la page courante, ou sa section, est marquée.
+function navItems(page, className, { footer = false } = {}) {
+  const t = content[page.lang];
+  const item = (key) => {
+    const s = sections[key];
+    return `<li><a href="${s.urls[page.lang]}" aria-current="${page.section === key ? 'page' : 'false'}" class="${className}">${escapeHtml(t[s.nav])}</a></li>`;
+  };
+  const plain = (url, label) => `<li><a href="${url}" class="${className}">${escapeHtml(label)}</a></li>`;
+  const items = [item('company'), item('platform')];
+  if (footer) items.push(plain(compareUrls(comparatifs[0])[page.lang], t.navCompare), plain(toolsUrls[page.lang], outilsByLang[page.lang].page.navLabel));
+  items.push(item('sententiae'), item('services'), item('team'), blogLink(page.lang, { current: page.blog, className }), item('contact'));
+  const indent = footer ? '          ' : page.mobile ? '        ' : '          ';
+  return items.filter(Boolean).map((li) => indent + li).join('\n');
+}
+
+// Anciennes ancres de l’accueil vers les pages qui les remplacent (accueil seulement).
+function legacyAnchors(lang) {
+  const t = content[lang];
+  const map = Object.fromEntries(Object.values(sections).filter((s) => s.anchor).map((s) => [t[s.anchor], s.urls[lang]]));
+  map[t.anchorSovereignty] = `${sections.platform.urls[lang]}#${t.anchorSovereignty}`;
+  if (lang === 'fr') map.produit = sections.platform.urls.fr;
+  return JSON.stringify(map);
+}
+
+const NAV_CLASS = 'hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400';
+const MOBILE_NAV_CLASS = 'block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400';
+const FOOTER_NAV_CLASS = 'hover:text-primary-500 dark:hover:text-white';
+
 // Variables communes au gabarit src/layout.html.
 function layoutVars(page) {
   const t = content[page.lang];
@@ -241,7 +320,7 @@ function layoutVars(page) {
   const alternates = page.counterpart
     ? [
         ...LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE + page.counterpart[l]}">`),
-        `  <link rel="alternate" hreflang="x-default" href="${SITE + page.counterpart.fr}">`,
+        `  <link rel="alternate" hreflang="x-default" href="${SITE + (page.counterpart['x-default'] ?? page.counterpart.fr)}">`,
         `  <meta property="og:locale:alternate" content="${content[otherLang(page.lang)].ogLocale}">`,
       ]
     : [];
@@ -275,22 +354,22 @@ function layoutVars(page) {
     enUrl: page.switchUrls.en,
     frCurrent: page.lang === 'fr' ? 'page' : 'false',
     enCurrent: page.lang === 'en' ? 'page' : 'false',
-    // Redirection vers l’anglais (choix mémorisé) seulement si cette page a un vrai équivalent anglais.
-    enCounterpart: page.lang === 'fr' && page.counterpart ? page.counterpart.en : '',
+    // Choix de langue mémorisé : redirection seulement vers un vrai équivalent de la page dans l’autre langue.
+    counterpartUrls: JSON.stringify(page.counterpart ? Object.fromEntries(LANGS.map((l) => [l, page.counterpart[l]])) : {}),
     homeUrl: home.urls[page.lang],
     privacyUrl: privacy.urls[page.lang],
+    ...Object.fromEntries(Object.entries(sections).map(([key, s]) => [`${key}Url`, s.urls[page.lang]])),
+    mainNavItems: navItems(page, NAV_CLASS),
+    mobileNavItems: navItems({ ...page, mobile: true }, MOBILE_NAV_CLASS),
+    footerNavItems: navItems(page, FOOTER_NAV_CLASS, { footer: true }),
+    legacyAnchors: page.url === home.urls[page.lang] ? legacyAnchors(page.lang) : '{}',
     blogUrl: blogPaths[page.lang],
     rssUrl: `${blogPaths[page.lang]}rss.xml`,
     // Page comparative mise en avant (accueil et pied de page) : la première de src/comparatifs.js.
     compareUrl: compareUrls(comparatifs[0])[page.lang],
     // Comparatif multi-outils : pied de page, accueil et comparatif Microsoft 365.
     toolsNavItem: `<li><a href="${toolsUrls[page.lang]}" class="hover:text-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.navLabel)}</a></li>`,
-    toolsInlineLink: `<p class="mt-3"><a href="${toolsUrls[page.lang]}" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">${escapeHtml(outilsByLang[page.lang].page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`,
-    // Ancres des sections de l’accueil : relatives sur l’accueil, absolues ailleurs.
-    navBase: page.url === home.urls[page.lang] ? '' : home.urls[page.lang],
-    blogNavItem: blogLink(page.lang, { current: page.blog, className: 'hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400' }),
-    blogMobileNavItem: blogLink(page.lang, { current: page.blog, className: 'block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400' }),
-    blogFooterNavItem: blogLink(page.lang, { className: 'hover:text-primary-500 dark:hover:text-white' }),
+    toolsInlineLink: `<p class="mt-3"><a href="${toolsUrls[page.lang]}" class="text-link">${escapeHtml(outilsByLang[page.lang].page.inlineLinkLabel)}<span aria-hidden="true">→</span></a></p>`,
     jsonLd: page.jsonLd,
   };
 }
@@ -305,6 +384,12 @@ function heroTags(tags) {
     })
     .join('\n');
 }
+
+// Domaines d’application de Sententiae, en pastilles.
+const sentDomainList = (domains) =>
+  domains
+    .map((d) => `          <li class="rounded-full bg-primary-50 px-4 py-2 font-medium text-primary-800 ring-1 ring-primary-100 dark:bg-primary-800 dark:text-primary-100 dark:ring-primary-700">${escapeHtml(d)}</li>`)
+    .join('\n');
 
 // Lignes du tableau comparatif : le libellé de chaque cellule sert d’intitulé sur téléphone.
 function compareRows(c, productName) {
@@ -322,9 +407,9 @@ function compareRows(c, productName) {
 function compareReasons(reasons) {
   return reasons
     .map(([title, text]) => [
-      '          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
+      '          <li class="card">',
       `            <h3 class="text-lg font-semibold">${escapeHtml(title)}</h3>`,
-      `            <p class="mt-2 text-primary-600 dark:text-primary-300">${escapeHtml(text)}</p>`,
+      `            <p class="card-text">${escapeHtml(text)}</p>`,
       '          </li>',
     ].join('\n'))
     .join('\n');
@@ -335,15 +420,15 @@ function compareReasons(reasons) {
 const compareFaqItems = (c) => [[c.replaceTitle, `${c.replaceAnswer} ${c.replaceBody}`], ...c.faq];
 
 // Les réponses sont du texte brut (aussi repris en JSON-LD) ; la première mention de Sententiae devient un lien.
-const linkSententiae = (html) =>
-  html.replace('Sententiae', `<a href="${content.fr.sententiaeUrl}" target="_blank" rel="noopener" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Sententiae</a>`);
+const linkSententiae = (html, lang) =>
+  html.replace('Sententiae', `<a href="${content[lang].sententiaeUrl}" class="font-medium underline underline-offset-4 hover:text-primary-500 dark:hover:text-white">Sententiae</a>`);
 
-function compareFaq(faq) {
+function compareFaq(faq, lang) {
   return faq
     .map(([question, answer]) => [
       '          <div class="py-6">',
       `            <dt class="text-lg font-semibold">${escapeHtml(question)}</dt>`,
-      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${linkSententiae(escapeHtml(answer))}</dd>`,
+      `            <dd class="mt-2 text-primary-700 dark:text-primary-200">${linkSententiae(escapeHtml(answer), lang)}</dd>`,
       '          </div>',
     ].join('\n'))
     .join('\n');
@@ -403,7 +488,7 @@ function toolsTableBody(o) {
 function toolsApproachSteps(o) {
   return o.page.approachSteps
     .map(([title, text], i) => [
-      '          <li class="flex gap-5 rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">',
+      '          <li class="card flex gap-5">',
       `            <span class="text-2xl font-extrabold text-accent-text dark:text-amber-400" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`,
       `            <div><h3 class="text-lg font-semibold">${escapeHtml(title)}</h3><p class="mt-1 text-primary-700 dark:text-primary-200">${escapeHtml(text)}</p></div>`,
       '          </li>',
@@ -448,7 +533,7 @@ function sitemap(entries) {
     ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
     ...(counterpart
       ? [...LANGS, 'x-default'].map((l) => {
-          const href = SITE + counterpart[l === 'x-default' ? 'fr' : l];
+          const href = SITE + (l === 'x-default' ? counterpart['x-default'] ?? counterpart.fr : counterpart[l]);
           return `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`;
         })
       : []),
@@ -519,7 +604,7 @@ export async function buildSite({
 
   // Les dossiers du blogue sont entièrement générés : on les vide pour qu’aucun article retiré
   // ou repassé en brouillon ne reste en ligne.
-  for (const dir of Object.values(blogPaths)) await rm(path.join(outDir, dir), { recursive: true, force: true });
+  for (const dir of [...Object.values(blogPaths), LEGACY_BLOG]) await rm(path.join(outDir, dir), { recursive: true, force: true });
 
   const written = [];
   const sitemapEntries = [];
@@ -527,7 +612,11 @@ export async function buildSite({
     const vars = { ...content[page.lang], ...shared, ...layoutVars(page) };
     const bodyTemplate = typeof page.body === 'string' ? tpl[page.body] : page.body;
     const main = render(bodyTemplate.text, { ...vars, ...page.bodyVars }, bodyTemplate.source);
-    const html = render(tpl.layout.text, { ...vars, main }, tpl.layout.source);
+    // Bloc de contact en bas de page : titre et texte propres à la page (page.cta) ou ceux de la page Contact.
+    const contactBlock = page.cta === false
+      ? ''
+      : render(tpl.contactBlock.text, { ...vars, ctaTitle: page.cta?.title ?? vars.contactTitle, ctaBody: page.cta?.body ?? vars.contactBody }, tpl.contactBlock.source);
+    const html = render(tpl.layout.text, { ...vars, main, contactBlock }, tpl.layout.source);
     const file = path.join(outDir, page.url, 'index.html');
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, html);
@@ -542,6 +631,7 @@ export async function buildSite({
       ...content.fr,
       ...shared,
       ...layoutVars({ lang: 'fr', url: '/404.html', title: content.fr.notFoundMetaTitle, description: content.fr.notFoundBody, switchUrls: home.urls, noindex: true }),
+      contactBlock: '',
       // Textes des deux langues, préfixés : {{fr_notFoundTitle}}, {{en_notFoundTitle}}…
       main: render(tpl.notFound.text, Object.fromEntries(LANGS.flatMap((l) => [
         ...Object.entries(content[l]).map(([k, v]) => [`${l}_${k}`, v]),
@@ -566,10 +656,12 @@ export async function buildSite({
         title: t[page.title],
         description: t[page.description],
         lastmod,
-        counterpart: page.urls,
+        counterpart: page.xDefault ? { ...page.urls, 'x-default': page.xDefault } : page.urls,
         switchUrls: page.urls,
+        section: page.section,
+        cta: page.cta ? { title: t[page.cta.ctaTitle], body: t[page.cta.ctaBody] } : page.cta,
         body: { source: page.body[lang], text: await readFile(path.join(root, page.body[lang]), 'utf8') },
-        bodyVars: { heroTags: heroTags(t.heroTags) },
+        bodyVars: { heroTags: heroTags(t.heroTags), sentDomainList: sentDomainList(t.sentDomains) },
         jsonLd: structuredData({
           lang,
           url,
@@ -598,6 +690,8 @@ export async function buildSite({
         lastmod: compareLastmod,
         counterpart: urls,
         switchUrls: urls,
+        section: 'platform',
+        cta: { title: c.closingTitle, body: `${c.closingTagline} ${c.closingBody}` },
         body: 'comparatif',
         bodyVars: {
           cmpTitle: c.title,
@@ -614,12 +708,9 @@ export async function buildSite({
           cmpReplaceTitle: c.replaceTitle,
           cmpReplaceAnswer: c.replaceAnswer,
           cmpReplaceBody: c.replaceBody,
-          cmpClosingTitle: c.closingTitle,
-          cmpClosingTagline: c.closingTagline,
-          cmpClosingBody: c.closingBody,
           cmpLegal: c.legal,
           // La question « Faut-il remplacer… » a déjà sa propre section : seules les autres sont listées ici.
-          cmpFaq: compareFaq(c.faq),
+          cmpFaq: compareFaq(c.faq, lang),
         },
         jsonLd: structuredData({
           lang,
@@ -665,6 +756,8 @@ export async function buildSite({
       lastmod: toolsLastmod,
       counterpart: toolsUrls,
       switchUrls: toolsUrls,
+      section: 'platform',
+      cta: { title: p.ctaTitle, body: p.ctaBody },
       body: 'tools',
       bodyVars: {
         ...toolsVars,
@@ -845,6 +938,51 @@ export async function buildSite({
       }),
     });
   }
+
+  // Racine : choix de la langue (choix mémorisé, sinon langue du fureteur), anciennes ancres comprises.
+  {
+    const anchors = {};
+    for (const s of Object.values(sections)) {
+      if (!s.anchor) continue;
+      for (const l of LANGS) anchors[content[l][s.anchor]] = s.urls;
+    }
+    for (const l of LANGS) anchors[content[l].anchorSovereignty] = Object.fromEntries(LANGS.map((x) => [x, `${sections.platform.urls[x]}#${content[x].anchorSovereignty}`]));
+    anchors.produit = sections.platform.urls;
+    const t = content.fr;
+    const html = render(tpl.languageChoice.text, {
+      ...shared,
+      ogImage: t.ogImage,
+      ogImageAlt: t.ogImageAlt,
+      alternateLinks: [
+        ...LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE + home.urls[l]}">`),
+        `  <link rel="alternate" hreflang="x-default" href="${SITE}/">`,
+      ].join('\n'),
+      homeUrls: JSON.stringify(home.urls),
+      legacyAnchors: JSON.stringify(anchors),
+      frUrl: home.urls.fr,
+      enUrl: home.urls.en,
+      frMetaTitle: t.metaTitle,
+      frMetaDescription: t.metaDescription,
+    }, tpl.languageChoice.source);
+    await writeFile(path.join(outDir, 'index.html'), html);
+    log('✓ index.html (choix de la langue)');
+  }
+
+  // Anciennes adresses françaises (sans /fr/) : redirection vers la nouvelle adresse, jamais indexées.
+  const legacy = [
+    [privacy.urls.fr.replace(/^\/fr/, ''), privacy.urls.fr],
+    [sections.sententiae.urls.fr.replace(/^\/fr/, ''), sections.sententiae.urls.fr],
+    ...comparatifs.map((cmp) => [compareUrls(cmp).fr.replace(/^\/fr/, ''), compareUrls(cmp).fr]),
+    [toolsUrls.fr.replace(/^\/fr/, ''), toolsUrls.fr],
+    [LEGACY_BLOG, blogPaths.fr],
+    ...articles.filter((a) => a.lang === 'fr' && !a.draft).map((a) => [`${LEGACY_BLOG}${a.slug}/`, articlePath(a)]),
+  ];
+  for (const [from, to] of legacy) {
+    const file = path.join(outDir, from, 'index.html');
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, redirectPage(to));
+  }
+  log(`✓ ${legacy.length} redirection(s) d’anciennes adresses`);
 
   await writeFile(path.join(outDir, 'sitemap.xml'), sitemap(sitemapEntries));
   log('✓ sitemap.xml');

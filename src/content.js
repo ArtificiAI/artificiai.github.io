@@ -10,11 +10,11 @@ const ARGUMENTLY_URLS = {
   fr: 'https://platform.artifici.ai/fr-ca/argumently',
   en: 'https://platform.artifici.ai/en-ca/platform',
 };
+// Section du formulaire de demande de démonstration sur ces pages : les boutons « Demander une démonstration » y mènent directement.
+const DEMO_ANCHORS = { fr: '#demande', en: '#request' };
 
 const shared = {
   formUrl: FORM_URL,
-  // Sententiae : moteur d’intelligence argumentative d’Artifici, sur lequel repose la plateforme
-  sententiaeUrl: 'https://sententiae.ai/',
   linkedinUrl: 'https://www.linkedin.com/company/artifici',
   githubUrl: 'https://github.com/ArtificiAI',
 };
@@ -23,12 +23,15 @@ export default {
   fr: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.fr,
+    demoUrl: ARGUMENTLY_URLS.fr + DEMO_ANCHORS.fr,
+    // Sententiae : moteur d’intelligence argumentative d’Artifici (page du site; sententiae.ai y redirige).
+    sententiaeUrl: '/fr/sententiae/',
     metaTitle: 'Artifici | Intelligence collective, IA et aide à la décision',
     metaDescription:
       'Artifici développe des technologies d’IA qui aident les organisations à mobiliser leurs expertises, à rapprocher les points de vue et à décider de façon traçable.',
     ogLocale: 'fr_CA',
-    ogImage: 'https://artifici.ai/img/og-cover.jpg',
-    ogImageAlt: 'Artifici — Transformez vos conversations numériques en décisions éclairées.',
+    ogImage: 'https://artifici.ai/img/og-cover.jpg?v=2',
+    ogImageAlt: 'Artifici — Transformez l’intelligence collective de vos équipes en décisions éclairées.',
     // Données structurées (schema.org) : description de l’organisation et domaines d’expertise.
     orgDescription:
       'Entreprise technologique québécoise qui met l’intelligence artificielle au service de l’intelligence collective et de la décision : plateforme collaborative d’aide à la décision et services-conseil en IA.',
@@ -54,7 +57,7 @@ export default {
     navServices: 'Services',
     navTeam: 'L’équipe',
     navContact: 'Contact',
-    // Ancres des sections de l’accueil, dans la langue de la page.
+    // Anciennes ancres de l’accueil (une page par section désormais) : redirigées vers la page correspondante.
     anchorCompany: 'entreprise',
     anchorPlatform: 'plateforme',
     anchorServices: 'services',
@@ -65,7 +68,7 @@ export default {
     // Mots-clés au-dessus du titre (termes anglais conservés : ce sont ceux reconnus dans le domaine).
     heroTags: ['IA appliquée', 'NLP', 'Argument mining', 'Argument mapping', 'Aide à la décision'],
     heroTitleHtml:
-      'Transformez vos <span class="text-accent">conversations numériques</span> en décisions <span class="underline decoration-amber-500 decoration-4 underline-offset-8">éclairées</span>.',
+      'Transformez l’<span class="text-accent">intelligence collective</span> de vos équipes en décisions <span class="underline decoration-amber-500 decoration-4 underline-offset-8">éclairées</span>.',
     heroSubtitle:
       'Artifici aide les organisations à analyser leurs commentaires, leurs échanges et leurs données textuelles pour faire émerger les signaux utiles à la décision.',
     heroCtaPrimary: 'Découvrir la plateforme',
@@ -117,9 +120,93 @@ export default {
     sovereignty1: 'Hébergement au choix',
     sovereignty1d: 'Au Canada ou chez le fournisseur infonuagique de votre choix.',
     sovereignty2: 'Sans conservation des données',
-    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="${shared.sententiaeUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a> ne sont pas conservés (Zero Data Retention).`,
+    sovereignty2dHtml: `Forfait Entreprise dédié\u00a0: les contenus transmis à <a href="/fr/sententiae/" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a> ne sont pas conservés (Zero Data Retention).`,
     sovereignty3: 'La décision reste humaine',
     sovereignty3d: 'L’IA structure les contributions. Les personnes habilitées décident.',
+    // Page Sententiae (/fr/sententiae/) : contenu repris de sententiae.ai, qui redirige ici.
+    navSententiae: 'Sententiae',
+    sententiaeMetaTitle: 'Sententiae, moteur d’intelligence argumentative | Artifici',
+    sententiaeMetaDescription:
+      'Sententiae, le moteur d’intelligence argumentative d’Artifici : structurez le raisonnement humain au cœur de vos plateformes.',
+    sentEyebrow: 'Technologie',
+    sentTitle: 'Le moteur',
+    sentTitleHighlight: 'd’intelligence argumentative',
+    sentTitleAfter: 'd’Artifici',
+    sentLead:
+      'Sententiae transforme les contributions humaines en structures de raisonnement claires et exploitables, prêtes à éclairer la décision.',
+    sentIntro:
+      'Développé par Artifici, Sententiae est le moteur de notre plateforme collaborative d’aide à la décision. Il alimente aussi nos plateformes d’intelligence collective et d’orchestration humain-IA, ainsi que certaines solutions de nos partenaires.',
+    sentPartnerCta: 'Discuter d’un partenariat',
+    sentWhatTitle: 'Ce que fait Sententiae',
+    sentWhat1: 'Comprendre les échanges',
+    sentWhat1d:
+      'Sententiae analyse les discussions, commentaires, documents et contributions libres pour en extraire les idées, tensions et signaux de décision.',
+    sentWhat2: 'Structurer le raisonnement',
+    sentWhat2d:
+      'Le moteur convertit le langage naturel en représentations structurées et traçables, utiles pour comprendre les positions, comparer les options et conserver la mémoire des décisions.',
+    sentWhat3: 'Augmenter l’intelligence collective',
+    sentWhat3d:
+      'Sententiae aide les organisations à mieux capter, organiser et valoriser les contributions humaines dans leurs processus de décision.',
+    sentWhyTitle: 'Pourquoi Sententiae',
+    sentWhyQuote: 'Les outils d’IA génèrent du texte. Sententiae structure le raisonnement.',
+    sentWhyBody:
+      'Le moteur combine des modèles d’apprentissage machine spécialisés, développés par Artifici, et des modèles de langage pour produire une intelligence argumentative plus claire, plus explicable et plus réutilisable.',
+    sentDomainsTitle: 'Domaines d’application',
+    sentDomains: [
+      'Aide à la décision collaborative',
+      'Intelligence collective',
+      'Consultation et délibération',
+      'Gouvernance organisationnelle',
+      'Analyse de commentaires',
+      'Priorisation d’options',
+      'Mémoire décisionnelle',
+      'Orchestration humain-IA',
+    ],
+    sentTechTitle: 'Une technologie Artifici',
+    sentTechBody:
+      'Sententiae est une technologie propriétaire développée par Les Services en ligne Artifici inc., entreprise canadienne spécialisée en intelligence artificielle, orchestration IA, intelligence collective et systèmes d’aide à la décision.',
+    sentTechZdr:
+      'Avec le forfait Entreprise dédié de la plateforme collaborative d’aide à la décision, les contenus transmis à Sententiae ne sont pas conservés (Zero Data Retention).',
+    sentClosingTitle: 'Structurez le raisonnement humain au cœur de vos plateformes.',
+    sentClosingBody: 'Vous souhaitez intégrer Sententiae à vos plateformes ou explorer un partenariat ? Écrivez-nous.',
+
+    // Une page par entrée du menu : titre et description de la page, titre de l’en-tête (« highlight » = souligné orange).
+    companyMetaTitle: 'L’entreprise | Artifici',
+    companyMetaDescription:
+      'Artifici, entreprise technologique québécoise fondée en 2017 : IA, traitement du langage naturel et analyse argumentative au service de l’intelligence collective.',
+    companyHeroHtml: 'Une entreprise québécoise d’<span class="highlight">IA appliquée</span>, depuis 2017.',
+    companyTeamLink: 'Rencontrer l’équipe',
+    platformMetaTitle: 'Plateforme collaborative d’aide à la décision | Artifici',
+    platformMetaDescription:
+      'Structurez les options, suivez les objections et conservez l’historique des décisions avec la plateforme collaborative d’aide à la décision d’Artifici.',
+    platformHeroHtml: 'Une plateforme collaborative d’<span class="highlight">aide à la décision</span>.',
+    platformBenefitsTitle: 'Ce que la plateforme apporte',
+    platformEngineTitle: 'Propulsée par Sententiae',
+    platformEngineLink: 'Découvrir Sententiae',
+    platformCompareTitle: 'Comment se compare-t-elle ?',
+    servicesMetaTitle: 'Services-conseil en IA et NLP | Artifici',
+    servicesMetaDescription:
+      'Audit, prototypes, fine-tuning, MLOps et formation : Artifici accompagne vos équipes pour transformer vos données textuelles en enseignements exploitables.',
+    servicesHeroHtml: 'Services-conseil en <span class="highlight">IA et NLP</span>.',
+    servicesStepsTitle: 'De l’audit au déploiement',
+    teamMetaTitle: 'L’équipe | Artifici',
+    teamMetaDescription: 'Les trois cofondateurs d’Artifici, passionnés par l’intelligence artificielle, les données et l’entrepreneuriat.',
+    teamHeroHtml: 'Les personnes derrière <span class="highlight">Artifici</span>.',
+    teamFoundersTitle: 'Les cofondateurs',
+    contactMetaTitle: 'Nous contacter | Artifici',
+    contactMetaDescription:
+      'Demandez une démonstration de la plateforme collaborative d’aide à la décision ou écrivez-nous pour un projet de services-conseil en IA.',
+    contactHeroHtml: 'Parlons de votre <span class="highlight">projet</span>.',
+    contactDemoText: 'Voyez la plateforme à l’œuvre sur un sujet propre à votre organisation.',
+    contactQuestionText: 'Une question, un projet de services-conseil ou un partenariat ? Écrivez-nous.',
+    contactLinkedinText: 'Nos nouvelles, nos publications et nos occasions d’emploi.',
+    // Accueil : aperçu qui renvoie vers chaque page.
+    homeExploreTitle: 'Ce que nous faisons',
+    homePlatformTeaser: 'Structurez les options, suivez les objections et conservez l’historique de vos décisions.',
+    homeSententiaeTeaser: 'Le moteur d’intelligence argumentative qui transforme les contributions humaines en raisonnements clairs et traçables.',
+    homeServicesTeaser: 'De l’audit au déploiement, nous accompagnons vos équipes en IA et en traitement du langage naturel.',
+    homeCompanyLink: 'Découvrir l’entreprise',
+    learnMore: 'En savoir plus',
     // Pages comparatives (src/comparatifs.js)
     compareEyebrow: 'Comparatif',
     compareSeeTable: 'Voir le comparatif',
@@ -205,13 +292,14 @@ export default {
   en: {
     ...shared,
     argumentlyUrl: ARGUMENTLY_URLS.en,
-    sententiaeUrl: 'https://sententiae.ai/en/',
+    demoUrl: ARGUMENTLY_URLS.en + DEMO_ANCHORS.en,
+    sententiaeUrl: '/en/sententiae/',
     metaTitle: 'Artifici | Collective intelligence, AI and decision support',
     metaDescription:
       'Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.',
     ogLocale: 'en_CA',
-    ogImage: 'https://artifici.ai/img/og-cover-en.jpg',
-    ogImageAlt: 'Artifici — Turn digital conversations into better decisions.',
+    ogImage: 'https://artifici.ai/img/og-cover-en.jpg?v=2',
+    ogImageAlt: 'Artifici — Turn your teams’ collective intelligence into better decisions.',
     orgDescription:
       'Québec-based technology company putting artificial intelligence to work for collective intelligence and decision-making: a collaborative decision-support platform and AI consulting services.',
     knowsAbout: [
@@ -245,7 +333,7 @@ export default {
 
     heroTags: ['Applied AI', 'NLP', 'Argument mining', 'Argument mapping', 'Decision support'],
     heroTitleHtml:
-      'Turn <span class="text-accent">digital conversations</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.',
+      'Turn your teams’ <span class="text-accent">collective intelligence</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.',
     heroSubtitle:
       'Artifici helps organizations analyze comments, discussions and textual data to surface the signals that matter for decision-making.',
     heroCtaPrimary: 'Discover the platform',
@@ -294,9 +382,90 @@ export default {
     sovereignty1: 'Hosting of your choice',
     sovereignty1d: 'In Canada or with the cloud provider of your choice.',
     sovereignty2: 'No data retention',
-    sovereignty2dHtml: `Dedicated Enterprise plan: content sent to <a href="${shared.sententiaeUrl}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (opens in a new tab)</span></a> is not retained (Zero Data Retention).`,
+    sovereignty2dHtml: `Dedicated Enterprise plan: content sent to <a href="/en/sententiae/" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae</a> is not retained (Zero Data Retention).`,
     sovereignty3: 'Humans make the decision',
     sovereignty3d: 'AI structures the contributions. Authorized people decide.',
+    navSententiae: 'Sententiae',
+    sententiaeMetaTitle: 'Sententiae, argument intelligence engine | Artifici',
+    sententiaeMetaDescription:
+      'Sententiae, Artifici’s argument intelligence engine: put structured human reasoning at the core of your platforms.',
+    sentEyebrow: 'Technology',
+    sentTitle: 'Artifici’s',
+    sentTitleHighlight: 'argument intelligence',
+    sentTitleAfter: 'engine',
+    sentLead:
+      'Sententiae transforms human contributions into clear, actionable reasoning structures ready to inform decision-making.',
+    sentIntro:
+      'Developed by Artifici, Sententiae is the engine behind our collaborative decision-support platform. It also powers our collective intelligence and human-AI orchestration platforms, as well as selected partner solutions.',
+    sentPartnerCta: 'Discuss a partnership',
+    sentWhatTitle: 'What Sententiae does',
+    sentWhat1: 'Understand exchanges',
+    sentWhat1d:
+      'Sententiae analyzes discussions, comments, documents and free-form contributions to extract ideas, tensions and decision signals.',
+    sentWhat2: 'Structure reasoning',
+    sentWhat2d:
+      'The engine turns natural language into traceable structured representations to understand positions, compare options and preserve decision memory.',
+    sentWhat3: 'Boost collective intelligence',
+    sentWhat3d:
+      'Sententiae helps organizations better capture, organize and leverage human contributions in decision-making processes.',
+    sentWhyTitle: 'Why Sententiae',
+    sentWhyQuote: 'AI tools generate text. Sententiae structures reasoning.',
+    sentWhyBody:
+      'The engine combines specialized machine learning models developed by Artifici with language models to deliver argument intelligence that is clearer, more explainable and more reusable.',
+    sentDomainsTitle: 'Application domains',
+    sentDomains: [
+      'Collaborative decision support',
+      'Collective intelligence',
+      'Consultation and deliberation',
+      'Organizational governance',
+      'Comment analysis',
+      'Option prioritization',
+      'Decision memory',
+      'Human-AI orchestration',
+    ],
+    sentTechTitle: 'An Artifici technology',
+    sentTechBody:
+      'Sententiae is a proprietary technology developed by Artifici Online Services inc., a Canadian company specialized in artificial intelligence, AI orchestration, collective intelligence and decision support systems.',
+    sentTechZdr:
+      'With the dedicated Enterprise plan of the collaborative decision-support platform, content sent to Sententiae is not retained (Zero Data Retention).',
+    sentClosingTitle: 'Put structured human reasoning at the core of your platforms.',
+    sentClosingBody: 'Want to integrate Sententiae into your platforms or explore a partnership? Write to us.',
+
+    companyMetaTitle: 'Company | Artifici',
+    companyMetaDescription:
+      'Artifici, a Québec-based technology company founded in 2017: AI, natural language processing and argument analysis for collective intelligence.',
+    companyHeroHtml: 'A Québec-based <span class="highlight">applied AI</span> company since 2017.',
+    companyTeamLink: 'Meet the team',
+    platformMetaTitle: 'Collaborative decision-support platform | Artifici',
+    platformMetaDescription:
+      'Structure options, track objections and preserve decision history with Artifici’s collaborative decision-support platform.',
+    platformHeroHtml: 'A collaborative <span class="highlight">decision-support</span> platform.',
+    platformBenefitsTitle: 'What the platform delivers',
+    platformEngineTitle: 'Powered by Sententiae',
+    platformEngineLink: 'Discover Sententiae',
+    platformCompareTitle: 'How does it compare?',
+    servicesMetaTitle: 'AI and NLP consulting | Artifici',
+    servicesMetaDescription:
+      'Audit, prototypes, fine-tuning, MLOps and training: Artifici helps your teams turn textual data into actionable insights.',
+    servicesHeroHtml: '<span class="highlight">AI and NLP</span> consulting.',
+    servicesStepsTitle: 'From audit to deployment',
+    teamMetaTitle: 'Team | Artifici',
+    teamMetaDescription: 'Artifici’s three co-founders, passionate about artificial intelligence, data and entrepreneurship.',
+    teamHeroHtml: 'The people behind <span class="highlight">Artifici</span>.',
+    teamFoundersTitle: 'Co-founders',
+    contactMetaTitle: 'Contact us | Artifici',
+    contactMetaDescription:
+      'Request a demo of the collaborative decision-support platform or write to us about an AI consulting project.',
+    contactHeroHtml: 'Let’s talk about your <span class="highlight">project</span>.',
+    contactDemoText: 'See the platform at work on a topic specific to your organization.',
+    contactQuestionText: 'A question, a consulting project or a partnership? Write to us.',
+    contactLinkedinText: 'Our news, publications and job openings.',
+    homeExploreTitle: 'What we do',
+    homePlatformTeaser: 'Structure options, track objections and preserve the history of your decisions.',
+    homeSententiaeTeaser: 'The argument intelligence engine that turns human contributions into clear, traceable reasoning.',
+    homeServicesTeaser: 'From audit to deployment, we support your teams in AI and natural language processing.',
+    homeCompanyLink: 'Discover the company',
+    learnMore: 'Learn more',
     compareEyebrow: 'Comparison',
     compareSeeTable: 'See the comparison',
     compareCriterion: 'Criterion',

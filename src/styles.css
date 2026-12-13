@@ -62,6 +62,65 @@
     @apply btn border border-primary-300 text-primary-800 hover:bg-white dark:border-primary-600 dark:text-primary-50 dark:hover:bg-primary-800;
   }
 
+  /* Boutons sur fond sombre (bloc de contact). */
+  .btn-on-dark {
+    @apply btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300;
+  }
+
+  .btn-on-dark-secondary {
+    @apply btn border border-primary-600 text-white hover:bg-primary-800;
+  }
+
+  /* En-tête de page, commun à toutes les pages : dégradé et halo orange de l’accueil, texte aligné à gauche. */
+  .hero {
+    @apply relative isolate overflow-hidden bg-gradient-to-b from-primary-50 to-white dark:from-primary-800 dark:to-primary-900;
+  }
+
+  .hero-glow {
+    @apply absolute -right-32 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-200/40 blur-3xl dark:bg-primary-400/15;
+  }
+
+  .hero-inner {
+    @apply mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-200;
+  }
+
+  .page-title {
+    @apply max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-primary-800 dark:text-primary-50 sm:text-5xl;
+  }
+
+  .page-title .highlight {
+    @apply underline decoration-amber-500 decoration-4 underline-offset-8;
+  }
+
+  .hero-lead {
+    @apply max-w-2xl text-lg leading-relaxed text-primary-700 dark:text-primary-200 md:text-xl;
+  }
+
+  /* Sections : blanches ou en bande bleu pâle, en alternance. */
+  .section {
+    @apply mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8;
+  }
+
+  .band {
+    @apply bg-primary-50 dark:bg-primary-800;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700;
+  }
+
+  .card-text {
+    @apply mt-2 text-primary-600 dark:text-primary-300;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white;
+  }
+
   .section-title {
     @apply text-3xl font-bold tracking-tight md:text-4xl;
   }

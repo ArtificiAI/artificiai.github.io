@@ -466,8 +466,8 @@ All rights reserved.
 
 ## Développement du site / Site development
 
-Les pages (`index.html`, `en/`, `confidentialite/`, `plateforme/`, `blogue/`, `404.html`), `assets/`, `sitemap.xml` et les flux RSS sont **générés** : ne pas les modifier directement.
-The pages (`index.html`, `en/`, `confidentialite/`, `plateforme/`, `blogue/`, `404.html`), `assets/`, `sitemap.xml` and RSS feeds are **generated** — do not edit them directly.
+Les pages (`index.html` — choix de la langue —, `fr/`, `en/`, `404.html`), les redirections des anciennes adresses (`confidentialite/`, `plateforme/`, `sententiae/`, `blogue/`), `assets/`, `sitemap.xml` et les flux RSS sont **générés** : ne pas les modifier directement.
+The pages (`index.html` — language choice —, `fr/`, `en/`, `404.html`), the redirects from former addresses (`confidentialite/`, `plateforme/`, `sententiae/`, `blogue/`), `assets/`, `sitemap.xml` and RSS feeds are **generated** — do not edit them directly.
 
 - `src/layout.html` — en-tête, pied de page et `<head>` communs / shared header, footer and `<head>`
 - `src/pages/`, `src/partials/` — contenu des pages et du blogue / page and blog templates

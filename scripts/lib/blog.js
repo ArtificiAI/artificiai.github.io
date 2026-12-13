@@ -8,7 +8,7 @@ import { authors, categories } from '../../src/blog-config.js';
 import { escapeHtml } from './template.js';
 
 export const LANGS = ['fr', 'en'];
-export const blogPaths = { fr: '/blogue/', en: '/en/blog/' };
+export const blogPaths = { fr: '/fr/blogue/', en: '/en/blog/' };
 export const articlePath = (article) => `${blogPaths[article.lang]}${article.slug}/`;
 
 const REQUIRED = ['titre', 'description', 'date', 'auteur', 'categorie', 'statut', 'slug'];

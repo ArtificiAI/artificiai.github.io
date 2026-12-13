@@ -8,7 +8,7 @@
   <title>Artifici | Collective intelligence, AI and decision support</title>
   <meta name="description" content="Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.">
   <link rel="canonical" href="https://artifici.ai/en/">
-  <link rel="alternate" hreflang="fr" href="https://artifici.ai/">
+  <link rel="alternate" hreflang="fr" href="https://artifici.ai/fr/">
   <link rel="alternate" hreflang="en" href="https://artifici.ai/en/">
   <link rel="alternate" hreflang="x-default" href="https://artifici.ai/">
   <meta property="og:locale:alternate" content="fr_CA">
@@ -20,12 +20,12 @@
   <meta property="og:description" content="Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.">
   <meta property="og:url" content="https://artifici.ai/en/">
   <meta property="og:site_name" content="Artifici.ai">
-  <meta property="og:image" content="https://artifici.ai/img/og-cover-en.jpg">
+  <meta property="og:image" content="https://artifici.ai/img/og-cover-en.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Artifici — Turn digital conversations into better decisions.">
-  <meta name="twitter:image" content="https://artifici.ai/img/og-cover-en.jpg">
-  <meta name="twitter:image:alt" content="Artifici — Turn digital conversations into better decisions.">
+  <meta property="og:image:alt" content="Artifici — Turn your teams’ collective intelligence into better decisions.">
+  <meta name="twitter:image" content="https://artifici.ai/img/og-cover-en.jpg?v=2">
+  <meta name="twitter:image:alt" content="Artifici — Turn your teams’ collective intelligence into better decisions.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Artifici | Collective intelligence, AI and decision support">
   <meta name="twitter:description" content="Artifici develops AI technologies that help organizations draw on their expertise, bring viewpoints together and make traceable decisions.">
@@ -40,17 +40,20 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <script>
-    // Thème et langue choisis lors d’une visite précédente, appliqués avant l’affichage.
+    // Thème et langue, appliqués avant l’affichage.
     (function () {
       try {
+        // Thème : celui du système (clair ou sombre) par défaut, sauf choix explicite avec le bouton.
         var root = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        var stored = localStorage.theme;
+        if (stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
           root.classList.add('dark');
         }
-        // Seul un choix explicite de l’anglais redirige (les anciennes versions du site enregistraient « fr » par défaut),
-        // et seulement vers un vrai équivalent anglais de la page.
-        var en = '';
-        if (en && root.lang === 'fr' && localStorage.lang === 'en') location.replace(en + location.hash);
+        // Langue : si le visiteur a choisi l’autre langue avec le sélecteur FR/EN, on l’y envoie,
+        // seulement vers un vrai équivalent de la page. (« lang = en » : choix enregistré par l’ancienne version du site.)
+        var pages = {"fr":"/fr/","en":"/en/"};
+        var choice = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : '');
+        if (choice && choice !== root.lang && pages[choice]) location.replace(pages[choice] + location.hash);
       } catch (e) {}
     })();
   </script>
@@ -88,7 +91,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FHT9F05X4"></script>
 
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=73da616f31">
+  <link rel="stylesheet" href="/assets/site.css?v=069f47658e">
 
   <script type="application/ld+json">
 {
@@ -212,15 +215,18 @@
         "@id": "https://artifici.ai/#organization"
       },
       "isBasedOn": {
-        "@id": "https://sententiae.ai/#sententiae"
+        "@id": "https://artifici.ai/#sententiae"
       }
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://sententiae.ai/#sententiae",
+      "@id": "https://artifici.ai/#sententiae",
       "name": "Sententiae",
       "description": "Artifici’s argument intelligence engine: it combines specialized machine learning models with language models to turn human contributions into clear, traceable reasoning structures.",
-      "url": "https://sententiae.ai/en/",
+      "url": "https://artifici.ai/en/sententiae/",
+      "sameAs": [
+        "https://sententiae.ai/"
+      ],
       "applicationCategory": "BusinessApplication",
       "creator": {
         "@id": "https://artifici.ai/#organization"
@@ -272,19 +278,19 @@
 
       <nav aria-label="Main navigation" class="hidden md:block">
         <ul class="flex gap-6 text-sm font-medium lg:gap-7">
-          <li><a href="#company" class="hover:text-primary-500 dark:hover:text-primary-200">Company</a></li>
-          <li><a href="#platform" class="hover:text-primary-500 dark:hover:text-primary-200">Platform</a></li>
-          <li><a href="#services" class="hover:text-primary-500 dark:hover:text-primary-200">Services</a></li>
-          <li><a href="#team" class="hover:text-primary-500 dark:hover:text-primary-200">Team</a></li>
-          
-          <li><a href="#contact" class="hover:text-primary-500 dark:hover:text-primary-200">Contact</a></li>
+          <li><a href="/en/company/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Company</a></li>
+          <li><a href="/en/platform/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Platform</a></li>
+          <li><a href="/en/sententiae/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
+          <li><a href="/en/services/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Services</a></li>
+          <li><a href="/en/team/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Team</a></li>
+          <li><a href="/en/contact/" aria-current="false" class="hover:text-primary-500 aria-[current=page]:text-primary-500 dark:hover:text-primary-200 dark:aria-[current=page]:text-amber-400">Contact</a></li>
         </ul>
       </nav>
 
       <div class="flex items-center gap-1 sm:gap-3">
         <nav aria-label="Language"
           class="inline-flex rounded-lg border border-primary-200 p-1 text-xs font-medium dark:border-primary-700 sm:text-sm">
-          <a href="/" lang="fr" hreflang="fr" data-lang="fr" aria-current="false"
+          <a href="/fr/" lang="fr" hreflang="fr" data-lang="fr" aria-current="false"
             class="rounded-md px-2 py-1 hover:bg-primary-50 aria-[current=page]:bg-primary-500 aria-[current=page]:text-white dark:hover:bg-primary-800 dark:aria-[current=page]:bg-primary-500">
             <span class="sr-only">Français</span><span aria-hidden="true">FR</span>
           </a>
@@ -325,27 +331,23 @@
     <nav id="mobile-menu" aria-label="Menu"
       class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
       <ul class="text-base font-medium">
-        <li><a href="#company" class="block py-2.5">Company</a></li>
-        <li><a href="#platform" class="block py-2.5">Platform</a></li>
-        <li><a href="#services" class="block py-2.5">Services</a></li>
-        <li><a href="#team" class="block py-2.5">Team</a></li>
-        
-        <li><a href="#contact" class="block py-2.5">Contact</a></li>
+        <li><a href="/en/company/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Company</a></li>
+        <li><a href="/en/platform/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Platform</a></li>
+        <li><a href="/en/sententiae/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Sententiae</a></li>
+        <li><a href="/en/services/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Services</a></li>
+        <li><a href="/en/team/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Team</a></li>
+        <li><a href="/en/contact/" aria-current="false" class="block py-2.5 aria-[current=page]:text-primary-500 dark:aria-[current=page]:text-amber-400">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenu">
-    <section
-      class="relative isolate overflow-hidden bg-gradient-to-b from-primary-50 to-white dark:from-primary-800 dark:to-primary-900">
-      <div aria-hidden="true"
-        class="absolute -right-32 -top-40 -z-10 h-[28rem] w-[28rem] rounded-full bg-amber-200/40 blur-3xl dark:bg-primary-400/15">
-      </div>
+    <section class="hero">
+      <div aria-hidden="true" class="hero-glow"></div>
       <div
         class="mx-auto grid max-w-6xl items-center gap-14 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
         <div>
-          <ul
-            class="flex flex-wrap gap-x-2 gap-y-1 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-200">
+          <ul class="eyebrow flex flex-wrap gap-x-2 gap-y-1">
             <li class="inline-flex items-center gap-2">Applied AI<span aria-hidden="true">·</span></li>
             <li class="inline-flex items-center gap-2">NLP<span aria-hidden="true">·</span></li>
             <li class="inline-flex items-center gap-2">Argument mining<span aria-hidden="true">·</span></li>
@@ -354,7 +356,7 @@
           </ul>
           <h1
             class="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-primary-800 dark:text-primary-50 sm:text-5xl xl:text-6xl">
-            Turn <span class="text-accent">digital conversations</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.</h1>
+            Turn your teams’ <span class="text-accent">collective intelligence</span> into <span class="underline decoration-amber-500 decoration-4 underline-offset-8">better decisions</span>.</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-primary-700 dark:text-primary-200 md:text-xl">
             Artifici helps organizations analyze comments, discussions and textual data to surface the signals that matter for decision-making.</p>
           <div class="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -365,7 +367,7 @@
               </svg>
               <span class="sr-only">(opens in a new tab)</span>
             </a>
-            <a href="#contact" class="btn-secondary">Discuss your project</a>
+            <a href="/en/contact/" class="btn-secondary">Discuss your project</a>
           </div>
         </div>
 
@@ -412,192 +414,48 @@
       </div>
     </section>
 
-    <section id="company" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="section-title">Company</h2>
-          <p class="lead mt-6 max-w-xl">Artifici is a technology company based in Québec. It puts artificial intelligence, natural language processing and argument analysis to work for collective intelligence and organizational decision-making.</p>
-        </div>
-        <div>
-          <h3 class="text-xl font-bold">Why Artifici?</h3>
-          <ul class="mt-6 divide-y divide-primary-100 border-y border-primary-100 dark:divide-primary-800 dark:border-primary-800">
-            <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
-              <div>
-                <h4 class="text-lg font-semibold">Beyond sentiment analysis</h4>
-                <p class="mt-1 text-primary-600 dark:text-primary-300">Argument analysis brings out positions, reservations and conditions, not just tone.</p>
-              </div>
-            </li>
-            <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
-              <div>
-                <h4 class="text-lg font-semibold">Better-informed decisions</h4>
-                <p class="mt-1 text-primary-600 dark:text-primary-300">Clear dashboards and option prioritization based on observed evidence.</p>
-              </div>
-            </li>
-            <li class="flex gap-5 py-6">
-              <span aria-hidden="true" class="mt-3 h-0.5 w-5 shrink-0 rounded-full bg-accent"></span>
-              <div>
-                <h4 class="text-lg font-semibold">Deployment aligned with organizational realities</h4>
-                <p class="mt-1 text-primary-600 dark:text-primary-300">Pragmatic methods aligned with your processes, teams and constraints.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
 
-      <figure class="mt-16 rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:mt-20 md:py-12">
-        <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">Our mission</p>
-        <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">Bringing forward what people have in common.</blockquote>
-        <figcaption class="mt-5 max-w-3xl text-lg leading-relaxed text-primary-100">Since 2017, Artifici has explored how artificial intelligence can help people better understand each other’s viewpoints and make the most of collective intelligence. We believe differences of opinion are an asset when they can be understood, examined and put into perspective. Our ambition: help organizations draw on that asset at scale.</figcaption>
-      </figure>
-    </section>
 
-    <section id="platform" class="bg-primary-50 dark:bg-primary-800">
-      <span id="produit" aria-hidden="true"></span><!-- ancienne ancre, gardée pour les liens existants -->
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-2xl">
-            <h2 class="section-title">Our platform</h2>
-            <p class="lead mt-5">A collaborative decision-support platform designed to leverage collective intelligence, structure options, track objections and preserve decision history. It natively integrates argument mining and argument mapping, and digital sovereignty has been part of its design from the start.</p>
-            <p class="mt-4 text-primary-700 dark:text-primary-200">
-              Powered by <a href="https://sententiae.ai/en/" target="_blank" rel="noopener noreferrer"
-                class="font-semibold text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (opens in a new tab)</span></a>, Artifici’s argument intelligence engine. It combines specialized machine learning models developed by Artifici with language models, for a stable analysis that stays linked to its source passages and is validated by the people concerned.
-            </p>
-            <p class="mt-3">
-              <a href="/en/platform/vs-microsoft-365/"
-                class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">Compare with Microsoft 365 + Copilot<span aria-hidden="true">→</span></a>
-            </p>
-            <p class="mt-3"><a href="/en/platform/decision-tools-comparison/" class="inline-flex items-center gap-1 font-medium text-primary-600 underline decoration-primary-200 underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:decoration-primary-500 dark:hover:text-white">Compare with Kialo, Loomio, Pol.is, Decidim and Consider.it<span aria-hidden="true">→</span></a></p>
-          </div>
-          <a href="https://platform.artifici.ai/en-ca/platform" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0 self-start lg:self-auto">
-            Discover the platform
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
-            </svg>
-            <span class="sr-only">(opens in a new tab)</span>
-          </a>
-        </div>
-
-        <div
-          class="mt-12 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700 md:grid-cols-3">
-          <div class="p-7 lg:p-8">
-            <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">Improved decision performance</h3>
-            <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Higher decision quality and efficiency</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Reduced meeting time</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Continuous decision follow-up</li>
-            </ul>
-          </div>
-          <div class="border-t border-primary-100 p-7 dark:border-primary-700 md:border-l md:border-t-0 lg:p-8">
-            <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">Collective intelligence made visible</h3>
-            <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Highlight your teams’ collaborative intelligence</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Consistency across decision levels</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Transparent decision process</li>
-            </ul>
-          </div>
-          <div class="border-t border-primary-100 p-7 dark:border-primary-700 md:border-l md:border-t-0 lg:p-8">
-            <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">Traceable and documented decisions</h3>
-            <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Decision traceability</li>
-              <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>Decision history preserved</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sovereignty" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 md:pt-28 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="section-title">Security and digital sovereignty</h2>
-        <p class="lead mt-6">Designed for digital sovereignty from the start.</p>
-      </div>
+    <section class="section">
+      <h2 class="section-title">What we do</h2>
       <ul class="mt-12 grid gap-6 md:grid-cols-3">
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <h3 class="text-lg font-semibold">Hosting of your choice</h3>
-            <p class="mt-2 text-primary-600 dark:text-primary-300">In Canada or with the cloud provider of your choice.</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <h3 class="text-lg font-semibold">No data retention</h3>
-            <p class="mt-2 text-primary-600 dark:text-primary-300">Dedicated Enterprise plan: content sent to <a href="https://sententiae.ai/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary-600 underline decoration-amber-500 underline-offset-4 hover:text-primary-500 dark:text-amber-400 dark:hover:text-amber-300">Sententiae<span class="sr-only"> (opens in a new tab)</span></a> is not retained (Zero Data Retention).</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <h3 class="text-lg font-semibold">Humans make the decision</h3>
-            <p class="mt-2 text-primary-600 dark:text-primary-300">AI structures the contributions. Authorized people decide.</p>
-          </li>
+        <li class="card relative flex flex-col transition hover:ring-primary-300 dark:hover:ring-primary-500">
+          <h3 class="text-xl font-bold"><a href="/en/platform/" class="after:absolute after:inset-0 after:rounded-2xl">Our platform</a></h3>
+          <p class="card-text flex-1">Structure options, track objections and preserve the history of your decisions.</p>
+          <p aria-hidden="true" class="mt-5 font-medium text-primary-600 dark:text-primary-100">Learn more →</p>
+        </li>
+        <li class="card relative flex flex-col transition hover:ring-primary-300 dark:hover:ring-primary-500">
+          <h3 class="text-xl font-bold"><a href="/en/sententiae/" class="after:absolute after:inset-0 after:rounded-2xl">Sententiae</a></h3>
+          <p class="card-text flex-1">The argument intelligence engine that turns human contributions into clear, traceable reasoning.</p>
+          <p aria-hidden="true" class="mt-5 font-medium text-primary-600 dark:text-primary-100">Learn more →</p>
+        </li>
+        <li class="card relative flex flex-col transition hover:ring-primary-300 dark:hover:ring-primary-500">
+          <h3 class="text-xl font-bold"><a href="/en/services/" class="after:absolute after:inset-0 after:rounded-2xl">AI and NLP consulting</a></h3>
+          <p class="card-text flex-1">From audit to deployment, we support your teams in AI and natural language processing.</p>
+          <p aria-hidden="true" class="mt-5 font-medium text-primary-600 dark:text-primary-100">Learn more →</p>
+        </li>
       </ul>
     </section>
 
-    <section id="services" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-      <div class="max-w-2xl">
-        <h2 class="section-title">AI and NLP consulting</h2>
-        <p class="lead mt-6">From audit to deployment, we help teams transform comments, discussions and textual data into actionable insights.</p>
-      </div>
-      <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-        <li
-          class="relative lg:after:absolute lg:after:-right-8 lg:after:left-14 lg:after:top-5 lg:after:h-px lg:after:bg-primary-200 dark:lg:after:bg-primary-700">
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">1</span>
-          <h3 class="mt-5 text-lg font-semibold">Audit and diagnosis</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">Assessment of your data, workflows and high-priority opportunities.</p>
-        </li>
-        <li
-          class="relative lg:after:absolute lg:after:-right-8 lg:after:left-14 lg:after:top-5 lg:after:h-px lg:after:bg-primary-200 dark:lg:after:bg-primary-700">
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">2</span>
-          <h3 class="mt-5 text-lg font-semibold">Rapid prototypes</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">Fast validation of high-impact business use cases.</p>
-        </li>
-        <li
-          class="relative lg:after:absolute lg:after:-right-8 lg:after:left-14 lg:after:top-5 lg:after:h-px lg:after:bg-primary-200 dark:lg:after:bg-primary-700">
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">3</span>
-          <h3 class="mt-5 text-lg font-semibold">Fine-tuning and MLOps</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">Model adaptation, industrialization and secure deployment.</p>
-        </li>
-        <li>
-          <span aria-hidden="true"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-500 font-semibold text-white">4</span>
-          <h3 class="mt-5 text-lg font-semibold">Training and knowledge transfer</h3>
-          <p class="mt-2 text-primary-600 dark:text-primary-300">Practical enablement for technical and business teams.</p>
-        </li>
-      </ol>
-      <div class="mt-14">
-        <a href="#contact" class="btn-primary">Discuss your project</a>
-      </div>
-    </section>
-
-    <section id="team" class="bg-primary-50 dark:bg-primary-800">
-      <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div class="max-w-2xl">
-          <h2 class="section-title">Team</h2>
-          <p class="lead mt-6">Three co-founders passionate about artificial intelligence, data and entrepreneurship lead Artifici’s vision.</p>
+    <section class="band">
+      <div class="section grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="section-title">Company</h2>
+          <p class="lead mt-6 max-w-xl">Artifici is a technology company based in Québec. It puts artificial intelligence, natural language processing and argument analysis to work for collective intelligence and organizational decision-making.</p>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/en/company/" class="text-link">Discover the company<span aria-hidden="true">→</span></a>
+            <a href="/en/team/" class="text-link">Meet the team<span aria-hidden="true">→</span></a>
+          </p>
         </div>
-
-        <ul class="mt-12 grid gap-6 sm:grid-cols-3">
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <p class="text-lg font-bold">Francis Couture</p>
-            <p class="mt-1 text-primary-600 dark:text-primary-300">Co-founder, CEO</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <p class="text-lg font-bold">Mikaël Gélinas, M. Sc.</p>
-            <p class="mt-1 text-primary-600 dark:text-primary-300">Co-founder, Data Scientist</p>
-          </li>
-          <li class="rounded-2xl bg-white p-6 ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700">
-            <p class="text-lg font-bold">Olivier Bloch, M. Sc.</p>
-            <p class="mt-1 text-primary-600 dark:text-primary-300">Co-founder, Data Scientist</p>
-          </li>
-        </ul>
-
-        <p class="mt-8 text-primary-700 dark:text-primary-200">Interested in joining the team?
-          <a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer"
-            class="font-medium text-primary-600 underline underline-offset-4 hover:text-primary-500 dark:text-primary-100 dark:hover:text-white">Follow our openings on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <figure class="rounded-2xl bg-primary-900 px-6 py-10 text-white dark:bg-primary-950 sm:px-10 md:py-12">
+          <p class="text-sm font-semibold uppercase tracking-wider text-amber-400">Our mission</p>
+          <blockquote class="mt-4 text-2xl font-bold leading-snug tracking-tight md:text-3xl">Bringing forward what people have in common.</blockquote>
+        </figure>
       </div>
     </section>
 
-    <section id="contact" class="bg-primary-900 text-white dark:bg-primary-950">
+    <!-- Bloc de contact : fin de chaque page (sauf Contact et 404). Titre et texte propres à la page au besoin. -->
+    <section class="bg-primary-900 text-white dark:bg-primary-950">
       <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8">
         <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
           <div class="max-w-2xl">
@@ -607,28 +465,22 @@
               <a href="/en/privacy/" class="underline underline-offset-2 hover:text-white">privacy policy</a>.</p>
           </div>
           <div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-            <a href="https://platform.artifici.ai/en-ca/platform" target="_blank" rel="noopener noreferrer"
-              class="btn bg-amber-400 text-primary-900 shadow-lg shadow-black/20 hover:bg-amber-300">
+            <a href="https://platform.artifici.ai/en-ca/platform#request" target="_blank" rel="noopener noreferrer" class="btn-on-dark">
               Request a demo
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
               </svg>
               <span class="sr-only">(opens in a new tab)</span>
             </a>
-            <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u" target="_blank" rel="noopener noreferrer"
-              class="btn border border-primary-600 text-white hover:bg-primary-800">
+            <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=WnCDb8h7N0iDQf3lxLt-ZJmnwjJlQ-FKgwnmMO-pVm9UREtBUklOVjJONjFDWlQxVjNURUZFWDVPTS4u" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
               Ask a question
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
               </svg>
               <span class="sr-only">(opens in a new tab)</span>
             </a>
-            <a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer"
-              class="btn border border-primary-600 text-white hover:bg-primary-800">
-              Follow us on LinkedIn
-              <span class="sr-only">(opens in a new tab)</span>
+            <a href="https://www.linkedin.com/company/artifici" target="_blank" rel="noopener noreferrer" class="btn-on-dark-secondary">
+              Follow us on LinkedIn<span class="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -648,21 +500,21 @@
       <nav aria-label="Navigation">
         <h2 class="font-semibold">Navigation</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="#company" class="hover:text-primary-500 dark:hover:text-white">Company</a></li>
-          <li><a href="#platform" class="hover:text-primary-500 dark:hover:text-white">Platform</a></li>
+          <li><a href="/en/company/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Company</a></li>
+          <li><a href="/en/platform/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Platform</a></li>
           <li><a href="/en/platform/vs-microsoft-365/" class="hover:text-primary-500 dark:hover:text-white">Platform vs Microsoft 365</a></li>
           <li><a href="/en/platform/decision-tools-comparison/" class="hover:text-primary-500 dark:hover:text-white">Decision tools comparison</a></li>
-          <li><a href="#services" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
-          <li><a href="#team" class="hover:text-primary-500 dark:hover:text-white">Team</a></li>
-          
-          <li><a href="#contact" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
+          <li><a href="/en/sententiae/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
+          <li><a href="/en/services/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Services</a></li>
+          <li><a href="/en/team/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Team</a></li>
+          <li><a href="/en/contact/" aria-current="false" class="hover:text-primary-500 dark:hover:text-white">Contact</a></li>
         </ul>
       </nav>
       <nav aria-label="Products">
         <h2 class="font-semibold">Products</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="https://platform.artifici.ai/en-ca/platform" class="hover:text-primary-500 dark:hover:text-white">Collaborative decision-support platform</a></li>
-          <li><a href="https://sententiae.ai/en/" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
+          <li><a href="/en/platform/" class="hover:text-primary-500 dark:hover:text-white">Collaborative decision-support platform</a></li>
+          <li><a href="/en/sententiae/" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
       <div>
@@ -689,12 +541,30 @@
     (function () {
       var root = document.documentElement;
 
+      // Anciennes ancres de l’accueil (#entreprise, #contact…) : chaque section a maintenant sa page.
+      var legacy = {"company":"/en/company/","platform":"/en/platform/","services":"/en/services/","team":"/en/team/","contact":"/en/contact/","sovereignty":"/en/platform/#sovereignty"};
+      var legacyTarget = legacy[location.hash.slice(1)];
+      if (legacyTarget) location.replace(legacyTarget);
+
+      // Thème : suit le système (y compris s’il change pendant la visite) tant que le visiteur n’a rien choisi.
+      // Un choix identique au thème du système est oublié : le site suit de nouveau le système.
       var themeButton = document.getElementById('theme-toggle');
+      var systemDark = matchMedia('(prefers-color-scheme: dark)');
       function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }
+      function storedTheme() { try { return localStorage.theme; } catch (e) { return null; } }
       syncTheme();
       themeButton.addEventListener('click', function () {
-        root.classList.toggle('dark');
-        try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch (e) {}
+        var dark = root.classList.toggle('dark');
+        try {
+          if (dark === systemDark.matches) localStorage.removeItem('theme');
+          else localStorage.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+        syncTheme();
+      });
+      systemDark.addEventListener('change', function (event) {
+        var stored = storedTheme();
+        if (stored === 'dark' || stored === 'light') return;
+        root.classList.toggle('dark', event.matches);
         syncTheme();
       });
 
@@ -719,7 +589,7 @@
 
       document.querySelectorAll('[data-lang]').forEach(function (link) {
         link.addEventListener('click', function () {
-          try { localStorage.lang = link.getAttribute('data-lang'); } catch (e) {}
+          try { localStorage.langChoice = link.getAttribute('data-lang'); localStorage.removeItem('lang'); } catch (e) {}
         });
       });
 

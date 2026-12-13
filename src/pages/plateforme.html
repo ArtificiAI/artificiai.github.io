@@ -1,0 +1,90 @@
+    <!-- Page Plateforme : textes dans src/content.js (platform*, product*, benefit*, sovereignty*). -->
+    <section class="hero">
+      <div aria-hidden="true" class="hero-glow"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">{{navProduct}}</p>
+        <h1 class="page-title mt-4">{{{platformHeroHtml}}}</h1>
+        <p class="hero-lead mt-6">{{productBody}}</p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a href="{{argumentlyUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            {{productCta}}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">{{newTab}}</span>
+          </a>
+          <a href="{{contactUrl}}" class="btn-secondary">{{heroCtaSecondary}}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">{{platformBenefitsTitle}}</h2>
+      <div
+        class="mt-12 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary-100 dark:bg-primary-900 dark:ring-primary-700 md:grid-cols-3">
+        <div class="p-7 lg:p-8">
+          <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">{{benefit1}}</h3>
+          <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit1a}}</li>
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit1b}}</li>
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit1c}}</li>
+          </ul>
+        </div>
+        <div class="border-t border-primary-100 p-7 dark:border-primary-700 md:border-l md:border-t-0 lg:p-8">
+          <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">{{benefit2}}</h3>
+          <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit2a}}</li>
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit2b}}</li>
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit2c}}</li>
+          </ul>
+        </div>
+        <div class="border-t border-primary-100 p-7 dark:border-primary-700 md:border-l md:border-t-0 lg:p-8">
+          <h3 class="text-xl font-bold text-primary-800 dark:text-primary-50">{{benefit3}}</h3>
+          <ul class="mt-5 space-y-3 text-primary-700 dark:text-primary-200">
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit3a}}</li>
+            <li class="flex gap-3"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-500 dark:text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>{{benefit3b}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="section-title">{{platformEngineTitle}}</h2>
+          <p class="lead mt-6">{{sentLead}}</p>
+          <p class="mt-4 text-primary-700 dark:text-primary-200">{{productEngineDetail}}</p>
+          <p class="mt-6">
+            <a href="{{sententiaeUrl}}" class="text-link">{{platformEngineLink}}<span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+        <div>
+          <h2 class="section-title">{{platformCompareTitle}}</h2>
+          <p class="mt-6">
+            <a href="{{compareUrl}}" class="text-link">{{productCompareLink}}<span aria-hidden="true">→</span></a>
+          </p>
+          {{{toolsInlineLink}}}
+        </div>
+      </div>
+    </section>
+
+    <section id="{{anchorSovereignty}}" class="section">
+      <div class="max-w-2xl">
+        <h2 class="section-title">{{sovereigntyTitle}}</h2>
+        <p class="lead mt-6">{{sovereigntyBody}}</p>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        <li class="card">
+          <h3 class="text-lg font-semibold">{{sovereignty1}}</h3>
+          <p class="card-text">{{sovereignty1d}}</p>
+        </li>
+        <li class="card">
+          <h3 class="text-lg font-semibold">{{sovereignty2}}</h3>
+          <p class="card-text">{{{sovereignty2dHtml}}}</p>
+        </li>
+        <li class="card">
+          <h3 class="text-lg font-semibold">{{sovereignty3}}</h3>
+          <p class="card-text">{{sovereignty3d}}</p>
+        </li>
+      </ul>
+    </section>

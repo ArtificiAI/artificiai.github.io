@@ -32,17 +32,20 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <script>
-    // Thème et langue choisis lors d’une visite précédente, appliqués avant l’affichage.
+    // Thème et langue, appliqués avant l’affichage.
     (function () {
       try {
+        // Thème : celui du système (clair ou sombre) par défaut, sauf choix explicite avec le bouton.
         var root = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        var stored = localStorage.theme;
+        if (stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
           root.classList.add('dark');
         }
-        // Seul un choix explicite de l’anglais redirige (les anciennes versions du site enregistraient « fr » par défaut),
-        // et seulement vers un vrai équivalent anglais de la page.
-        var en = '{{enCounterpart}}';
-        if (en && root.lang === 'fr' && localStorage.lang === 'en') location.replace(en + location.hash);
+        // Langue : si le visiteur a choisi l’autre langue avec le sélecteur FR/EN, on l’y envoie,
+        // seulement vers un vrai équivalent de la page. (« lang = en » : choix enregistré par l’ancienne version du site.)
+        var pages = {{{counterpartUrls}}};
+        var choice = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : '');
+        if (choice && choice !== root.lang && pages[choice]) location.replace(pages[choice] + location.hash);
       } catch (e) {}
     })();
   </script>
@@ -101,12 +104,7 @@
 
       <nav aria-label="{{mainNavLabel}}" class="hidden md:block">
         <ul class="flex gap-6 text-sm font-medium lg:gap-7">
-          <li><a href="{{navBase}}#{{anchorCompany}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navCompany}}</a></li>
-          <li><a href="{{navBase}}#{{anchorPlatform}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navProduct}}</a></li>
-          <li><a href="{{navBase}}#{{anchorServices}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navServices}}</a></li>
-          <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navTeam}}</a></li>
-          {{{blogNavItem}}}
-          <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-primary-200">{{navContact}}</a></li>
+{{{mainNavItems}}}
         </ul>
       </nav>
 
@@ -154,18 +152,14 @@
     <nav id="mobile-menu" aria-label="{{menuLabel}}"
       class="hidden border-t border-primary-100 px-4 pb-4 pt-2 dark:border-primary-800 sm:px-6 md:hidden">
       <ul class="text-base font-medium">
-        <li><a href="{{navBase}}#{{anchorCompany}}" class="block py-2.5">{{navCompany}}</a></li>
-        <li><a href="{{navBase}}#{{anchorPlatform}}" class="block py-2.5">{{navProduct}}</a></li>
-        <li><a href="{{navBase}}#{{anchorServices}}" class="block py-2.5">{{navServices}}</a></li>
-        <li><a href="{{navBase}}#{{anchorTeam}}" class="block py-2.5">{{navTeam}}</a></li>
-        {{{blogMobileNavItem}}}
-        <li><a href="{{navBase}}#{{anchorContact}}" class="block py-2.5">{{navContact}}</a></li>
+{{{mobileNavItems}}}
       </ul>
     </nav>
   </header>
 
   <main id="contenu">
 {{{main}}}
+{{{contactBlock}}}
   </main>
 
   <footer class="border-t border-primary-100 dark:border-primary-800">
@@ -179,20 +173,13 @@
       <nav aria-label="{{footerNavTitle}}">
         <h2 class="font-semibold">{{footerNavTitle}}</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="{{navBase}}#{{anchorCompany}}" class="hover:text-primary-500 dark:hover:text-white">{{navCompany}}</a></li>
-          <li><a href="{{navBase}}#{{anchorPlatform}}" class="hover:text-primary-500 dark:hover:text-white">{{navProduct}}</a></li>
-          <li><a href="{{compareUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{navCompare}}</a></li>
-          {{{toolsNavItem}}}
-          <li><a href="{{navBase}}#{{anchorServices}}" class="hover:text-primary-500 dark:hover:text-white">{{navServices}}</a></li>
-          <li><a href="{{navBase}}#{{anchorTeam}}" class="hover:text-primary-500 dark:hover:text-white">{{navTeam}}</a></li>
-          {{{blogFooterNavItem}}}
-          <li><a href="{{navBase}}#{{anchorContact}}" class="hover:text-primary-500 dark:hover:text-white">{{navContact}}</a></li>
+{{{footerNavItems}}}
         </ul>
       </nav>
       <nav aria-label="{{footerProductsTitle}}">
         <h2 class="font-semibold">{{footerProductsTitle}}</h2>
         <ul class="mt-4 space-y-2 text-primary-700 dark:text-primary-200">
-          <li><a href="{{argumentlyUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{footerPlatform}}</a></li>
+          <li><a href="{{platformUrl}}" class="hover:text-primary-500 dark:hover:text-white">{{footerPlatform}}</a></li>
           <li><a href="{{sententiaeUrl}}" class="hover:text-primary-500 dark:hover:text-white">Sententiae</a></li>
         </ul>
       </nav>
@@ -220,12 +207,30 @@
     (function () {
       var root = document.documentElement;
 
+      // Anciennes ancres de l’accueil (#entreprise, #contact…) : chaque section a maintenant sa page.
+      var legacy = {{{legacyAnchors}}};
+      var legacyTarget = legacy[location.hash.slice(1)];
+      if (legacyTarget) location.replace(legacyTarget);
+
+      // Thème : suit le système (y compris s’il change pendant la visite) tant que le visiteur n’a rien choisi.
+      // Un choix identique au thème du système est oublié : le site suit de nouveau le système.
       var themeButton = document.getElementById('theme-toggle');
+      var systemDark = matchMedia('(prefers-color-scheme: dark)');
       function syncTheme() { themeButton.setAttribute('aria-pressed', String(root.classList.contains('dark'))); }
+      function storedTheme() { try { return localStorage.theme; } catch (e) { return null; } }
       syncTheme();
       themeButton.addEventListener('click', function () {
-        root.classList.toggle('dark');
-        try { localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light'; } catch (e) {}
+        var dark = root.classList.toggle('dark');
+        try {
+          if (dark === systemDark.matches) localStorage.removeItem('theme');
+          else localStorage.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+        syncTheme();
+      });
+      systemDark.addEventListener('change', function (event) {
+        var stored = storedTheme();
+        if (stored === 'dark' || stored === 'light') return;
+        root.classList.toggle('dark', event.matches);
         syncTheme();
       });
 
@@ -250,7 +255,7 @@
 
       document.querySelectorAll('[data-lang]').forEach(function (link) {
         link.addEventListener('click', function () {
-          try { localStorage.lang = link.getAttribute('data-lang'); } catch (e) {}
+          try { localStorage.langChoice = link.getAttribute('data-lang'); localStorage.removeItem('lang'); } catch (e) {}
         });
       });
 

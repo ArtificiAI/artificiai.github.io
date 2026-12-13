@@ -39,7 +39,7 @@ describe('site de production', () => {
   });
 
   test('aucun brouillon n’apparaît dans la sortie (pages, liste, flux, plan du site)', async () => {
-    assert.equal(await site.exists('blogue/article-secret-brouillon/index.html'), false);
+    assert.equal(await site.exists('fr/blogue/article-secret-brouillon/index.html'), false);
     assert.equal(await site.exists('en/blog/third-article-draft/index.html'), false);
     for (const file of await allFiles(site.outDir)) {
       const text = await readFile(file, 'utf8');
@@ -50,8 +50,8 @@ describe('site de production', () => {
   });
 
   test('la liste présente les articles publiés du plus récent au plus ancien', async () => {
-    const html = await site.read('blogue/index.html');
-    const order = ['/blogue/deuxieme-article/', '/blogue/premier-article/', '/blogue/troisieme-article/'].map((url) => html.indexOf(`href="${url}"`));
+    const html = await site.read('fr/blogue/index.html');
+    const order = ['/fr/blogue/deuxieme-article/', '/fr/blogue/premier-article/', '/fr/blogue/troisieme-article/'].map((url) => html.indexOf(`href="${url}"`));
     assert.ok(order.every((i) => i > 0), 'un article publié manque dans la liste');
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     assert.match(html, /<time datetime="2026-10-10">10 octobre 2026<\/time> · L’équipe Artifici/);
@@ -62,9 +62,9 @@ describe('site de production', () => {
   });
 
   test('la page d’un article contient son contenu, ses métadonnées et un retour à la liste', async () => {
-    const html = await site.read('blogue/premier-article/index.html');
+    const html = await site.read('fr/blogue/premier-article/index.html');
     assert.match(html, /<title>Premier article publié \| Blogue Artifici<\/title>/);
-    assert.match(html, /<link rel="canonical" href="https:\/\/artifici\.ai\/blogue\/premier-article\/">/);
+    assert.match(html, /<link rel="canonical" href="https:\/\/artifici\.ai\/fr\/blogue\/premier-article\/">/);
     assert.match(html, /<meta property="og:type" content="article">/);
     assert.match(html, /<meta property="article:published_time" content="2026-10-01">/);
     assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/artifici\.ai\/en\/blog\/first-article\/">/);
@@ -74,7 +74,7 @@ describe('site de production', () => {
     assert.match(html, /<pre tabindex="0"><code class="language-js">const x = 1 &lt; 2;/);
     assert.match(html, /<div class="longform-table" tabindex="0">/);
     assert.match(html, /<blockquote>/);
-    assert.match(html, /href="\/blogue\/" class="btn-secondary"/);
+    assert.match(html, /href="\/fr\/blogue\/" class="btn-secondary"/);
     const posting = jsonLd(html).find((n) => n['@type'] === 'BlogPosting');
     assert.equal(posting.headline, 'Premier article publié');
     assert.equal(posting.datePublished, '2026-10-01');
@@ -82,7 +82,7 @@ describe('site de production', () => {
   });
 
   test('image de couverture, date de mise à jour et auteur collectif', async () => {
-    const html = await site.read('blogue/deuxieme-article/index.html');
+    const html = await site.read('fr/blogue/deuxieme-article/index.html');
     assert.match(html, /<meta property="og:image" content="https:\/\/artifici\.ai\/img\/og-cover\.jpg">/);
     assert.match(html, /<meta property="og:image:alt" content="Carte de partage du site Artifici">/);
     assert.match(html, /<meta property="article:modified_time" content="2026-10-12">/);
@@ -92,55 +92,55 @@ describe('site de production', () => {
   });
 
   test('un article dont la traduction est un brouillon ne pointe jamais vers elle', async () => {
-    const html = await site.read('blogue/troisieme-article/index.html');
+    const html = await site.read('fr/blogue/troisieme-article/index.html');
     assert.ok(!html.includes('hreflang="en" href='), 'aucune alternative de langue');
     assert.match(html, /<a href="\/en\/blog\/" lang="en" hreflang="en" data-lang="en"/);
-    assert.match(html, /var en = '';/);
+    assert.match(html, /var pages = \{\};/);
   });
 
   test('la liste anglaise inclut les articles français non traduits, signalés comme tels', async () => {
     const html = await site.read('en/blog/index.html');
     assert.ok(html.includes('href="/en/blog/first-article/"'));
-    assert.ok(html.includes('href="/blogue/troisieme-article/"'));
-    assert.ok(html.includes('href="/blogue/deuxieme-article/"'));
-    assert.ok(!html.includes('href="/blogue/premier-article/"'), 'l’article traduit n’est pas répété');
+    assert.ok(html.includes('href="/fr/blogue/troisieme-article/"'));
+    assert.ok(html.includes('href="/fr/blogue/deuxieme-article/"'));
+    assert.ok(!html.includes('href="/fr/blogue/premier-article/"'), 'l’article traduit n’est pas répété');
     assert.match(html, /In French<\/span>/);
     assert.match(html, /<h2 class="[^"]*" lang="fr">/);
   });
 
   test('plan du site et flux RSS', async () => {
     const sitemap = await site.read('sitemap.xml');
-    assert.match(sitemap, /<loc>https:\/\/artifici\.ai\/blogue\/<\/loc>/);
-    assert.match(sitemap, /<loc>https:\/\/artifici\.ai\/blogue\/deuxieme-article\/<\/loc>\n    <lastmod>2026-10-12<\/lastmod>/);
-    assert.match(sitemap, /<loc>https:\/\/artifici\.ai\/blogue\/premier-article\/<\/loc>\n    <lastmod>2026-10-01<\/lastmod>\n    <xhtml:link rel="alternate" hreflang="fr"/);
+    assert.match(sitemap, /<loc>https:\/\/artifici\.ai\/fr\/blogue\/<\/loc>/);
+    assert.match(sitemap, /<loc>https:\/\/artifici\.ai\/fr\/blogue\/deuxieme-article\/<\/loc>\n    <lastmod>2026-10-12<\/lastmod>/);
+    assert.match(sitemap, /<loc>https:\/\/artifici\.ai\/fr\/blogue\/premier-article\/<\/loc>\n    <lastmod>2026-10-01<\/lastmod>\n    <xhtml:link rel="alternate" hreflang="fr"/);
 
-    const rss = await site.read('blogue/rss.xml');
-    const links = [...rss.matchAll(/<link>(https:\/\/artifici\.ai\/blogue\/[^<]+)<\/link>/g)].map((m) => m[1]);
+    const rss = await site.read('fr/blogue/rss.xml');
+    const links = [...rss.matchAll(/<link>(https:\/\/artifici\.ai\/fr\/blogue\/[^<]+)<\/link>/g)].map((m) => m[1]);
     assert.deepEqual(links, [
-      'https://artifici.ai/blogue/deuxieme-article/',
-      'https://artifici.ai/blogue/premier-article/',
-      'https://artifici.ai/blogue/troisieme-article/',
+      'https://artifici.ai/fr/blogue/deuxieme-article/',
+      'https://artifici.ai/fr/blogue/premier-article/',
+      'https://artifici.ai/fr/blogue/troisieme-article/',
     ]);
     assert.match(rss, /<pubDate>Sat, 10 Oct 2026 12:00:00 GMT<\/pubDate>/);
-    assert.match(rss, /<atom:link href="https:\/\/artifici\.ai\/blogue\/rss\.xml" rel="self"/);
+    assert.match(rss, /<atom:link href="https:\/\/artifici\.ai\/fr\/blogue\/rss\.xml" rel="self"/);
   });
 
   test('un article retiré ou repassé en brouillon ne subsiste pas d’une génération à l’autre', async () => {
-    await mkdir(path.join(site.outDir, 'blogue/ancien-article'), { recursive: true });
+    await mkdir(path.join(site.outDir, 'fr/blogue/ancien-article'), { recursive: true });
     await buildSite({ outDir: site.outDir, articlesDir: path.join(fixtures, 'valide') });
-    assert.equal(await site.exists('blogue/ancien-article'), false);
+    assert.equal(await site.exists('fr/blogue/ancien-article'), false);
   });
 });
 
 describe('aperçu local', () => {
   test('les brouillons sont générés, signalés et exclus de l’indexation', async () => {
     const site = await build({ articlesDir: path.join(fixtures, 'valide'), includeDrafts: true });
-    const html = await site.read('blogue/article-secret-brouillon/index.html');
+    const html = await site.read('fr/blogue/article-secret-brouillon/index.html');
     assert.match(html, /<meta name="robots" content="noindex">/);
     assert.match(html, /role="note"/);
-    assert.ok((await site.read('blogue/index.html')).includes('>Brouillon</span>'));
+    assert.ok((await site.read('fr/blogue/index.html')).includes('>Brouillon</span>'));
     assert.ok(!(await site.read('sitemap.xml')).includes('article-secret-brouillon'));
-    assert.ok(!(await site.read('blogue/rss.xml')).includes('article-secret-brouillon'));
+    assert.ok(!(await site.read('fr/blogue/rss.xml')).includes('article-secret-brouillon'));
   });
 });
 
@@ -179,16 +179,16 @@ describe('référencement', () => {
   });
 
   test('un blogue sans article publié reste hors de l’index et du plan du site', async () => {
-    for (const file of ['blogue/index.html', 'en/blog/index.html']) {
+    for (const file of ['fr/blogue/index.html', 'en/blog/index.html']) {
       assert.match(await site.read(file), /<meta name="robots" content="noindex">/, file);
     }
     const sitemap = await site.read('sitemap.xml');
-    assert.ok(!sitemap.includes('/blogue/</loc>') && !sitemap.includes('/en/blog/</loc>'));
+    assert.ok(!sitemap.includes('/fr/blogue/</loc>') && !sitemap.includes('/en/blog/</loc>'));
   });
 
   test('un blogue avec des articles publiés est indexable', async () => {
     const withArticles = await build({ articlesDir: path.join(fixtures, 'valide') });
-    assert.ok(!(await withArticles.read('blogue/index.html')).includes('name="robots"'));
+    assert.ok(!(await withArticles.read('fr/blogue/index.html')).includes('name="robots"'));
   });
 
   test('page 404 bilingue, non indexée, avec des liens utiles', async () => {
@@ -196,14 +196,14 @@ describe('référencement', () => {
     assert.match(html, /<meta name="robots" content="noindex">/);
     assert.match(html, /Page introuvable/);
     assert.match(html, /Page not found/);
-    assert.match(html, /href="\/plateforme\/vs-microsoft-365\/"/);
+    assert.match(html, /href="\/fr\/plateforme\/vs-microsoft-365\/"/);
     assert.ok(!(await site.read('sitemap.xml')).includes('404'));
   });
 
   test('la page comparative est liée depuis l’accueil et sa FAQ est visible et structurée', async () => {
-    assert.match(await site.read('index.html'), /href="\/plateforme\/vs-microsoft-365\/"/);
+    assert.match(await site.read('fr/index.html'), /href="\/fr\/plateforme\/vs-microsoft-365\/"/);
     assert.match(await site.read('en/index.html'), /href="\/en\/platform\/vs-microsoft-365\/"/);
-    const html = await site.read('plateforme/vs-microsoft-365/index.html');
+    const html = await site.read('fr/plateforme/vs-microsoft-365/index.html');
     const faq = jsonLd(html).find((n) => n['@type'] === 'FAQPage');
     assert.ok(faq.mainEntity.length >= 2);
     for (const q of faq.mainEntity) {
@@ -214,7 +214,7 @@ describe('référencement', () => {
 
   test('comparatif multi-outils : grille lisible sans JavaScript, sources résolues, FAQ structurée, en français et en anglais', async () => {
     const { rows, products, sources } = await import('../../src/comparatif-outils.js');
-    const pages = { fr: 'plateforme/comparatif-outils/index.html', en: 'en/platform/decision-tools-comparison/index.html' };
+    const pages = { fr: 'fr/plateforme/comparatif-outils/index.html', en: 'en/platform/decision-tools-comparison/index.html' };
     for (const [lang, file] of Object.entries(pages)) {
       const html = await site.read(file);
       assert.match(html, new RegExp(`<html lang="${lang}`));
@@ -229,7 +229,7 @@ describe('référencement', () => {
       const other = pages[lang === 'fr' ? 'en' : 'fr'].replace(/index\.html$/, '');
       assert.ok(html.includes(`hreflang="${lang === 'fr' ? 'en' : 'fr'}" href="https://artifici.ai/${other}"`), `hreflang manquant : ${file}`);
     }
-    assert.match(await site.read('index.html'), /href="\/plateforme\/comparatif-outils\/"/);
+    assert.match(await site.read('fr/index.html'), /href="\/fr\/plateforme\/comparatif-outils\/"/);
     assert.match(await site.read('en/index.html'), /href="\/en\/platform\/decision-tools-comparison\/"/);
     assert.ok(!(await site.read('en/index.html')).includes('comparatif-outils'), 'page française liée depuis l’anglais');
   });
@@ -248,8 +248,21 @@ describe('référencement', () => {
     }
   });
 
+  test('la racine choisit la langue et les anciennes adresses françaises redirigent vers /fr/', async () => {
+    const rootHtml = await site.read('index.html');
+    assert.match(rootHtml, /navigator\.languages/);
+    assert.match(rootHtml, /hreflang="x-default" href="https:\/\/artifici\.ai\/"/);
+    assert.match(rootHtml, /"contact":\{"fr":"\/fr\/contact\/","en":"\/en\/contact\/"\}/);
+    assert.match(await site.read('fr/index.html'), /hreflang="x-default" href="https:\/\/artifici\.ai\/"/);
+    for (const [from, to] of [['confidentialite', '/fr/confidentialite/'], ['plateforme/vs-microsoft-365', '/fr/plateforme/vs-microsoft-365/'], ['sententiae', '/fr/sententiae/']]) {
+      const html = await site.read(`${from}/index.html`);
+      assert.ok(html.includes(`location.replace('${to}'`) && html.includes('content="noindex"'), from);
+    }
+    assert.ok(!(await site.read('sitemap.xml')).includes('<loc>https://artifici.ai/confidentialite/'));
+  });
+
   test('la plateforme et son moteur sont décrits dans les données structurées', async () => {
-    const graph = jsonLd(await site.read('index.html'));
+    const graph = jsonLd(await site.read('fr/index.html'));
     const platform = graph.find((n) => n['@id'] === 'https://artifici.ai/#platform');
     assert.equal(platform.creator['@id'], 'https://artifici.ai/#organization');
     assert.ok(graph.some((n) => n['@id'] === platform.isBasedOn['@id'] && n.name === 'Sententiae'));
@@ -259,8 +272,8 @@ describe('référencement', () => {
 describe('contenu réel du dépôt', () => {
   test('le brouillon d’exemple n’est pas publié', async () => {
     const site = await build({});
-    assert.equal(await site.exists('blogue/exemple-brouillon/index.html'), false);
-    for (const file of ['blogue/index.html', 'blogue/rss.xml', 'sitemap.xml']) {
+    assert.equal(await site.exists('fr/blogue/exemple-brouillon/index.html'), false);
+    for (const file of ['fr/blogue/index.html', 'fr/blogue/rss.xml', 'sitemap.xml']) {
       assert.ok(!(await site.read(file)).includes('exemple-brouillon'), file);
     }
   });

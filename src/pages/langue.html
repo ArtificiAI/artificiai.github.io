@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Fichier généré par scripts/build.js à partir de src/pages/langue.html — ne pas modifier directement. -->
+<!-- Racine du site : envoie le visiteur vers /fr/ ou /en/ (choix mémorisé, sinon langue du fureteur). -->
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{frMetaTitle}}</title>
+  <meta name="description" content="{{frMetaDescription}}">
+  <link rel="canonical" href="https://artifici.ai/">
+{{{alternateLinks}}}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{frMetaTitle}}">
+  <meta property="og:description" content="{{frMetaDescription}}">
+  <meta property="og:url" content="https://artifici.ai/">
+  <meta property="og:site_name" content="Artifici.ai">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ogImageAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ogImage}}">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d2f4f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      var homes = {{{homeUrls}}};
+      var anchors = {{{legacyAnchors}}};
+      var lang = null;
+      try {
+        // Choix fait avec le sélecteur FR/EN lors d’une visite précédente.
+        lang = localStorage.langChoice || (localStorage.lang === 'en' ? 'en' : null);
+      } catch (e) {}
+      if (!homes[lang]) {
+        // Sinon, première langue du fureteur reconnue ; l’anglais pour toute autre langue.
+        var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < list.length && !homes[lang]; i++) lang = String(list[i]).slice(0, 2).toLowerCase();
+        if (!homes[lang]) lang = 'en';
+      }
+      // Anciens liens vers une section de l’accueil (#contact, #plateforme…) : la page de cette section.
+      var section = anchors[location.hash.slice(1)];
+      location.replace(section ? section[lang] : homes[lang]);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #fff; color: #0d2f4f; }
+    @media (prefers-color-scheme: dark) { body { background: #0d2f4f; color: #e5f0fb; } }
+    nav { display: flex; gap: 1rem; }
+    a { padding: 0.75rem 1.5rem; border-radius: 0.5rem; background: #206dba; color: #fff; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+
+<body>
+  <nav aria-label="Langue / Language">
+    <a href="{{frUrl}}" lang="fr" hreflang="fr">Français</a>
+    <a href="{{enUrl}}" lang="en" hreflang="en">English</a>
+  </nav>
+</body>
+
+</html>

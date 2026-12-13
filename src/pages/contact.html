@@ -1,0 +1,45 @@
+    <!-- Page Contact : textes dans src/content.js (contact*). Pas de bloc de contact en bas de cette page. -->
+    <section class="hero">
+      <div aria-hidden="true" class="hero-glow"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">{{navContact}}</p>
+        <h1 class="page-title mt-4">{{{contactHeroHtml}}}</h1>
+        <p class="hero-lead mt-6">{{contactBody}}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <ul class="grid gap-6 md:grid-cols-3">
+        <li class="card flex flex-col">
+          <h2 class="text-xl font-bold">{{contactDemoCta}}</h2>
+          <p class="card-text flex-1">{{contactDemoText}}</p>
+          <a href="{{demoUrl}}" target="_blank" rel="noopener noreferrer" class="btn-primary mt-6 self-start">
+            {{contactDemoCta}}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">{{newTab}}</span>
+          </a>
+        </li>
+        <li class="card flex flex-col">
+          <h2 class="text-xl font-bold">{{contactCta}}</h2>
+          <p class="card-text flex-1">{{contactQuestionText}}</p>
+          <a href="{{formUrl}}" target="_blank" rel="noopener noreferrer" class="btn-secondary mt-6 self-start">
+            {{contactCta}}
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+            </svg>
+            <span class="sr-only">{{newTab}}</span>
+          </a>
+        </li>
+        <li class="card flex flex-col">
+          <h2 class="text-xl font-bold">LinkedIn</h2>
+          <p class="card-text flex-1">{{contactLinkedinText}}</p>
+          <a href="{{linkedinUrl}}" target="_blank" rel="noopener noreferrer" class="btn-secondary mt-6 self-start">
+            {{contactLinkedin}}<span class="sr-only"> {{newTab}}</span>
+          </a>
+        </li>
+      </ul>
+      <p class="mt-10 text-sm text-primary-600 dark:text-primary-300">{{contactPrivacyNote}}
+        <a href="{{privacyUrl}}" class="underline underline-offset-2 hover:text-primary-500 dark:hover:text-white">{{contactPrivacyLink}}</a>.</p>
+    </section>
